@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestão da Vida</title>
+<link rel="icon" type="image/svg+xml" href="icone.svg">
+<meta name="robots" content="noindex">
+</head>
+<body style="margin:0;background:#0f1115">
+<script>
+/* Gestão da Vida = o mesmo sistema do masterinfo-gestao, em modo "vida".
+   Este arquivo só carrega o index.html de lá e roda aqui dentro, para
+   existir UM código só. O que muda (menu, marca, cor) está no próprio
+   index.html, atrás da constante VIDA. config.js e icone.svg são desta
+   pasta. */
+window.MI_APP = 'vida';
+fetch('../masterinfo-gestao/index.html', { cache: 'no-cache' })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(html => { document.open(); document.write(html); document.close(); })
+  .catch(e => { document.body.innerHTML =
+    '<p style="font:15px system-ui;color:#fff;padding:40px">Não consegui carregar o sistema (' + e.message + '). Atualize a página.</p>'; });
+</script>
+</body>
+</html>
