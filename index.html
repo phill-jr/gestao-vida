@@ -1354,6 +1354,42 @@ kbd{font:600 11px Inter;background:var(--surface2);border:1px solid var(--line);
 .dk-bts .btn:disabled{opacity:.45;cursor:not-allowed}
 .dk-dia.prod{background:var(--surface2)}
 .dk-dia-t em.p{background:var(--txt);color:var(--surface);border-color:var(--txt)}
+/* Visão geral */
+.dk-oque-t{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.dk-oque-t h3{font-size:22px;letter-spacing:-.02em;margin:0}.dk-oque-t .btn{margin-left:auto}
+.dk-oque-p{font-size:15px;line-height:1.55;color:var(--txt2);margin:10px 0 14px;max-width:70ch}.dk-oque-p b{color:var(--txt)}
+.dk-como{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.dk-como>div{background:var(--surface2);border-radius:var(--r);padding:12px 14px}.dk-como small{font-family:ui-monospace,monospace;font-size:11px;color:var(--dim)}
+.dk-como p{font-size:13.5px;line-height:1.45;margin:4px 0 0}
+.dk-oque .dk-nota{display:flex;gap:6px;align-items:center}
+.dk-sec{display:flex;align-items:center;gap:12px;margin:26px 2px 10px}
+.dk-sec>i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--ac-fg);font-weight:700;font-size:13px;flex:none}
+.dk-sec>div{display:grid;gap:1px;min-width:0}.dk-sec b{font-size:17px;letter-spacing:-.01em}.dk-sec span:not(.pill){font-size:13px;color:var(--dim)}.dk-sec .pill{margin-left:auto}
+.dk-top{display:grid;gap:6px}.dk-top a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r);background:var(--surface2);color:var(--txt);text-decoration:none;font-size:13.5px}
+.dk-top i{font-style:normal;font-weight:700;color:var(--dim);width:16px}.dk-top b{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dk-top span{color:var(--txt2);white-space:nowrap}
+.dk-agora{border-radius:var(--r);padding:14px 16px;background:var(--surface2);display:grid;gap:4px;margin-bottom:10px;border-left:4px solid var(--line2)}
+.dk-agora b{font-size:16px;line-height:1.35}.dk-agora span{font-size:12.5px;color:var(--txt2)}
+.dk-agora.voce{border-left-color:var(--warn)}.dk-agora.ok{border-left-color:var(--ok)}.dk-agora.bad{border-left-color:var(--bad)}
+.dk-lin{display:flex;align-items:center;gap:12px;padding:10px 4px;border-top:1px solid var(--line)}
+.dk-lin>div{display:grid;gap:1px;flex:1;min-width:0}.dk-lin b{font-size:14.5px}.dk-lin small{font-size:12.5px;color:var(--txt2);overflow:hidden;text-overflow:ellipsis}
+.dk-lin em{font-style:normal;font-size:12.5px;color:var(--dim);white-space:nowrap}.dk-lin em.bad{color:var(--bad)}
+.dk-e{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--surface3);color:var(--txt2);white-space:nowrap;flex:none}
+.dk-lin .dk-e{min-width:118px;text-align:center}
+.dk-e.voce{background:var(--warn-bg);color:var(--warn)}.dk-e.bad{background:var(--bad-bg);color:var(--bad)}.dk-e.ok{background:var(--ok-bg);color:var(--ok)}
+.dk-e.faz{background:var(--ac);color:var(--ac-fg)}.dk-e.prod{background:transparent;color:var(--dim);padding:0;font-weight:500}
+.dk-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dk-cal-h{font-size:11.5px;color:var(--dim);text-align:center;padding-bottom:2px;font-weight:600}
+.dk-cal-d{min-height:74px;border:1px solid var(--line);border-radius:10px;padding:6px 7px;display:flex;flex-direction:column;gap:3px;align-items:flex-start;min-width:0}
+.dk-cal-d>i{font-style:normal;font-size:11.5px;color:var(--dim)}.dk-cal-d b{font-size:13px;line-height:1.2}.dk-cal-d b.vago{color:var(--dim);font-weight:600}
+.dk-cal-d .dk-e{font-size:10.5px;padding:2px 6px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.dk-cal-d.prod{background:var(--surface2)}.dk-cal-d.post{border-color:var(--txt);border-style:dashed}.dk-cal-d.tem{border-style:solid;border-width:2px}
+.dk-cal-d.hoje>i{background:var(--ac);color:var(--ac-fg);border-radius:999px;padding:0 6px;font-weight:700}
+.dk-leg{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--txt2)}.dk-leg span{display:inline-flex;align-items:center;gap:6px}
+.dk-leg i{width:14px;height:14px;border-radius:4px;border:1px solid var(--line)}.dk-leg i.post{border:1px dashed var(--txt)}.dk-leg i.prod{background:var(--surface2)}.dk-leg i.tem{border:2px solid var(--txt)}
+.dk-apr{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.dk-apr>div{display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:var(--r);padding:10px 12px}
+.dk-apr em{font-style:normal;font-size:12.5px;color:var(--dim);width:64px}.dk-apr b{flex:1;font-size:14px}
+.dk-vazio{display:grid;gap:6px;justify-items:start}.dk-vazio b{font-size:15px}.dk-vazio span{font-size:13.5px;color:var(--txt2);line-height:1.5}.dk-vazio .btn{margin-top:8px}
+@media (max-width:700px){.dk-cal{gap:3px}.dk-cal-d{min-height:58px;padding:4px}.dk-cal-d b{font-size:11px}.dk-cal-d .dk-e{display:none}.dk-lin{flex-wrap:wrap}.dk-lin .dk-e{min-width:0}.dk-oque-t .btn{margin-left:0}}
 </style>
 <style>
 /* ═══ login do Think, no desenho do login do Hub (08/11/2026) ═══ */
@@ -2072,7 +2108,7 @@ const NAV_VIDA = [
     itens:['vidaPainel', 'finOrganizador', 'finPainel', 'finLancamentos', 'finImportar', 'finCategorias', 'invCarteira'] },
   { tipo:'item', r:'thConquistas' },
   { tipo:'grupo', id:'v-dark', label:'Canais Dark', icone:'film', semArea:true,
-    itens:['darkAprovar', 'darkRotina', 'rendaDark'] }
+    itens:['rendaDark', 'darkAprovar', 'darkRotina'] }
 ];
 const MODOS = {
   empresa: { nome:'Empresa',  desc:'Comercial, marketing e time', icone:'users',
@@ -10391,7 +10427,11 @@ const DK_ABAS = [['pendente', 'Pra decidir'], ['aprovado', 'Aprovados'], ['repro
 const DK_EXEMPLO = {
   canais: [{ id:'c1', slug:'um-salmo-por-dia', nome:'Um Salmo por Dia', nicho:'Salmos em tom de guerra, em desenho', plataforma:'YouTube',
     status:'montando', link:'https://www.youtube.com/@umsalmopordiaoficial', pc_visto_em:new Date().toISOString(),
-    esteira:{ maestro:{ ativo:true, ultimo_tick:'10:42' },
+    esteira:{ maestro:{ ativo:true, ultimo_tick:'10:42' }, precisa:3,
+      config:{ dias:['seg','qua','sex'], hora:'05:30', referencias:{ dia_mes:20, hora:8 }, janela:{ dias:['sáb','dom'], inicio:0, fim:6 } },
+      resultados:{ em:new Date().toISOString(), inscritos:4, views:0, videos:0, top:[] },
+      programa:{ nome:'janeiro de 2027', mes:'2027-01', status:'aprovar', escolhidas:[],
+        dias:['2027-01-01','2027-01-04','2027-01-06','2027-01-08','2027-01-11','2027-01-13','2027-01-15','2027-01-18','2027-01-20','2027-01-22','2027-01-25','2027-01-27','2027-01-29'] },
       estacoes:[{ k:'pauta', nome:'Pauta' }, { k:'roteiro', nome:'Roteiro' }, { k:'captacao', nome:'Voz + fundo' }, { k:'edicao', nome:'Edição', portao:true },
         { k:'thumb', nome:'Thumb + título', portao:true }, { k:'programar', nome:'Programar' }, { k:'validar', nome:'Validar' }, { k:'no_ar', nome:'No ar' }],
       videos:[{ sid:'23', salmo:23, data_br:'08/12', estacao:'edicao', status:'aprovar', nota:'assistir prévia' },
@@ -10417,7 +10457,7 @@ const DK_EXEMPLO = {
 };
 /* A página fica até 10 minutos guardada no navegador. Em 23/12 isso fez uma tela antiga gravar uma
    escolha de pauta incompleta. Por isso a tela Aprovar confere, uma vez por visita, se saiu versão nova. */
-const DK_VERSAO = '1798006391';
+const DK_VERSAO = '1798006861';
 const DK = {
   nova: false, checou: false,
   async confere() {
@@ -10608,42 +10648,127 @@ R.darkAprovar = {
   }
 };
 
+const DK_DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
+const DK_DIA_NOME = { seg:'Segunda', ter:'Terça', qua:'Quarta', qui:'Quinta', sex:'Sexta', 'sáb':'Sábado', dom:'Domingo' };
+/* Visão geral: a tela que explica o canal pra quem nunca viu. Cinco perguntas, de cima pra baixo:
+   o que é, quais os resultados, o que acontece agora, o que está programado e o que já foi aprovado pro mês. */
+const DK_MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const dkDataBr = iso => { const d = new Date(iso + 'T12:00:00'); return `${DK_DIA_NOME[DK_DIAS[(d.getDay() + 6) % 7]].slice(0, 3).toLowerCase()} ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`; };
+function dkEstado(v, ests, jan, produzindo) {
+  const nome = (ests.find(s => s.k === v.estacao) || {}).nome || v.estacao || '';
+  if (v.estacao === 'no_ar') return ['ok', 'No ar', ''];
+  if (v.status === 'aprovar') return ['voce', 'Esperando você', `aprovar: ${nome}`];
+  if (v.status === 'erro') return ['bad', 'Travou', `${nome}${v.nota ? ' · ' + v.nota : ''}`];
+  if (v.status === 'ajuste') return ['bad', 'Em ajuste', `${nome}${v.nota ? ' · ' + v.nota : ''}`];
+  if (v.pausado) return ['dim', 'Pausado', nome];
+  if (v.status === 'fazendo') return ['faz', 'O PC está fazendo', nome];
+  if (jan && !produzindo && ['captacao', 'edicao'].includes(v.estacao)) return ['dim', 'Na fila', `${nome} · espera a madrugada de produção`];
+  return ['dim', 'Na fila', nome];
+}
+function dkProxMadrugada(jan) {
+  if (!jan) return '';
+  const a = new Date();
+  for (let n = 0; n < 8; n++) {
+    const d = new Date(a.getFullYear(), a.getMonth(), a.getDate() + n), k = DK_DIAS[(d.getDay() + 6) % 7];
+    if (jan.dias.includes(k) && (n > 0 || a.getHours() < jan.fim))
+      return n === 0 ? `hoje, das ${jan.inicio}h às ${jan.fim}h` : `${DK_DIA_NOME[k].toLowerCase()} ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}, das ${jan.inicio}h às ${jan.fim}h`;
+  }
+  return '';
+}
+function dkCalendario(mes, dias, vids, ests, jan) {
+  const [ano, m] = mes.split('-').map(Number), n = new Date(ano, m, 0).getDate(), ini = (new Date(ano, m - 1, 1).getDay() + 6) % 7;
+  const hoje = new Date(), hojeIso = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`;
+  let h = DK_DIAS.map(d => `<div class="dk-cal-h">${DK_DIA_NOME[d].slice(0, 3)}</div>`).join('') + '<div class="dk-cal-v"></div>'.repeat(ini);
+  for (let d = 1; d <= n; d++) {
+    const iso = `${mes}-${String(d).padStart(2, '0')}`, k = DK_DIAS[(ini + d - 1) % 7], post = dias.includes(iso), v = vids.find(x => x.data === iso);
+    const prod = jan && jan.dias.includes(k);
+    let miolo = '';
+    if (v) { const [cls, rot] = dkEstado(v, ests, jan, false); miolo = `<b>Salmo ${esc(v.salmo)}</b><span class="dk-e ${cls}">${rot}</span>`; }
+    else if (post) miolo = `<b class="vago">vídeo</b><span class="dk-e dim">a definir</span>`;
+    else if (prod) miolo = `<span class="dk-e prod">produção</span>`;
+    h += `<div class="dk-cal-d${post ? ' post' : ''}${v ? ' tem' : ''}${prod ? ' prod' : ''}${iso === hojeIso ? ' hoje' : ''}"><i>${d}</i>${miolo}</div>`;
+  }
+  return `<div class="dk-cal">${h}</div>`;
+}
 R.rendaDark = {
-  label:'Canais', icone:'film', titulo:'Canais Dark · Canais',
+  label:'Visão geral', icone:'film', titulo:'Canais Dark · Visão geral',
   async dados() { return DK.carrega(); },
   render({ itens, canais }) {
-    const st = { montando:['Montando', 'warn'], no_ar:['No ar', 'ok'], pausado:['Pausado', 'dim'] };
-    const cor = { aprovar:'voce', fazendo:'faz', erro:'bad', ajuste:'bad', ok:'ok' };
-    const txt = { aprovar:'com você', fazendo:'trabalhando', erro:'travou', ajuste:'em ajuste', ok:'feito' };
+    const st = { montando:['Em montagem', 'warn'], no_ar:['No ar', 'ok'], pausado:['Pausado', 'dim'] };
+    const num = n => Number(n || 0).toLocaleString('pt-BR');
     const canal = c => {
-      const e = c.esteira || {}, vids = e.videos || [], ests = e.estacoes || [];
-      const pend = itens.filter(i => i.canal === c.slug && i.status === 'pendente').length;
-      const [rot, cls] = st[c.status] || st.montando;
-      return `<div class="card dk-canal"><div class="ch"><h3>${ico('film', 15)} ${esc(c.nome)}</h3><span class="pill ${cls}">${rot}</span>
-          <span class="push sm2">${dkPcVivo(c.pc_visto_em) ? 'PC ligado' : 'PC parado'} · ${dkVisto(c.pc_visto_em)}</span></div>
-        <div class="cb">
-          <div class="dk-info">${c.nicho ? `<span>${esc(c.nicho)}</span>` : ''}<span>${esc(c.plataforma || '')}</span>
-            ${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${ico('link', 13)}abrir o canal</a>` : ''}
-            ${pend ? `<button class="btn sm" data-act="aprovar">${pend} pra aprovar</button>` : ''}</div>
-          ${ests.length ? `<div class="dk-esteira">${ests.map(s => {
-            const aqui = vids.filter(v => v.estacao === s.k);
-            return `<div class="dk-est${aqui.length ? ' tem' : ''}"><div class="dk-est-t">${esc(s.nome)}${s.portao ? '<i title="Para e espera você">portão</i>' : ''}</div>
-              ${aqui.map(v => `<div class="dk-v ${cor[v.status] || ''}"><b>Salmo ${esc(v.salmo)}</b><span>${esc(txt[v.status] || 'na fila')}${v.pausado ? ' · pausado' : ''}</span>
-                ${v.nota ? `<small>${esc(v.nota)}</small>` : ''}<small>post ${esc(v.data_br || '')}${v.data_passou ? ' · data vencida' : ''}</small></div>`).join('')}</div>`;
-          }).join('')}</div>` : `<p class="dk-nada">O PC ainda não mandou a esteira deste canal.</p>`}
-        </div></div>`;
+      const e = c.esteira || {}, vids = e.videos || [], ests = e.estacoes || [], cf = e.config || {}, jan = cf.janela || null;
+      const posts = cf.dias || ['seg', 'qua', 'sex'], hp = cf.hora || '05:30', r = e.resultados || null, prog = e.programa || {};
+      const pend = itens.filter(i => i.canal === c.slug && i.status === 'pendente');
+      const [rot, cls] = st[c.status] || st.montando, vivo = dkPcVivo(c.pc_visto_em);
+      const diasTxt = posts.map(d => DK_DIA_NOME[d].toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' e $1');
+      const ativos = vids.filter(v => v.estacao !== 'no_ar');
+      const fazendo = ativos.filter(v => v.status === 'fazendo'), parados = ativos.filter(v => ['erro', 'ajuste'].includes(v.status));
+      const frase = !vivo ? 'O PC está desligado ou sem internet. Nada anda até ele voltar.'
+        : fazendo.length ? `O PC está trabalhando no Salmo ${fazendo.map(v => v.salmo).join(', ')}.`
+        : pend.length ? `Está tudo parado esperando ${pend.length === 1 ? 'uma decisão sua' : pend.length + ' decisões suas'}.`
+        : parados.length ? `${parados.length} vídeo${parados.length > 1 ? 's' : ''} em ajuste ou travado${parados.length > 1 ? 's' : ''}. O Claude refaz na próxima rodada (10h ou 16h).`
+        : ativos.length ? 'Os vídeos estão na fila, esperando a vez.' : 'Nenhum vídeo na linha agora.';
+      const mes = prog.mes || '', nomeMes = prog.nome || (mes ? `${DK_MES[+mes.slice(5) - 1]} de ${mes.slice(0, 4)}` : '');
+      const doMes = vids.filter(v => mes && (v.data || '').startsWith(mes)).sort((a, b) => a.data.localeCompare(b.data));
+      const falta = (prog.dias || []).length - doMes.length, aprovada = doMes.length > 0 && falta <= 0;
+      const atrasados = ativos.filter(v => v.data_passou);
+      return `
+      <div class="card dk-oque"><div class="cb">
+        <div class="dk-oque-t"><h3>${esc(c.nome)}</h3><span class="pill ${cls}">${rot}</span>
+          ${c.link ? `<a class="btn sm" href="${esc(c.link)}" target="_blank" rel="noopener">${ico('link', 13)} Abrir no ${esc(c.plataforma || 'YouTube')}</a>` : ''}</div>
+        <p class="dk-oque-p">Canal de ${esc(c.plataforma || 'YouTube')} sem rosto: <b>${esc(c.nicho || 'vídeos narrados')}</b>.
+          Sai <b>${posts.length} vídeos longos por semana</b> (${diasTxt}, às ${hp}) e <b>um Short por dia</b>, ao meio-dia.</p>
+        <div class="dk-como"><div><small>// quem faz</small><p>O computador escreve, narra, edita e publica sozinho.</p></div>
+          <div><small>// quem decide</small><p>O Philipe aprova a pauta do mês, o roteiro, a prévia e o título.</p></div>
+          <div><small>// quando produz</small><p>${jan ? `Só na madrugada de ${jan.dias.map(x => DK_DIA_NOME[x].toLowerCase()).join(' e ')}, das ${jan.inicio}h às ${jan.fim}h.` : 'A qualquer hora, conforme os vídeos avançam.'}</p></div></div>
+        ${c.status !== 'no_ar' ? `<p class="dk-nota">${ico('alert', 13)} Em montagem: o formato do vídeo ainda está sendo fechado. Nada foi publicado.</p>` : ''}
+      </div></div>
+
+      <div class="dk-sec"><i>1</i><div><b>Resultados</b><span>Os números do canal no YouTube${r && r.em ? ` · atualizado ${dkVisto(r.em)}` : ''}</span></div></div>
+      ${r ? `<div class="tiles stg th3">
+        <div class="tile"><div class="ic">${ico('users', 18)}</div><div class="n">${num(r.inscritos)}</div><div class="l">inscritos</div></div>
+        <div class="tile"><div class="ic">${ico('play', 18)}</div><div class="n">${num(r.views)}</div><div class="l">visualizações no total</div></div>
+        <div class="tile"><div class="ic">${ico('film', 18)}</div><div class="n">${num(r.no_ar != null ? r.no_ar : r.videos)}</div><div class="l">vídeos no ar</div></div></div>
+        <div class="card"><div class="cb">${(r.top || []).length ? `<div class="dk-top">${r.top.map((v, n) => `<a href="https://youtu.be/${esc(v.id)}" target="_blank" rel="noopener"><i>${n + 1}</i><b>${esc(v.titulo)}</b><span>${num(v.views)} views</span></a>`).join('')}</div>`
+          : `<p class="dk-nada">Ainda não tem vídeo no ar, então não há resultado pra mostrar. Os mais vistos aparecem aqui depois da primeira publicação.</p>`}</div></div>`
+        : `<div class="card"><div class="cb"><p class="dk-nada">O PC ainda não mandou os números do YouTube. Eles chegam sozinhos quando ele estiver ligado.</p></div></div>`}
+
+      <div class="dk-sec"><i>2</i><div><b>Agora</b><span>O que está acontecendo neste momento</span></div></div>
+      <div class="card"><div class="cb">
+        <div class="dk-agora ${vivo ? (pend.length ? 'voce' : 'ok') : 'bad'}"><b>${frase}</b>
+          <span>${vivo ? 'PC ligado' : 'PC parado'} · falou com o hub ${dkVisto(c.pc_visto_em)}${jan ? ` · próxima madrugada de produção: ${dkProxMadrugada(jan)}` : ''}</span></div>
+        ${pend.length ? `<div class="dk-lin voce"><span class="dk-e voce">Esperando você</span><div><b>${pend.length} ${pend.length === 1 ? 'item' : 'itens'} pra decidir</b>
+          <small>${pend.slice(0, 3).map(i => esc(i.titulo)).join(' · ')}${pend.length > 3 ? ' · …' : ''}</small></div><button class="btn sm" data-act="aprovar">Decidir agora</button></div>` : ''}
+        ${ativos.map(v => { const [k, rot2, det] = dkEstado(v, ests, jan, e.produzindo); return `<div class="dk-lin"><span class="dk-e ${k}">${rot2}</span>
+          <div><b>Salmo ${esc(v.salmo)}</b><small>${esc(det)}</small></div><em${v.data_passou ? ' class="bad"' : ''}>${v.data_passou ? 'era pra ' : 'entra no ar '}${esc(v.data_br || '')}</em></div>`; }).join('')}
+        ${!ativos.length && !pend.length ? `<p class="dk-nada">Nenhum vídeo em produção.</p>` : ''}
+        ${atrasados.length ? `<p class="dk-nota">${atrasados.length} vídeo${atrasados.length > 1 ? 's' : ''} com a data de publicação vencida: ${atrasados.length > 1 ? 'ficaram' : 'ficou'} do formato antigo e ${atrasados.length > 1 ? 'precisam' : 'precisa'} de data nova antes de entrar no ar.</p>` : ''}
+      </div></div>
+
+      <div class="dk-sec"><i>3</i><div><b>Programado</b><span>${nomeMes ? `Calendário de ${esc(nomeMes)}` : 'Calendário do mês'}</span></div></div>
+      <div class="card"><div class="cb">${mes ? `${dkCalendario(mes, prog.dias || [], vids, ests, jan)}
+        <div class="dk-leg"><span><i class="post"></i>dia de vídeo, às ${hp}</span>${jan ? '<span><i class="prod"></i>madrugada de produção</span>' : ''}<span><i class="tem"></i>salmo já definido</span></div>`
+        : `<p class="dk-nada">O calendário aparece quando o PC mandar a programação do mês.</p>`}</div></div>
+
+      <div class="dk-sec"><i>4</i><div><b>Aprovado pro mês</b><span>${nomeMes ? `Os salmos de ${esc(nomeMes)} que já têm o seu sim` : 'Os salmos que já têm o seu sim'}</span></div>
+        ${mes ? `<span class="pill ${aprovada ? 'ok' : 'warn'}">${aprovada ? 'programação aprovada' : doMes.length ? `faltam ${falta}` : 'ainda não escolhida'}</span>` : ''}</div>
+      <div class="card"><div class="cb">${doMes.length ? `<div class="dk-apr">${doMes.map(v => { const [k, rot2] = dkEstado(v, ests, jan, e.produzindo);
+          return `<div><em>${dkDataBr(v.data)}</em><b>Salmo ${esc(v.salmo)}</b><span class="dk-e ${k}">${rot2}</span></div>`; }).join('')}</div>`
+        : `<div class="dk-vazio"><b>Nenhum salmo aprovado ainda${nomeMes ? ` pra ${esc(nomeMes)}` : ''}.</b>
+            <span>${(prog.dias || []).length ? `O mês tem ${prog.dias.length} dias de vídeo. ` : ''}${prog.status === 'aprovar' ? 'A lista de sugestões já está pronta, esperando a escolha.' : prog.status === 'fazendo' ? 'O Pesquisador está montando a lista de sugestões.' : `A lista de sugestões sai a partir do dia ${(cf.referencias || {}).dia_mes || 20}.`}</span>
+            ${prog.status === 'aprovar' ? `<button class="btn" data-act="aprovar">Escolher os salmos do mês</button>` : ''}</div>`}</div></div>`;
     };
-    return `<div class="head"><div><h2>Canais</h2><div class="sub">Cada canal e onde está cada vídeo na linha. Quem trabalha é o PC; aqui é a vista.</div></div></div>
+    return `<div class="head"><div><h2>Visão geral</h2><div class="sub">O que é o canal, como ele está indo, o que acontece agora e o que vem pela frente.</div></div>
+        <button class="btn sm ghost" data-act="rotina">${ico('cal', 14)} Ver a rotina</button></div>
       ${DK.avisoBanco()}
-      ${canais.length ? canais.map(canal).join('') : `<div class="card">${vazio('film', 'Nenhum canal ainda', 'Assim que o PC falar com o hub, o canal aparece aqui com a esteira.')}</div>`}`;
+      ${canais.length ? canais.map(canal).join('') : `<div class="card">${vazio('film', 'Nenhum canal ainda', 'Assim que o PC falar com o hub, o canal aparece aqui.')}</div>`}`;
   },
-  acoes: { aprovar() { DK.aba = 'pendente'; vai('darkAprovar'); } }
+  acoes: { aprovar() { DK.aba = 'pendente'; vai('darkAprovar'); }, rotina() { vai('darkRotina'); } }
 };
 
 /* Rotina: a semana do canal e o caminho de um vídeo, com quem faz cada parte.
    Os horários vêm da agenda que o PC manda junto com a esteira (linha_config.json). */
-const DK_DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
-const DK_DIA_NOME = { seg:'Segunda', ter:'Terça', qua:'Quarta', qui:'Quinta', sex:'Sexta', 'sáb':'Sábado', dom:'Domingo' };
 const DK_PASSOS = {
   pauta:     ['Uma vez por mês, o Pesquisador mede a procura no YouTube e traz a lista.', 'Você escolhe os salmos do mês seguinte, aqui no hub.'],
   roteiro:   ['O Claude escreve o roteiro e 3 títulos, às 10h e às 16h.', 'Você lê e aprova, ou diz o que mudar.'],
