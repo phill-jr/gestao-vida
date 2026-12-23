@@ -1344,6 +1344,14 @@ kbd{font:600 11px Inter;background:var(--surface2);border:1px solid var(--line);
 .dk-passo p{font-size:13.5px;color:var(--txt2);margin-top:4px;line-height:1.45}
 .dk-passo p.v{color:var(--txt);font-weight:600}
 .dk-passo.portao>i{background:var(--warn);color:#fff}
+.dk-pts{display:grid;gap:7px}
+.dk-pt{display:grid;grid-template-columns:24px 1fr;column-gap:10px;row-gap:1px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);
+  background:var(--surface);color:var(--txt);cursor:pointer;font:inherit}
+.dk-pt i{grid-row:1/span 3;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--line2);display:grid;place-items:center;color:transparent;align-self:start;margin-top:1px}
+.dk-pt b{font-size:14.5px}.dk-pt span{font-size:12.5px;color:var(--txt2)}.dk-pt small{font-size:11.5px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dk-pt:hover{border-color:var(--txt)}
+.dk-pt.on{border-color:var(--txt);background:var(--surface2)}.dk-pt.on i{background:var(--ac);border-color:var(--ac);color:var(--ac-fg)}
+.dk-bts .btn:disabled{opacity:.45;cursor:not-allowed}
 </style>
 <style>
 /* ═══ login do Think, no desenho do login do Hub (08/11/2026) ═══ */
@@ -10394,13 +10402,19 @@ const DK_EXEMPLO = {
     { id:'e2', canal:'um-salmo-por-dia', chave:'linha:121:thumb', origem:'linha', tipo:'titulo', titulo:'Salmo 121 · thumb e título',
       olhar:'Escolha o título que você clicaria.', midia:[{ t:'imagem', nome:'Thumb 1' }, { t:'imagem', nome:'Thumb 2' }],
       opcoes:['De onde vem o meu socorro', 'O Salmo de quem não dorme em paz', 'Levanta os olhos: Salmo 121'], status:'pendente', motivos:[], criado_em:new Date().toISOString() },
+    { id:'e4', canal:'um-salmo-por-dia', chave:'linha:pauta:2027-01-04', origem:'linha', tipo:'pauta', titulo:'Pautas da semana 04/01–08/01',
+      olhar:'Escolha 3 salmos. A lista vem da procura no YouTube.', midia:[], status:'pendente', motivos:[], criado_em:new Date().toISOString(),
+      opcoes:[{ salmo:139, media:1708901, videos:5, exemplo:'Salmo 139 - Oração poderosa para se cercar da Proteção Divina' },
+        { salmo:35, media:1665403, videos:4, exemplo:'Salmo 35, o mais poderoso para quebrar feitiços' },
+        { salmo:27, media:902110, videos:7, exemplo:'Salmo 27: o Senhor é a minha luz' },
+        { salmo:46, media:611004, videos:3, exemplo:'Salmo 46: Deus é o nosso refúgio' }] },
     { id:'e3', canal:'um-salmo-por-dia', chave:'avulso:exemplo-3', origem:'avulso', tipo:'estilo', titulo:'Amostra boneco palito',
       olhar:'Serve como formato do canal?', midia:[], opcoes:[], status:'reprovado', motivos:['Visual fora do estilo'], comentario:'Quero cavaleiro desenhado, não palito.',
       decidido_em:new Date().toISOString(), aplicado_em:new Date().toISOString(), aplicado_nota:'anotado nas decisões do canal', criado_em:new Date().toISOString() }
   ]
 };
 const DK = {
-  aba: 'pendente', ligado: true, urls: {},
+  aba: 'pendente', ligado: true, urls: {}, sel: {}, itens: [], precisa: 3,
   async carrega() {
     if (PREVIA) {
       if (!localStorage.getItem('think:dark_itens')) { TH.lsGrava('dark_itens', DK_EXEMPLO.itens); TH.lsGrava('dark_canais', DK_EXEMPLO.canais); }
@@ -10454,11 +10468,21 @@ function dkMidia(i) {
     return `<figure><video controls preload="metadata" playsinline src="${esc(u)}"></video>${ms.length > 1 ? `<figcaption>${esc(m.nome)}</figcaption>` : ''}</figure>`;
   }).join('')}</div>`;
 }
+const dkMil = n => n == null ? '' : n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' mi' : n >= 1e3 ? Math.round(n / 1e3) + ' mil' : String(n);
+function dkPautas(i) {
+  const n = DK.precisa, sel = DK.sel[i.id] ||= new Set();
+  return `<div class="dk-pts" data-pts="${i.id}">${(i.opcoes || []).map(o => `<button class="dk-pt${sel.has(o.salmo) ? ' on' : ''}" data-act="pt" data-id="${i.id}" data-s="${o.salmo}" aria-pressed="${sel.has(o.salmo)}">
+      <i>${ico('check', 13)}</i><b>Salmo ${esc(o.salmo)}</b><span>${dkMil(o.media)} views por vídeo · ${esc(o.videos ?? '?')} vídeos</span>
+      ${o.exemplo ? `<small>${esc(o.exemplo)}</small>` : ''}</button>`).join('')}</div>
+    <div class="dk-bts"><button class="btn dk-sim" data-act="pt-ok" data-id="${i.id}" ${sel.size === n ? '' : 'disabled'}>${ico('check', 15)}<span data-ptct>Confirmar ${sel.size} de ${n}</span></button>
+      <button class="btn ghost dk-nao" data-act="nao" data-id="${i.id}">${ico('x', 15)}Nenhuma serve</button></div>`;
+}
 function dkCartao(i, canais) {
   const canal = canais.find(c => c.slug === i.canal)?.nome || i.canal;
   const ops = i.opcoes || [], pend = i.status === 'pendente';
   let pe;
-  if (pend) {
+  if (pend && i.tipo === 'pauta') pe = dkPautas(i);
+  else if (pend) {
     pe = ops.length
       ? `<div class="dk-ops">${ops.map((o, n) => `<button class="dk-op" data-act="sim" data-id="${i.id}" data-n="${n + 1}">
           <i>${n + 1}</i><span>${esc(o)}</span><em>Aprovar com este</em></button>`).join('')}</div>
@@ -10469,7 +10493,8 @@ function dkCartao(i, canais) {
     const sim = i.status === 'aprovado';
     pe = `<div class="dk-dec ${sim ? 'ok' : 'bad'}">
         <div class="dk-dec-t">${ico(sim ? 'check' : 'x', 15)}<b>${sim ? 'Aprovado' : 'Não aprovado'}</b><span>${dkQuando(i.decidido_em)}</span></div>
-        ${sim && i.escolha && ops[i.escolha - 1] ? `<p>Ficou com o ${i.escolha}: ${esc(ops[i.escolha - 1])}</p>` : ''}
+        ${sim && i.tipo === 'pauta' ? `<p>Ficou com: ${ops.filter(o => o.escolhido).map(o => 'Salmo ' + esc(o.salmo)).join(', ')}</p>` : ''}
+        ${sim && i.tipo !== 'pauta' && i.escolha && ops[i.escolha - 1] ? `<p>Ficou com o ${i.escolha}: ${esc(ops[i.escolha - 1])}</p>` : ''}
         ${(i.motivos || []).length ? `<div class="dk-mot">${i.motivos.map(m => `<span class="pill dim">${esc(m)}</span>`).join('')}</div>` : ''}
         ${i.comentario ? `<p>${esc(i.comentario)}</p>` : ''}
       </div>
@@ -10493,6 +10518,7 @@ R.darkAprovar = {
   label:'Aprovar', icone:'check', titulo:'Canais Dark · Aprovar',
   async dados() {
     const d = await DK.carrega();
+    DK.itens = d.itens; DK.precisa = d.canais[0]?.esteira?.precisa || 3;
     await DK.assina(d.itens.filter(i => i.status === DK.aba).slice(0, 40));
     return d;
   },
@@ -10526,11 +10552,12 @@ R.darkAprovar = {
         decidido_em:new Date().toISOString(), aplicado_em:null, aplicado_nota:null })) { toast('Aprovado. O PC segue a linha.'); pinta(); }
     },
     nao(b) {
-      const id = b.dataset.id;
+      const id = b.dataset.id, pauta = DK.itens.find(x => x.id === id)?.tipo === 'pauta';
+      const mots = pauta ? ['Tema repetido', 'Não combina com o canal', 'Quero outros salmos'] : DK_MOTIVOS;
       modal({
         titulo:'Não aprovar', ok:'Não aprovar', largura:520,
         corpo:`<div class="dk-f"><label class="dk-l">O que pegou</label>
-            <div class="dk-chips">${DK_MOTIVOS.map(m => `<label><input type="checkbox" value="${esc(m)}"><span>${esc(m)}</span></label>`).join('')}</div>
+            <div class="dk-chips">${mots.map(m => `<label><input type="checkbox" value="${esc(m)}"><span>${esc(m)}</span></label>`).join('')}</div>
             <label class="dk-l" for="dk-com">O que mudar</label>
             <textarea id="dk-com" rows="4" placeholder="Com as suas palavras. É isso que o Claude lê pra refazer."></textarea></div>`,
         onOk: async mask => {
@@ -10544,6 +10571,19 @@ R.darkAprovar = {
           return ok;
         }
       });
+    },
+    pt(b) {
+      const sel = DK.sel[b.dataset.id] ||= new Set(), s = +b.dataset.s, n = DK.precisa;
+      if (sel.has(s)) sel.delete(s); else if (sel.size < n) sel.add(s); else return toast(`São só ${n}. Tire um pra trocar.`);
+      b.classList.toggle('on', sel.has(s)); b.setAttribute('aria-pressed', sel.has(s));
+      const ok = b.closest('.dk-corpo').querySelector('[data-act="pt-ok"]');
+      ok.disabled = sel.size !== n; ok.querySelector('[data-ptct]').textContent = `Confirmar ${sel.size} de ${n}`;
+    },
+    async 'pt-ok'(b) {
+      const i = DK.itens.find(x => x.id === b.dataset.id), sel = DK.sel[b.dataset.id]; if (!i || !sel || sel.size !== DK.precisa) return;
+      const opcoes = (i.opcoes || []).map(o => ({ ...o, escolhido: sel.has(o.salmo) }));
+      if (await DK.grava(i.id, { status:'aprovado', opcoes, escolha:null, motivos:[], comentario:null,
+        decidido_em:new Date().toISOString(), aplicado_em:null, aplicado_nota:null })) { toast('Pautas escolhidas. O PC cria os vídeos na linha.'); pinta(); }
     },
     async desfazer(b) {
       if (await DK.grava(b.dataset.id, { status:'pendente', escolha:null, motivos:[], comentario:null, decidido_em:null })) pinta();
@@ -10588,7 +10628,7 @@ R.rendaDark = {
 const DK_DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
 const DK_DIA_NOME = { seg:'Segunda', ter:'Terça', qua:'Quarta', qui:'Quinta', sex:'Sexta', 'sáb':'Sábado', dom:'Domingo' };
 const DK_PASSOS = {
-  pauta:     ['O Pesquisador mede a procura no YouTube e traz 10 salmos.', 'Você escolhe 3. Esse passo ainda é na Central do PC.'],
+  pauta:     ['O Pesquisador mede a procura no YouTube e traz 10 salmos.', 'Você escolhe 3, aqui no hub.'],
   roteiro:   ['O Claude escreve o roteiro e 3 títulos, às 10h e às 16h.', 'Você lê e aprova, ou diz o que mudar.'],
   captacao:  ['O PC grava a voz e busca o fundo de cada cena.', ''],
   edicao:    ['O PC monta o vídeo, a legenda e os Shorts.', 'Você assiste à prévia e aprova, ou diz o que mudar.'],
