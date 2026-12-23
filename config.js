@@ -17,6 +17,6 @@
    ═══════════════════════════════════════════════════════════════════ */
 
 window.MI_CONFIG = {
-  url: "https://ivkmsrypetpcmaatbvtx.supabase.co",
-  key: "sb_publishable_qMGtHperzU7aXq5Tnf2XFA_TdQGnM4M"
+  url: "https://rpqxcskakuphpyglnrib.supabase.co",
+  key: "sb_publishable_xhh-g0rT6DsvBphFiv7fnQ_i9PICYpC"
 };
