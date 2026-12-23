@@ -10402,8 +10402,8 @@ const DK_EXEMPLO = {
     { id:'e2', canal:'um-salmo-por-dia', chave:'linha:121:thumb', origem:'linha', tipo:'titulo', titulo:'Salmo 121 · thumb e título',
       olhar:'Escolha o título que você clicaria.', midia:[{ t:'imagem', nome:'Thumb 1' }, { t:'imagem', nome:'Thumb 2' }],
       opcoes:['De onde vem o meu socorro', 'O Salmo de quem não dorme em paz', 'Levanta os olhos: Salmo 121'], status:'pendente', motivos:[], criado_em:new Date().toISOString() },
-    { id:'e4', canal:'um-salmo-por-dia', chave:'linha:pauta:2027-01-04', origem:'linha', tipo:'pauta', titulo:'Pautas da semana 04/01–08/01',
-      olhar:'Escolha 3 salmos. A lista vem da procura no YouTube.', midia:[], status:'pendente', motivos:[], criado_em:new Date().toISOString(),
+    { id:'e4', canal:'um-salmo-por-dia', chave:'linha:pauta:2027-01', origem:'linha', tipo:'pauta', titulo:'Pautas de janeiro de 2027',
+      olhar:'Escolha os 3 salmos do mês, um por dia de vídeo.', midia:[], status:'pendente', motivos:[], criado_em:new Date().toISOString(),
       opcoes:[{ salmo:139, media:1708901, videos:5, exemplo:'Salmo 139 - Oração poderosa para se cercar da Proteção Divina' },
         { salmo:35, media:1665403, videos:4, exemplo:'Salmo 35, o mais poderoso para quebrar feitiços' },
         { salmo:27, media:902110, videos:7, exemplo:'Salmo 27: o Senhor é a minha luz' },
@@ -10413,7 +10413,18 @@ const DK_EXEMPLO = {
       decidido_em:new Date().toISOString(), aplicado_em:new Date().toISOString(), aplicado_nota:'anotado nas decisões do canal', criado_em:new Date().toISOString() }
   ]
 };
+/* A página fica até 10 minutos guardada no navegador. Em 23/12 isso fez uma tela antiga gravar uma
+   escolha de pauta incompleta. Por isso a tela Aprovar confere, uma vez por visita, se saiu versão nova. */
+const DK_VERSAO = '1798006309';
 const DK = {
+  nova: false, checou: false,
+  async confere() {
+    if (PREVIA || this.checou) return; this.checou = true;
+    try {
+      const t = await (await fetch(location.pathname + '?v=' + Date.now(), { cache:'no-store' })).text();
+      const m = t.match(/DK_VERSAO = '(\d+)'/); this.nova = !!m && m[1] !== DK_VERSAO;
+    } catch { /* sem rede: segue com a que tem */ }
+  },
   aba: 'pendente', ligado: true, urls: {}, sel: {}, itens: [], precisa: 3,
   async carrega() {
     if (PREVIA) {
@@ -10517,7 +10528,7 @@ function dkCartao(i, canais) {
 R.darkAprovar = {
   label:'Aprovar', icone:'check', titulo:'Canais Dark · Aprovar',
   async dados() {
-    const d = await DK.carrega();
+    const [d] = await Promise.all([DK.carrega(), DK.confere()]);
     DK.itens = d.itens; DK.precisa = d.canais[0]?.esteira?.precisa || 3;
     await DK.assina(d.itens.filter(i => i.status === DK.aba).slice(0, 40));
     return d;
@@ -10535,6 +10546,9 @@ R.darkAprovar = {
     }[DK.aba];
     return `<div class="head"><div><h2>Aprovar</h2><div class="sub">Tudo que os canais fizeram e está esperando um sim ou um não seu.</div></div></div>
       ${DK.avisoBanco()}
+      ${DK.nova ? `<div class="th-aviso">${ico('refresh', 15)}<div><b>Saiu uma versão nova desta tela</b>
+        <span>Atualize antes de decidir, pra não gravar com a tela antiga.</span></div>
+        <button class="btn sm" data-act="atualizar" style="margin-left:auto">Atualizar agora</button></div>` : ''}
       <div class="tiles stg th3">
         <div class="tile${n('pendente') ? ' warn' : ''}"><div class="ic">${ico('clock', 18)}</div><div class="n">${n('pendente')}</div><div class="l">esperando você</div></div>
         <div class="tile"><div class="ic">${ico('refresh', 18)}</div><div class="n">${espera}</div><div class="l">decididas, esperando o PC ler</div></div>
@@ -10546,6 +10560,7 @@ R.darkAprovar = {
   },
   acoes: {
     aba(b) { DK.aba = b.dataset.v; pinta(); },
+    atualizar() { location.replace(location.pathname + '?v=' + Date.now() + location.hash); },
     async sim(b) {
       const n = b.dataset.n ? +b.dataset.n : null;
       if (await DK.grava(b.dataset.id, { status:'aprovado', escolha:n, motivos:[], comentario:null,
@@ -10583,7 +10598,7 @@ R.darkAprovar = {
       const i = DK.itens.find(x => x.id === b.dataset.id), sel = DK.sel[b.dataset.id]; if (!i || !sel || sel.size !== DK.precisa) return;
       const opcoes = (i.opcoes || []).map(o => ({ ...o, escolhido: sel.has(o.salmo) }));
       if (await DK.grava(i.id, { status:'aprovado', opcoes, escolha:null, motivos:[], comentario:null,
-        decidido_em:new Date().toISOString(), aplicado_em:null, aplicado_nota:null })) { toast('Pautas escolhidas. O PC cria os vídeos na linha.'); pinta(); }
+        decidido_em:new Date().toISOString(), aplicado_em:null, aplicado_nota:null })) { toast('Pautas do mês escolhidas. O PC cria os vídeos na linha.'); pinta(); }
     },
     async desfazer(b) {
       if (await DK.grava(b.dataset.id, { status:'pendente', escolha:null, motivos:[], comentario:null, decidido_em:null })) pinta();
@@ -10628,7 +10643,7 @@ R.rendaDark = {
 const DK_DIAS = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
 const DK_DIA_NOME = { seg:'Segunda', ter:'Terça', qua:'Quarta', qui:'Quinta', sex:'Sexta', 'sáb':'Sábado', dom:'Domingo' };
 const DK_PASSOS = {
-  pauta:     ['O Pesquisador mede a procura no YouTube e traz 10 salmos.', 'Você escolhe 3, aqui no hub.'],
+  pauta:     ['Uma vez por mês, o Pesquisador mede a procura no YouTube e traz a lista.', 'Você escolhe os salmos do mês seguinte, aqui no hub.'],
   roteiro:   ['O Claude escreve o roteiro e 3 títulos, às 10h e às 16h.', 'Você lê e aprova, ou diz o que mudar.'],
   captacao:  ['O PC grava a voz e busca o fundo de cada cena.', ''],
   edicao:    ['O PC monta o vídeo, a legenda e os Shorts.', 'Você assiste à prévia e aprova, ou diz o que mudar.'],
@@ -10644,7 +10659,7 @@ R.darkRotina = {
     const c = canais[0];
     if (!c) return `<div class="head"><div><h2>Rotina</h2></div></div>${DK.avisoBanco()}
       <div class="card">${vazio('cal', 'Sem rotina ainda', 'Assim que o PC falar com o hub, a agenda do canal aparece aqui.')}</div>`;
-    const e = c.esteira || {}, cf = e.config || {}, ref = cf.referencias || { dia:'seg', hora:8 };
+    const e = c.esteira || {}, cf = e.config || {}, ref = { dia_mes:20, hora:8, ...(cf.referencias || {}) };
     const posts = cf.dias || ['seg', 'qua', 'sex'], hp = cf.hora || '05:30';
     const hoje = DK_DIAS[(new Date().getDay() + 6) % 7];
     const pend = itens.filter(i => i.status === 'pendente').length;
@@ -10652,7 +10667,6 @@ R.darkRotina = {
     const montando = c.status !== 'no_ar';
     const dia = d => {
       const pc = [], voce = [];
-      if (d === ref.dia) { pc.push([`${ref.hora}h`, 'Pesquisador traz 10 salmos']); voce.push('Escolher 3 pautas'); }
       if (posts.includes(d)) pc.push([hp, 'Vídeo longo entra no ar']);
       pc.push(['12h', 'Short do dia entra no ar']);
       if (d === 'sex') pc.push(['17h', 'Fecha o resumo da semana']);
@@ -10673,15 +10687,15 @@ R.darkRotina = {
         <div class="tile ${dkPcVivo(c.pc_visto_em) ? 'ok' : 'bad'}"><div class="ic">${ico('zap', 18)}</div><div class="n dk-n">${dkPcVivo(c.pc_visto_em) ? 'PC ligado' : 'PC parado'}</div>
           <div class="l">olha a linha a cada minuto · ${dkVisto(c.pc_visto_em)}</div></div>
       </div>
-      <div class="card"><div class="ch"><h3>${ico('user', 15)} A sua parte</h3><span class="push sm2">4 decisões por vídeo, o resto é automático</span></div>
+      <div class="card"><div class="ch"><h3>${ico('user', 15)} A sua parte</h3><span class="push sm2">1 escolha por mês e 3 decisões por vídeo; o resto é automático</span></div>
         <div class="cb"><div class="dk-parte">
-          <div><i>1</i><b>Pauta</b><span>${DK_DIA_NOME[ref.dia]}, depois das ${ref.hora}h: escolher ${e.precisa || posts.length} salmos entre 10.</span></div>
+          <div><i>1</i><b>Pauta</b><span>Uma vez por mês, a partir do dia ${ref.dia_mes}: escolher os salmos do mês seguinte, um por dia de vídeo.</span></div>
           <div><i>2</i><b>Roteiro</b><span>Ler e aprovar o texto de cada vídeo.</span></div>
           <div><i>3</i><b>Prévia</b><span>Assistir ao vídeo montado e aprovar.</span></div>
           <div><i>4</i><b>Título</b><span>Escolher 1 entre 3, com as thumbs.</span></div>
         </div><p class="dk-nota">Não aprovar também é resposta: você marca o motivo, escreve o que mudar e o Claude refaz na rodada seguinte (10h ou 16h).</p></div></div>
       <div class="card" style="margin-top:14px"><div class="ch"><h3>${ico('cal', 15)} A semana</h3>
-        <span class="push sm2">${posts.length} vídeos longos às ${hp} · Short todo dia às 12h</span></div>
+        <span class="push sm2">${posts.length} vídeos longos por semana às ${hp} · Short todo dia às 12h · pautas do mês: dia ${ref.dia_mes}</span></div>
         <div class="cb"><div class="dk-semana">${DK_DIAS.map(dia).join('')}</div></div></div>
       <div class="card" style="margin-top:14px"><div class="ch"><h3>${ico('film', 15)} O caminho de um vídeo</h3><span class="push sm2">da pauta ao ar</span></div>
         <div class="cb"><div class="dk-caminho">${ests.map((s, n) => {
