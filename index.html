@@ -1352,6 +1352,8 @@ kbd{font:600 11px Inter;background:var(--surface2);border:1px solid var(--line);
 .dk-pt:hover{border-color:var(--txt)}
 .dk-pt.on{border-color:var(--txt);background:var(--surface2)}.dk-pt.on i{background:var(--ac);border-color:var(--ac);color:var(--ac-fg)}
 .dk-bts .btn:disabled{opacity:.45;cursor:not-allowed}
+.dk-dia.prod{background:var(--surface2)}
+.dk-dia-t em.p{background:var(--txt);color:var(--surface);border-color:var(--txt)}
 </style>
 <style>
 /* ═══ login do Think, no desenho do login do Hub (08/11/2026) ═══ */
@@ -10415,7 +10417,7 @@ const DK_EXEMPLO = {
 };
 /* A página fica até 10 minutos guardada no navegador. Em 23/12 isso fez uma tela antiga gravar uma
    escolha de pauta incompleta. Por isso a tela Aprovar confere, uma vez por visita, se saiu versão nova. */
-const DK_VERSAO = '1798006309';
+const DK_VERSAO = '1798006391';
 const DK = {
   nova: false, checou: false,
   async confere() {
@@ -10645,8 +10647,8 @@ const DK_DIA_NOME = { seg:'Segunda', ter:'Terça', qua:'Quarta', qui:'Quinta', s
 const DK_PASSOS = {
   pauta:     ['Uma vez por mês, o Pesquisador mede a procura no YouTube e traz a lista.', 'Você escolhe os salmos do mês seguinte, aqui no hub.'],
   roteiro:   ['O Claude escreve o roteiro e 3 títulos, às 10h e às 16h.', 'Você lê e aprova, ou diz o que mudar.'],
-  captacao:  ['O PC grava a voz e busca o fundo de cada cena.', ''],
-  edicao:    ['O PC monta o vídeo, a legenda e os Shorts.', 'Você assiste à prévia e aprova, ou diz o que mudar.'],
+  captacao:  ['O PC grava a voz e busca o fundo de cada cena. Só roda na madrugada de produção.', ''],
+  edicao:    ['O PC monta o vídeo, a legenda e os Shorts. Só roda na madrugada de produção.', 'Você assiste à prévia e aprova, ou diz o que mudar.'],
   thumb:     ['O PC gera 3 thumbs.', 'Você escolhe o título.'],
   programar: ['O PC sobe o vídeo e os Shorts no YouTube, já com data e hora.', ''],
   validar:   ['O Fiscal confere se o vídeo entrou no ar na hora marcada.', ''],
@@ -10661,18 +10663,20 @@ R.darkRotina = {
       <div class="card">${vazio('cal', 'Sem rotina ainda', 'Assim que o PC falar com o hub, a agenda do canal aparece aqui.')}</div>`;
     const e = c.esteira || {}, cf = e.config || {}, ref = { dia_mes:20, hora:8, ...(cf.referencias || {}) };
     const posts = cf.dias || ['seg', 'qua', 'sex'], hp = cf.hora || '05:30';
+    const jan = cf.janela || null;
     const hoje = DK_DIAS[(new Date().getDay() + 6) % 7];
     const pend = itens.filter(i => i.status === 'pendente').length;
     const vids = e.videos || [], travados = vids.filter(v => ['erro', 'ajuste'].includes(v.status) || v.data_passou).length;
     const montando = c.status !== 'no_ar';
     const dia = d => {
       const pc = [], voce = [];
+      if (jan && jan.dias.includes(d)) pc.push([`${jan.inicio}h`, `Produção: voz, edição e render, até as ${jan.fim}h`]);
       if (posts.includes(d)) pc.push([hp, 'Vídeo longo entra no ar']);
       pc.push(['12h', 'Short do dia entra no ar']);
       if (d === 'sex') pc.push(['17h', 'Fecha o resumo da semana']);
       voce.push('Aprovar o que chegar na fila');
-      return `<div class="dk-dia${d === hoje ? ' hoje' : ''}${posts.includes(d) ? ' post' : ''}">
-        <div class="dk-dia-t"><b>${DK_DIA_NOME[d]}</b>${d === hoje ? '<i>hoje</i>' : ''}${posts.includes(d) ? '<em>dia de vídeo</em>' : ''}</div>
+      return `<div class="dk-dia${d === hoje ? ' hoje' : ''}${posts.includes(d) ? ' post' : ''}${jan && jan.dias.includes(d) ? ' prod' : ''}">
+        <div class="dk-dia-t"><b>${DK_DIA_NOME[d]}</b>${d === hoje ? '<i>hoje</i>' : ''}${posts.includes(d) ? '<em>dia de vídeo</em>' : ''}${jan && jan.dias.includes(d) ? '<em class="p">madrugada de produção</em>' : ''}</div>
         <div class="dk-quem"><small>// o PC</small>${pc.map(([h, t]) => `<p><span>${h}</span>${t}</p>`).join('')}</div>
         <div class="dk-quem"><small>// o Claude</small><p><span>10h</span>Roteiros e ajustes</p><p><span>16h</span>Roteiros e ajustes</p></div>
         <div class="dk-quem voce"><small>// você</small>${voce.map(t => `<p>${t}</p>`).join('')}</div></div>`;
@@ -10693,7 +10697,8 @@ R.darkRotina = {
           <div><i>2</i><b>Roteiro</b><span>Ler e aprovar o texto de cada vídeo.</span></div>
           <div><i>3</i><b>Prévia</b><span>Assistir ao vídeo montado e aprovar.</span></div>
           <div><i>4</i><b>Título</b><span>Escolher 1 entre 3, com as thumbs.</span></div>
-        </div><p class="dk-nota">Não aprovar também é resposta: você marca o motivo, escreve o que mudar e o Claude refaz na rodada seguinte (10h ou 16h).</p></div></div>
+        </div>${jan ? `<p class="dk-nota"><b>Produção num bloco só:</b> voz, edição e render rodam na madrugada de ${jan.dias.map(x => DK_DIA_NOME[x].toLowerCase()).join(' e ')}, das ${jan.inicio}h às ${jan.fim}h. Fora desse horário o vídeo espera na fila. O PC precisa estar ligado.</p>` : ''}
+        <p class="dk-nota">Não aprovar também é resposta: você marca o motivo, escreve o que mudar e o Claude refaz na rodada seguinte (10h ou 16h).</p></div></div>
       <div class="card" style="margin-top:14px"><div class="ch"><h3>${ico('cal', 15)} A semana</h3>
         <span class="push sm2">${posts.length} vídeos longos por semana às ${hp} · Short todo dia às 12h · pautas do mês: dia ${ref.dia_mes}</span></div>
         <div class="cb"><div class="dk-semana">${DK_DIAS.map(dia).join('')}</div></div></div>
