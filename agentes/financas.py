@@ -1,7 +1,7 @@
 r"""Agente "Finanças da casa": copia a planilha "Finanças | Casa" pro Think (tela Financeiro › Finanças).
 
-A planilha continua sendo o lugar onde vocês lançam. O Think só mostra, pra ver rápido no celular.
-Uso:  py financas.py "<planilha exportada em .xlsx>"
+Desde 29/12/2026 as contas também são editadas no Think. Mês que já foi mexido lá NÃO é copiado por cima (use --forcar pra sobrescrever).
+Uso:  py financas.py "<planilha exportada em .xlsx>" [--seco] [--forcar]
 Lê cada aba de mês (Nov 26, Dez 26, ...), as tabelas ENTRADAS e SAÍDAS, e grava uma linha por mês em fin_planilha.
 As chaves vêm de ~/.segredos/umsalmo.env (HUB_URL, HUB_CHAVE, HUB_DONO). Só biblioteca padrão + openpyxl.
 """
@@ -70,7 +70,14 @@ def main():
         envio.append({"dono": env["HUB_DONO"], "mes": mes, "linhas": linhas, "atualizado_em": dt.datetime.now(dt.timezone.utc).isoformat()})
         ent = sum(l["valor"] for l in linhas if l["lado"] == "entrada"); sai = sum(l["valor"] for l in linhas if l["lado"] == "saida")
         print(f"{mes}: {len(linhas):>3} linhas · entrou {ent:>10,.2f} · saiu {sai:>10,.2f} · saldo {ent - sai:>10,.2f}")
-    if "--seco" in sys.argv:
+    base, cab = env["HUB_URL"].rstrip("/") + "/rest/v1/fin_planilha", {"apikey": env["HUB_CHAVE"], "Authorization": "Bearer " + env["HUB_CHAVE"]}
+    if "--forcar" not in sys.argv:
+        atual = json.loads(urllib.request.urlopen(urllib.request.Request(f"{base}?select=mes,linhas&dono=eq.{env['HUB_DONO']}", headers=cab), timeout=60).read())
+        mexidos = {m["mes"] for m in atual if any(l.get("ed") for l in m["linhas"] or [])}
+        if mexidos:
+            print("Pulei, porque já foram editados no Think:", ", ".join(sorted(mexidos)))
+        envio = [e for e in envio if e["mes"] not in mexidos]
+    if "--seco" in sys.argv or not envio:
         return
     req = urllib.request.Request(env["HUB_URL"].rstrip("/") + "/rest/v1/fin_planilha?on_conflict=dono,mes", data=json.dumps(envio).encode("utf-8"), method="POST",
                                  headers={"apikey": env["HUB_CHAVE"], "Authorization": "Bearer " + env["HUB_CHAVE"], "Content-Type": "application/json",

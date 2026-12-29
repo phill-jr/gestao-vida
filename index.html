@@ -1760,7 +1760,16 @@ kbd{font:600 11px Inter;background:var(--surface2);border:1px solid var(--line);
 .tf-mc{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.tf-mc img,.tf-semlogo{width:72px;height:72px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid var(--line)}
 .tf-semlogo{display:grid;place-items:center;font-size:11px;color:var(--dim);background:var(--surface2)}.tf-mc .g{flex:1;min-width:200px;display:grid;gap:2px}.tf-mc span{font-size:12.5px;color:var(--txt2)}
 @media(max-width:620px){.tf-folha{padding:20px 16px}.tf-meta{grid-template-columns:1fr 1fr}.tf-meta>div:first-child{grid-column:1/-1}.tf-pix{flex-direction:column;align-items:flex-start}.tf-itens th,.tf-itens td{padding:7px 5px}}
-.fc-tiles .tile .n{font-size:clamp(19px,2.1vw,25px);white-space:nowrap}
+:root .tiles.fc-tiles .tile .n{font-size:25px;white-space:nowrap}.tiles.fc-tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}.fc-nav{flex-wrap:wrap}
+@media(max-width:640px){.tiles.fc-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}:root .tiles.fc-tiles .tile .n{font-size:18px}.fc-nav b{flex:1;min-width:0}}
+.dn-bts{display:flex;gap:8px;flex-wrap:wrap}.dn-ed{text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;min-width:0}.dn-ed .t,.dn-ed .m,.fc-l .g>span{display:block}.dn-ed:hover .t{text-decoration:underline;text-underline-offset:3px}
+.dn-fila{margin-top:14px;border-color:var(--ac)}.dn-p{padding:12px 16px;border-top:1px solid var(--line)}.dn-pt{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.dn-pt b{display:block;font-size:14px;overflow-wrap:anywhere}.dn-pt span{font-size:12.5px;color:var(--dim)}.dn-pt strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.dn-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.dn-ch button{min-height:36px;padding:6px 13px;border-radius:99px;border:1px solid var(--line2);background:var(--surface);font:inherit;font-size:13px;color:var(--txt);cursor:pointer}
+.dn-ch button:hover{border-color:var(--ac);color:var(--ac)}.dn-ch .mais{border-style:dashed;color:var(--dim)}.dn-mais{display:block;width:100%;padding:11px;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:13px;color:var(--txt2);cursor:pointer}
+.dn-cart{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12.5px;color:var(--txt2);padding-top:10px;margin-top:10px;border-top:1px dashed var(--line)}
+.dn-ult{display:flex;align-items:center;gap:9px;padding:9px 13px;margin-bottom:14px;border-radius:10px;background:var(--ok-bg);color:var(--ok);font-size:13px}.dn-ult span,.dn-falta span{flex:1}.dn-falta{display:flex;gap:9px;align-items:center;padding:11px 14px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:13px}
+.dn-contas{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:12.5px;color:var(--dim)}
 #tf-print{display:none}
 @media print{body.tf-imprime>*{display:none!important}body.tf-imprime>#tf-print{display:block!important}body.tf-imprime{background:#fff!important}
   body.tf-imprime .tf-folha{box-shadow:none;border-radius:0;max-width:none;min-width:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:14mm}}
@@ -12677,58 +12686,208 @@ R.thNoticias = {
   }
 };
 
-/* ══ THINK: finanças da casa (espelho da planilha) e faturas da agência (29/12/2026) ══
-   Finanças: a planilha "Finanças | Casa" continua sendo onde o casal lança. agentes/financas.py copia cada mês
-   pra fin_planilha (linhas jsonb) e esta tela só mostra: o que falta pagar, pra onde foi, parcelas.
-   Faturas: cobrança da agência (não é nota fiscal). Marca, clientes e serviços em think_fat_cadastros; a fatura em
-   think_faturas. "Atrasada" não é guardada: é a enviada com vencimento no passado. */
-const FC = { mes: null, lado: 'saida', busca: '' };
+/* ══ THINK: Dinheiro da casa (29/12/2026) ══
+   fin_planilha   a lista do mês (contas fixas, parcelas, entradas). Nasceu da planilha do casal; agora é editada aqui.
+   fin_lancamentos o que veio do banco (agentes/banco.py) ou de um extrato solto na tela.
+   As duas se juntam só na hora de mostrar (dnMonta), sem gravar nada:
+   - gasto do banco que bate com uma linha da lista (mesmo valor, até 6 dias de distância) dá baixa nela, não soma de novo;
+   - compra do cartão explica a linha "Cartão" do mês da fatura, também sem somar de novo;
+   - o que sobra e não tem categoria vira pergunta em "Só falta você dizer".
+   observacao guarda a decisão: "entrada", "entre-nos", "conta:<nome>" ou "fatura:AAAA-MM". */
+const FC = { mes: null, lado: 'saida', busca: '', aberto: false, ult: null };
 const fcMesNome = m => `${TH_MESES_L[Number(m.slice(5)) - 1]} de ${m.slice(0, 4)}`;
 const fcSoma = ls => ls.reduce((a, l) => a + Number(l.valor || 0), 0);
-function fcLinha(l) {
-  const hoje = thData(), atras = !l.pago && l.data && l.data < hoje;
-  return `<div class="row fc-l${l.pago ? ' pago' : ''}"><span class="fc-d${atras ? ' atr' : ''}">${l.data ? dt(l.data) : '—'}</span>
-    <div class="g"><div class="t">${esc(l.desc)}</div><div class="m">${esc([l.cat, l.tipo, l.parcela && `parcela ${l.parcela}`, l.forma].filter(Boolean).join(' · '))}</div></div>
-    <b class="fc-v">${brl(l.valor)}</b><span class="pill ${l.pago ? 'ok' : atras ? 'bad' : 'warn'}">${l.pago ? (l.lado === 'entrada' ? 'recebido' : 'pago') : atras ? 'atrasado' : 'aberto'}</span></div>`;
+const DN_CATS = ['Mercado', 'Restaurante / delivery', 'Uber / transporte', 'Combustível', 'Farmácia / saúde', 'Casa / manutenção', 'Beleza / cuidados', 'Roupas',
+  'Assinaturas (streaming, apps)', 'Presentes', 'Equipamentos / trabalho', 'Custos empresa', 'Cursos / estudos', 'Pets', 'Dízimo e ofertas', 'Investimentos',
+  'Parcela carro / moto', 'Aluguel / financiamento', 'Internet', 'Cheque especial / juros', 'Fatura cartão', 'Outros gastos'];
+const DN_CATS_ENT = ['Salário Philipe', 'Salário Letícia', 'Cliente', 'Freelas e extras', 'Outras entradas'];
+/* as sementes do importador usam outros nomes de categoria: aqui viram os nomes que o casal já usa */
+const DN_DE_PARA = { 'Fatura do cartão':'Fatura cartão', 'Assinaturas':'Assinaturas (streaming, apps)', 'Alimentação fora':'Restaurante / delivery', 'Transporte':'Uber / transporte',
+  'Saúde':'Farmácia / saúde', 'Educação':'Cursos / estudos', 'Moradia':'Aluguel / financiamento', 'Casa e contas':'Casa / manutenção', 'Telefone e internet':'Internet',
+  'Cuidado pessoal':'Beleza / cuidados', 'Lazer':'Outros gastos', 'Impostos e taxas':'Custos empresa', 'Tarifas e juros':'Cheque especial / juros', 'Empréstimos':'Cheque especial / juros' };
+const DN_RUIDO = new Set('pix enviado enviada recebido recebida env rec emit receb compra compras debito credito deb cred cartao visa mastercard elo nacional pagamento pagto pgto pag transferencia transf ted doc conta para de do da dos das em no na e ltda me sa epp eireli mei cnpj cpf joinville sc br bra brasil com parcela parc sicredi loja'.split(' '));
+const dnNome = d => finNorm(d).split(' ').filter(p => p.length > 1 && !/\d/.test(p) && !DN_RUIDO.has(p)).slice(0, 3).join(' ');
+const dnSomaMes = (m, n) => { const d = new Date(Number(m.slice(0, 4)), Number(m.slice(5)) - 1 + n, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
+const dnDia = (m, dia) => `${m}-${String(Math.min(dia, new Date(Number(m.slice(0, 4)), Number(m.slice(5)), 0).getDate())).padStart(2, '0')}`;
+const dnDias = (a, b) => Math.abs(new Date(a) - new Date(b)) / 864e5;
+const dnCent = v => Math.round(Math.abs(Number(v)) * 100);
+
+async function dnCarrega() {
+  const de = dnSomaMes(thData().slice(0, 7), -13) + '-01';
+  const [meses, lancs, contas, cats, regras] = await Promise.all([TH.lista('fin_planilha'), TH.lista('fin_lancamentos', { col:'data', de }),
+    TH.lista('fin_contas', { col:'created_at' }), TH.lista('fin_categorias', { col:'ordem' }), TH.lista('fin_regras', { col:'created_at' })]);
+  return { meses: meses.sort((a, b) => a.mes.localeCompare(b.mes)), lancs: lancs.filter(l => !l.ignorado), contas, cats, regras };
 }
+/* tabelas fin_* não têm atualizado_em, por isso não passam pelo TH.salva */
+async function dnGrava(t, rows, conflito) {
+  rows = [].concat(rows);
+  if (TH.modo === 'banco') {
+    const r = await sb.from(t).upsert(rows, { onConflict:'dono,' + conflito, ignoreDuplicates: conflito === 'impressao' }).select();
+    if (r.error) { toast(r.error.message, { tipo:'bad' }); return null; }
+    return r.data || [];
+  }
+  const ls = TH.ls(t), novos = [];
+  for (const r of rows) {
+    const i = ls.findIndex(x => x[conflito] === r[conflito]);
+    if (i < 0) { const n = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...r }; ls.push(n); novos.push(n); }
+    else if (conflito !== 'impressao') { ls[i] = { ...ls[i], ...r }; novos.push(ls[i]); }
+  }
+  return TH.lsGrava(t, ls) ? novos : null;
+}
+async function dnMuda(ids, row) {
+  if (TH.modo === 'banco') { const r = await sb.from('fin_lancamentos').update(row).in('id', ids); if (r.error) { toast(r.error.message, { tipo:'bad' }); return false; } return true; }
+  return TH.lsGrava('fin_lancamentos', TH.ls('fin_lancamentos').map(l => ids.includes(l.id) ? { ...l, ...row } : l));
+}
+
+/* categoria: 1) decisão sua  2) regra aprendida  3) como vocês já classificaram antes  4) nomes conhecidos */
+function dnCategorizador(b) {
+  const nome = Object.fromEntries(b.cats.map(c => [c.id, c.nome])), usa = n => DN_DE_PARA[n] || n, hist = new Map();
+  for (const m of b.meses) for (const l of m.linhas || []) {
+    const k = dnNome(String(l.desc).replace(/\(.*?\)/g, ''));
+    if (l.lado === 'saida' && l.cat && l.cat !== 'Outros gastos' && k.length > 3) hist.set(k, l.cat);
+  }
+  const h = [...hist].sort((a, c) => c[0].length - a[0].length);
+  const regras = b.regras.map(r => [finNorm(r.padrao), nome[r.categoria_id]]).filter(r => r[0] && r[1]).sort((a, c) => c[0].length - a[0].length);
+  return l => {
+    if (l.categoria_id && nome[l.categoria_id]) return usa(nome[l.categoria_id]);
+    const t = ` ${finNorm(l.descricao)} `, limpo = ` ${dnNome(l.descricao)} `;
+    const r = regras.find(x => t.includes(` ${x[0]} `) || limpo.includes(` ${x[0]} `)); if (r) return usa(r[1]);
+    const c = h.find(x => t.includes(` ${x[0]} `) || limpo.includes(` ${x[0]} `)); if (c) return c[1];
+    const s = FIN_SEMENTES.find(x => !['Transferências', 'Salário', 'Investimentos'].includes(x.c) && x.p.some(p => t.includes(p)));
+    return s ? usa(s.c) : null;
+  };
+}
+const dnFatura = (l, conta) => (String(l.observacao || '').match(/fatura:(\d{4}-\d{2})/) || [])[1] || dnSomaMes(l.data.slice(0, 7), 1);
+
+/* junta a lista com o banco, em todos os meses de uma vez pra uma baixa nunca ser usada duas vezes */
+function dnMonta(b) {
+  const cat = dnCategorizador(b), conta = Object.fromEntries(b.contas.map(c => [c.id, c]));
+  const out = {}; for (const m of b.meses) out[m.mes] = { linhas: (m.linhas || []).map((l, i) => ({ ...l, i, mes: m.mes })), perguntas: [], cartoes: {} };
+  const mesDe = m => out[m] || (out[m] = { linhas: [], perguntas: [], cartoes: {} });
+  const doCartao = l => (conta[l.conta_id] || {}).tipo === 'cartao', livres = b.lancs.filter(l => !doCartao(l)), usados = new Set();
+  /* dinheiro entre as contas do casal: mesma quantia saindo de uma e entrando na outra */
+  for (const s of livres) if (s.valor < 0 && !usados.has(s.id)) {
+    const e = livres.find(x => x.valor > 0 && !usados.has(x.id) && x.conta_id !== s.conta_id && dnCent(x.valor) === dnCent(s.valor) && dnDias(x.data, s.data) <= 1);
+    if (e) { usados.add(s.id); usados.add(e.id); }
+  }
+  for (const l of livres) if (l.observacao === 'entre-nos') usados.add(l.id);
+  const baixa = (r, l) => { r.pago = true; r.banco = true; r.previsto = r.valor; r.valor = Math.abs(l.valor); r.lid = l.id; usados.add(l.id); };
+  /* contas que você apontou na mão ("é esta conta da lista") */
+  for (const l of livres) { const n = (String(l.observacao || '').match(/^conta:(.+)$/) || [])[1]; if (!n || usados.has(l.id)) continue;
+    const cand = Object.values(out).flatMap(m => m.linhas).filter(r => !r.lid && r.desc === n && r.data).sort((x, y) => dnDias(x.data, l.data) - dnDias(y.data, l.data))[0];
+    if (cand && dnDias(cand.data, l.data) <= 25) baixa(cand, l); }
+  /* mesmo valor e data próxima: o par mais perto primeiro */
+  const porValor = {}; for (const l of livres) if (!usados.has(l.id) && l.observacao !== 'entrada') (porValor[(l.valor < 0 ? 's' : 'e') + dnCent(l.valor)] ||= []).push(l);
+  const pares = [];
+  for (const m of Object.values(out)) for (const r of m.linhas) if (r.data && !r.lid)
+    for (const l of porValor[(r.lado === 'saida' ? 's' : 'e') + dnCent(r.valor)] || []) { const d = dnDias(r.data, l.data); if (d <= 6) pares.push([d, r, l]); }
+  pares.sort((x, y) => x[0] - y[0]).forEach(([, r, l]) => { if (!r.lid && !usados.has(l.id)) baixa(r, l); });
+  /* o que sobrou do banco */
+  for (const l of livres) if (!usados.has(l.id)) {
+    const m = mesDe(l.data.slice(0, 7)), c = cat(l), item = { ...l, nome: dnNome(l.descricao) || l.descricao, cat: c };
+    if (l.valor > 0) { if (l.observacao === 'entrada') m.linhas.push({ lado:'entrada', data:l.data, desc:l.descricao, cat: c || 'Outras entradas', valor:l.valor, pago:true, banco:true, novo:true, lid:l.id, mes:l.data.slice(0, 7) }); else m.perguntas.push(item); continue; }
+    /* conta fixa que veio com outro valor (luz, água): pergunta antes de contar as duas */
+    const perto = l.observacao === 'outro' ? null : m.linhas.filter(r => r.i != null && r.lado === 'saida' && !r.pago && ['Fixo', 'Parcela'].includes(r.tipo) && dnDias(r.data, l.data) <= 8
+      && Math.abs(r.valor + l.valor) <= r.valor * .25).sort((x, y) => Math.abs(x.valor + l.valor) - Math.abs(y.valor + l.valor))[0];
+    if (perto) item.talvez = perto.desc;
+    m.linhas.push({ lado:'saida', data:l.data, desc:l.descricao, cat: c || 'Falta classificar', valor:-l.valor, tipo:'Dia a dia', forma:(conta[l.conta_id] || {}).nome, pago:true, banco:true, novo:true, lid:l.id, mes:l.data.slice(0, 7) });
+    if (!c || perto) m.perguntas.push(item);
+  }
+  /* cartão: cada compra vai pro mês da fatura e explica a linha dela */
+  for (const l of b.lancs) if (doCartao(l)) {
+    if (l.valor > 0 && /pagamento|pagto|pgto/.test(finNorm(l.descricao))) continue;
+    const ct = conta[l.conta_id], f = dnFatura(l), m = mesDe(f), k = m.cartoes[ct.id] ||= { conta: ct, itens: [], linha: null }, c = cat(l);
+    k.itens.push({ ...l, cat: c || 'Falta classificar', nome: dnNome(l.descricao) || l.descricao });
+    if (!c && l.valor < 0) m.perguntas.push({ ...l, nome: dnNome(l.descricao) || l.descricao, cat: null, cartao: true });
+  }
+  for (const [mm, m] of Object.entries(out)) for (const k of Object.values(m.cartoes)) {
+    k.total = -fcSoma(k.itens); const banco = finNorm(k.conta.instituicao || k.conta.nome).split(' ')[0], dona = finNorm(k.conta.nome).split(' ').pop();
+    const cand = m.linhas.filter(r => r.lado === 'saida' && r.cat === 'Fatura cartão' && !/antecipa/i.test(r.desc) && finNorm(r.desc).includes(banco) && !r.cartao);
+    k.linha = cand.find(r => finNorm(r.desc).includes(dona)) || cand.sort((x, y) => Math.abs(x.valor - k.total) - Math.abs(y.valor - k.total))[0] || null;
+    if (k.linha) k.linha.cartao = k;
+    else { k.linha = { lado:'saida', data: dnDia(mm, 10), desc:`Fatura ${k.conta.nome}`, cat:'Fatura cartão', valor: k.total, tipo:'Dia a dia', pago:false, novo:true, soma:true, cartao:k, mes:mm }; m.linhas.push(k.linha); }
+  }
+  return out;
+}
+/* pra onde foi: a fatura é trocada pelas compras que ela tem dentro */
+function dnPorCategoria(linhas) {
+  const o = {}, poe = (c, v) => { if (Math.abs(v) > .004) o[c] = (o[c] || 0) + v; };
+  for (const l of linhas) if (l.lado === 'saida') {
+    if (l.cartao) { for (const i of l.cartao.itens) poe(i.cat, -i.valor); const falta = l.valor - l.cartao.total; if (falta > .01) poe('Cartão, sem detalhe', falta); }
+    else poe(l.cat === 'Fatura cartão' ? 'Cartão, sem detalhe' : l.cat || 'Sem categoria', l.valor);
+  }
+  return Object.entries(o).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+}
+/* as perguntas iguais viram uma só (12 compras no mesmo lugar = 1 resposta) */
+function dnPerguntas(ps) {
+  const g = new Map();
+  for (const p of ps) { const k = (p.valor > 0 ? 'e|' : 's|') + p.nome + (p.talvez ? '|' + p.id : ''); (g.get(k) || g.set(k, { nome:p.nome, entra:p.valor > 0, cartao:p.cartao, itens:[] }).get(k)).itens.push(p); }
+  return [...g.values()].map(x => ({ ...x, total: Math.abs(fcSoma(x.itens)) })).sort((a, b) => b.total - a.total);
+}
+
+function fcLinha(l) {
+  const atras = !l.pago && l.data && l.data < thData(), edita = l.i != null, k = l.cartao;
+  const sub = [l.cat, l.tipo, l.parcela && `parcela ${l.parcela}`, l.forma, k && `${k.itens.length} compras dentro`].filter(Boolean).join(' · ');
+  return `<div class="row fc-l${l.pago ? ' pago' : ''}"><span class="fc-d${atras ? ' atr' : ''}">${l.data ? dt(l.data) : '—'}</span>
+    <${edita ? `button class="g dn-ed" data-act="editar" data-mes="${l.mes}" data-i="${l.i}"` : l.lid ? `button class="g dn-ed" data-act="mudacat" data-id="${l.lid}"` : 'div class="g"'}><span class="t">${esc(l.desc)}</span><span class="m">${esc(sub)}</span></${edita || l.lid ? 'button' : 'div'}>
+    <b class="fc-v">${brl(l.valor)}</b>${l.pago ? `<span class="pill ok">${l.banco ? 'banco confirmou' : l.lado === 'entrada' ? 'recebido' : 'pago'}</span>`
+      : edita ? `<button class="btn sm" data-act="paguei" data-mes="${l.mes}" data-i="${l.i}">${ico('check', 13)}${l.lado === 'entrada' ? 'Recebi' : 'Paguei'}</button>` : `<span class="pill warn">aberto</span>`}</div>`;
+}
+const dnOrdem = ls => ls.sort((a, b) => String(a.data).localeCompare(String(b.data)));
+
 R.finCasa = {
-  label:'Finanças da casa', icone:'wallet', titulo:'Finanças da casa',
+  label:'Dinheiro da casa', icone:'wallet', titulo:'Dinheiro da casa',
   async dados() {
-    const meses = (await TH.lista('fin_planilha')).sort((a, b) => a.mes.localeCompare(b.mes));
-    if (!FC.mes || !meses.some(m => m.mes === FC.mes)) FC.mes = (meses.find(m => m.mes === thData().slice(0, 7)) || meses[meses.length - 1] || {}).mes || null;
-    return { meses };
+    const b = await dnCarrega(), junto = dnMonta(b), meses = Object.keys(junto).sort(), hojeM = thData().slice(0, 7);
+    if (!FC.mes || !junto[FC.mes]) FC.mes = junto[hojeM] ? hojeM : meses[meses.length - 1] || null;
+    FC.b = b; FC.junto = junto;
+    return { b, junto, meses };
   },
-  render({ meses }) {
-    const cab = (extra = '') => `<div class="head"><div><h2>Finanças da casa</h2><div class="sub">O mês da planilha de vocês, pronto pra olhar rápido. Pra lançar ou mudar, é na planilha.${extra}</div></div></div>${TH.aviso()}`;
-    const at = meses.find(m => m.mes === FC.mes);
-    if (!at) return cab() + `<div class="card"><div class="cb">${vazio('wallet', 'A planilha ainda não chegou aqui', 'Peça ao Claude: "atualiza as finanças". Ele copia a planilha da casa pra esta tela.')}</div></div>`;
-    const i = meses.indexOf(at), ls = at.linhas || [], ent = ls.filter(l => l.lado === 'entrada'), sai = ls.filter(l => l.lado === 'saida');
-    const pagar = sai.filter(l => !l.pago).sort((a, b) => String(a.data).localeCompare(String(b.data)));
-    const receber = ent.filter(l => !l.pago).sort((a, b) => String(a.data).localeCompare(String(b.data)));
-    const cats = Object.entries(sai.reduce((o, l) => (o[l.cat || 'Sem categoria'] = (o[l.cat || 'Sem categoria'] || 0) + l.valor, o), {})).sort((a, b) => b[1] - a[1]).slice(0, 7);
-    const parcelas = sai.filter(l => l.tipo === 'Parcela' && l.parcela).sort((a, b) => String(a.termina).slice(3).localeCompare(String(b.termina).slice(3)) || String(a.termina).localeCompare(String(b.termina)));
-    const fixo = fcSoma(sai.filter(l => l.grupo === 'Custo Fixo')), saldo = fcSoma(ent) - fcSoma(sai);
-    const lista = (FC.lado === 'entrada' ? ent : sai).filter(l => !FC.busca || (l.desc + ' ' + l.cat).toLowerCase().includes(FC.busca.toLowerCase()))
-      .sort((a, b) => String(a.data).localeCompare(String(b.data)));
-    return cab(` Copiado em ${dtl(String(at.atualizado_em).slice(0, 10))} às ${hora(at.atualizado_em)}.`) + `
+  render({ b, junto, meses }) {
+    const cab = `<div class="head"><div><h2>Dinheiro da casa</h2><div class="sub">As contas fixas já entram sozinhas. O banco dá baixa e separa o resto; você só responde o que ele não reconhecer.</div></div>
+      <div class="push dn-bts"><button class="btn ghost" data-act="nova">${ico('plus', 14)}Nova conta</button><button class="btn" data-act="trazer">${ico('down', 14)}Trazer extrato ou fatura</button></div></div>
+      <input type="file" id="dn-file" hidden multiple accept=".ofx,.csv,.pdf,.txt,application/pdf,text/csv,application/x-ofx">${TH.aviso()}`;
+    const m = junto[FC.mes];
+    if (!m) return cab + `<div class="card"><div class="cb">${vazio('wallet', 'Nenhum mês por aqui ainda', 'Traga um extrato ou cadastre a primeira conta.')}</div></div>`;
+    const i = meses.indexOf(FC.mes), ls = m.linhas, ent = ls.filter(l => l.lado === 'entrada'), sai = ls.filter(l => l.lado === 'saida');
+    const pagar = dnOrdem(sai.filter(l => !l.pago)), receber = dnOrdem(ent.filter(l => !l.pago)), cats = dnPorCategoria(ls), saldo = fcSoma(ent) - fcSoma(sai);
+    const parcelas = sai.filter(l => l.tipo === 'Parcela' && l.parcela), fixo = fcSoma(sai.filter(l => ['Fixo', 'Parcela'].includes(l.tipo)));
+    const ps = dnPerguntas(m.perguntas), ver = FC.aberto ? ps : ps.slice(0, 4), sugere = cats.map(c => c[0]).filter(c => DN_CATS.includes(c) && !/^(Aluguel|Parcela|Fatura|Investimentos|Cheque|Custos|Dízimo|Internet)/.test(c)).slice(0, 4);
+    const vazioDia = FC.mes <= thData().slice(0, 7) && sai.length > 5 && sai.filter(l => ['Gasto dia a dia', 'Dia a dia'].includes(l.tipo)).length < 5;
+    for (const c of ['Mercado', 'Restaurante / delivery', 'Casa / manutenção', 'Outros gastos']) if (sugere.length < 4 && !sugere.includes(c)) sugere.push(c);
+    const fila = ps.length ? `<div class="card dn-fila"><div class="ch"><h3>${ico('help', 15)} Só falta você dizer</h3><span class="push sm2">${ps.length} ${ps.length > 1 ? 'respostas' : 'resposta'}</span></div>
+      ${ver.map(p => { const ids = p.itens.map(x => x.id).join(','), q = p.itens.length;
+        return `<div class="dn-p" data-ids="${ids}" data-nome="${esc(p.nome)}"><div class="dn-pt"><div><b>${esc(p.itens[0].descricao)}</b><span>${q > 1 ? `${q} vezes · a última em ${dt(p.itens.map(x => x.data).sort().pop())}` : dt(p.itens[0].data)}${p.cartao ? ' · no cartão' : ''}</span></div><strong>${p.entra ? '+ ' : ''}${brl(p.total)}</strong></div>
+          <div class="dn-ch">${p.entra ? `<button data-act="resp" data-v="entrada">É dinheiro novo</button><button data-act="resp" data-v="entre-nos">Já está contado</button>`
+            : p.itens[0].talvez ? `<button data-act="resp" data-v="conta:${esc(p.itens[0].talvez)}">É a conta ${esc(p.itens[0].talvez)}</button><button data-act="resp" data-v="outro">Não, é outro gasto</button>`
+            : sugere.map(c => `<button data-act="resp" data-c="${esc(c)}">${esc(c)}</button>`).join('')}<button class="mais" data-act="outra" data-e="${p.entra ? 1 : ''}">Outra…</button></div></div>`; }).join('')}
+      ${ps.length > 4 ? `<button class="dn-mais" data-act="todas">${FC.aberto ? 'Mostrar menos' : `Ver as outras ${ps.length - 4}`}</button>` : ''}</div>` : '';
+    const detalhe = Object.values(m.cartoes).map(k => { const falta = k.linha.valor - k.total, ok = Math.abs(falta) < 1;
+      return `<div class="dn-cart"><b>${esc(k.conta.nome)}</b><span>${k.itens.length} compras · ${brl(k.total)}${k.linha.soma ? '' : ` de ${brl(k.linha.valor)} da fatura`}</span>${k.linha.soma ? '' : `<span class="pill ${ok ? 'ok' : 'warn'}">${ok ? 'bate com a fatura' : falta > 0 ? `faltam ${brl(falta)}` : `${brl(-falta)} a mais`}</span>`}</div>`; }).join('');
+    const semDet = sai.filter(l => l.cat === 'Fatura cartão' && !l.cartao && l.valor > 500 && !/riachuelo|antecipa/i.test(l.desc));
+    const contas = b.contas.map(c => { const u = b.lancs.filter(l => l.conta_id === c.id).map(l => l.data).sort().pop(); return `<span><b>${esc(c.nome)}</b> ${u ? 'até ' + dt(u) : 'sem lançamentos'}</span>`; }).join('');
+    const lista = dnOrdem((FC.lado === 'entrada' ? ent : sai).filter(l => !FC.busca || (l.desc + ' ' + l.cat).toLowerCase().includes(FC.busca.toLowerCase())));
+    return cab + `
       <div class="fc-nav"><button class="ib" data-act="mes" data-d="-1"${i <= 0 ? ' disabled' : ''} title="Mês anterior">${ico('arrowL', 16)}</button>
-        <b>${fcMesNome(at.mes)}</b><button class="ib" data-act="mes" data-d="1"${i >= meses.length - 1 ? ' disabled' : ''} title="Próximo mês">${ico('arrowR', 16)}</button>
-        ${at.mes !== thData().slice(0, 7) && meses.some(m => m.mes === thData().slice(0, 7)) ? `<button class="btn sm ghost" data-act="mes" data-d="hoje">Voltar pro mês atual</button>` : ''}</div>
+        <b>${fcMesNome(FC.mes)}</b><button class="ib" data-act="mes" data-d="1"${i >= meses.length - 1 ? ' disabled' : ''} title="Próximo mês">${ico('arrowR', 16)}</button>
+        ${FC.mes !== thData().slice(0, 7) && junto[thData().slice(0, 7)] ? `<button class="btn sm ghost" data-act="mes" data-d="hoje">Voltar pro mês atual</button>` : ''}</div>
+      ${FC.ult ? `<div class="dn-ult">${ico('check', 14)}<span>${esc(FC.ult.txt)}</span><button class="btn sm ghost" data-act="desfaz">Desfazer</button></div>` : ''}
       <div class="tiles stg fc-tiles">
-        <div class="tile"><div class="ic">${ico('arrowR', 18)}</div><div class="n">${brl(fcSoma(ent))}</div><div class="l">entra no mês · ${brl(fcSoma(ent.filter(l => l.pago)))} já recebido</div></div>
-        <div class="tile"><div class="ic">${ico('arrowL', 18)}</div><div class="n">${brl(fcSoma(sai))}</div><div class="l">sai no mês · ${brl(fixo)} é custo fixo</div></div>
+        <div class="tile"><div class="ic">${ico('down', 18)}</div><div class="n">${brl(fcSoma(ent))}</div><div class="l">entra no mês · ${brl(fcSoma(ent.filter(l => l.pago)))} já recebido</div></div>
+        <div class="tile"><div class="ic">${ico('out', 18)}</div><div class="n">${brl(fcSoma(sai))}</div><div class="l">sai no mês · ${brl(fixo)} é fixo ou parcela</div></div>
         <div class="tile ${saldo < 0 ? 'bad' : 'ok'}"><div class="ic">${ico('wallet', 18)}</div><div class="n">${brl(saldo)}</div><div class="l">${saldo < 0 ? 'falta no mês' : 'sobra no mês'}</div></div>
         <div class="tile ${pagar.length ? 'warn' : 'ok'}"><div class="ic">${ico('clock', 18)}</div><div class="n">${brl(fcSoma(pagar))}</div><div class="l">${pagar.length ? `falta pagar · ${pagar.length} conta${pagar.length > 1 ? 's' : ''}` : 'tudo pago'}</div></div>
-      </div>
+      </div>${vazioDia ? `<div class="dn-falta">${ico('help', 15)}<span>Este mês está sem os gastos do dia a dia, então a sobra parece maior do que é. Traga o extrato pra completar.</span></div>` : ''}${fila}
       <div class="fc-duas">
+        <div class="card"><div class="ch"><h3>Pra onde foi o dinheiro</h3></div><div class="cb">${cats.slice(0, 9).map(([c, v]) => `<div class="fc-cat"><span>${esc(c)}</span><b>${brl(v)}</b>
+          <i><u style="width:${Math.max(2, v / cats[0][1] * 100)}%"></u></i></div>`).join('') || '<p class="sm2">Sem saídas neste mês.</p>'}
+          ${detalhe}${semDet.map(l => `<div class="dn-cart"><b>${esc(l.desc)}</b><span>${brl(l.valor)} sem detalhe. Traga a fatura pra ver em que foi.</span></div>`).join('')}</div></div>
         <div class="card"><div class="ch"><h3>${ico('clock', 15)} Falta pagar</h3><span class="push sm2">${brl(fcSoma(pagar))}</span></div>
           ${pagar.length ? pagar.map(fcLinha).join('') : `<div class="cb"><p class="sm2">Nenhuma conta em aberto neste mês.</p></div>`}</div>
-        <div class="card"><div class="ch"><h3>${ico('wallet', 15)} Falta receber</h3><span class="push sm2">${brl(fcSoma(receber))}</span></div>
-          ${receber.length ? receber.map(fcLinha).join('') : `<div class="cb"><p class="sm2">Tudo que era pra entrar já entrou.</p></div>`}</div>
       </div>
       <div class="fc-duas">
-        <div class="card"><div class="ch"><h3>Pra onde foi o dinheiro</h3></div><div class="cb">${cats.map(([c, v]) => `<div class="fc-cat"><span>${esc(c)}</span><b>${brl(v)}</b>
-          <i><u style="width:${Math.max(2, v / cats[0][1] * 100)}%"></u></i></div>`).join('') || '<p class="sm2">Sem saídas neste mês.</p>'}</div></div>
+        <div class="card"><div class="ch"><h3>${ico('wallet', 15)} Falta receber</h3><span class="push sm2">${brl(fcSoma(receber))}</span></div>
+          ${receber.length ? receber.map(fcLinha).join('') : `<div class="cb"><p class="sm2">Tudo que era pra entrar já entrou.</p></div>`}</div>
         <div class="card"><div class="ch"><h3>Parcelas em andamento</h3><span class="push sm2">${brl(fcSoma(parcelas))} por mês</span></div>
           ${parcelas.length ? parcelas.map(l => `<div class="row"><div class="g"><div class="t">${esc(l.desc.split(' - Pix')[0])}</div>
             <div class="m">parcela ${esc(l.parcela)}${l.termina ? ` · termina em ${esc(l.termina)}` : ''}</div></div><b class="fc-v">${brl(l.valor)}</b></div>`).join('') : `<div class="cb"><p class="sm2">Nenhuma parcela neste mês.</p></div>`}</div>
@@ -12736,25 +12895,174 @@ R.finCasa = {
       <div class="card"><div class="ch"><h3>Tudo do mês</h3><div class="push fc-filtro"><input class="th-in" id="fc-busca" placeholder="Procurar" value="${esc(FC.busca)}">
           <div class="seg"><button class="${FC.lado === 'saida' ? 'on' : ''}" data-act="lado" data-v="saida">Saídas (${sai.length})</button>
             <button class="${FC.lado === 'entrada' ? 'on' : ''}" data-act="lado" data-v="entrada">Entradas (${ent.length})</button></div></div></div>
-        <div id="fc-lista">${lista.map(fcLinha).join('') || `<div class="cb"><p class="sm2">Nada encontrado.</p></div>`}</div></div>`;
+        <div id="fc-lista">${lista.map(fcLinha).join('') || `<div class="cb"><p class="sm2">Nada encontrado.</p></div>`}</div></div>
+      ${contas ? `<div class="dn-contas">${contas}</div>` : ''}`;
   },
-  pos({ meses }) {
+  pos({ junto }) {
+    const f = $('#dn-file'); if (f) f.onchange = () => { const a = [...f.files]; f.value = ''; if (a.length) dnFormArquivo(a); };
     const b = $('#fc-busca'); if (!b) return;
     b.addEventListener('input', () => {
-      FC.busca = b.value; const at = meses.find(m => m.mes === FC.mes), q = FC.busca.toLowerCase();
-      const ls = (at.linhas || []).filter(l => l.lado === FC.lado && (!q || (l.desc + ' ' + l.cat).toLowerCase().includes(q))).sort((a, c) => String(a.data).localeCompare(String(c.data)));
+      FC.busca = b.value; const q = FC.busca.toLowerCase();
+      const ls = dnOrdem(junto[FC.mes].linhas.filter(l => l.lado === FC.lado && (!q || (l.desc + ' ' + l.cat).toLowerCase().includes(q))));
       $('#fc-lista').innerHTML = ls.map(fcLinha).join('') || `<div class="cb"><p class="sm2">Nada encontrado.</p></div>`;
     });
   },
   acoes: {
-    async mes(b) {
-      const meses = (await TH.lista('fin_planilha')).map(m => m.mes).sort(), i = meses.indexOf(FC.mes);
-      FC.mes = b.dataset.d === 'hoje' ? thData().slice(0, 7) : meses[Math.max(0, Math.min(meses.length - 1, i + Number(b.dataset.d)))];
-      pinta();
+    mes(b) {
+      const meses = Object.keys(FC.junto).sort(), i = meses.indexOf(FC.mes);
+      FC.mes = b.dataset.d === 'hoje' ? thData().slice(0, 7) : meses[Math.max(0, Math.min(meses.length - 1, i + Number(b.dataset.d)))]; FC.aberto = false; pinta();
     },
-    lado(b) { FC.lado = b.dataset.v; pinta(); }
+    lado(b) { FC.lado = b.dataset.v; pinta(); },
+    todas() { FC.aberto = !FC.aberto; pinta(); },
+    trazer() { $('#dn-file').click(); },
+    nova() { dnFormConta(null); },
+    editar(b) { dnFormConta({ ...FC.b.meses.find(m => m.mes === b.dataset.mes).linhas[Number(b.dataset.i)], mes:b.dataset.mes, i:Number(b.dataset.i) }); },
+    async paguei(b) {
+      b.disabled = true; const m = FC.b.meses.find(x => x.mes === b.dataset.mes), linhas = m.linhas.map((l, i) => i === Number(b.dataset.i) ? { ...l, pago:true, ed:1 } : l);
+      if (await TH.salva('fin_planilha', { mes:m.mes, linhas }, 'mes')) pinta(); else b.disabled = false;
+    },
+    async resp(b) { const p = b.closest('.dn-p'); await dnResponde(p.dataset.ids.split(','), p.dataset.nome, b.dataset.c, b.dataset.v); pinta(); },
+    outra(b) { const p = b.closest('.dn-p'); dnFormResposta(p.dataset.ids.split(','), p.dataset.nome, !!b.dataset.e); },
+    mudacat(b) { const l = FC.b.lancs.find(x => x.id === b.dataset.id); if (l) dnFormResposta([l.id], dnNome(l.descricao), l.valor > 0); },
+    desfaz() {
+      const u = FC.ult; confirma('Desfazer esta importação', `Tira do Think os ${u.ids.length} lançamentos que acabaram de entrar.`, async () => {
+        if (TH.modo === 'banco') for (let i = 0; i < u.ids.length; i += 100) { const r = await sb.from('fin_lancamentos').delete().in('id', u.ids.slice(i, i + 100)); if (r.error) { toast(r.error.message, { tipo:'bad' }); return false; } }
+        else TH.lsGrava('fin_lancamentos', TH.ls('fin_lancamentos').filter(l => !u.ids.includes(l.id)));
+        FC.ult = null;
+      });
+    }
   }
 };
+
+async function dnCatId(nome, entra) {
+  const c = FC.b.cats.find(x => x.nome === nome); if (c) return c.id;
+  const r = await dnGrava('fin_categorias', { nome, grupo: entra ? 'receita' : 'variavel', ordem: 500 }, 'nome');
+  return r && r[0] ? r[0].id : null;
+}
+/* responde e aprende: a mesma loja não pergunta de novo */
+async function dnResponde(ids, nome, cat, decisao, aprende = true) {
+  const row = {};
+  if (decisao) row.observacao = decisao;
+  if (cat) { row.categoria_id = await dnCatId(cat, decisao === 'entrada'); if (!row.categoria_id) return false; }
+  if (!await dnMuda(ids, row)) return false;
+  if (cat && aprende && nome.length > 3 && decisao !== 'entrada') await dnGrava('fin_regras', { padrao: nome, categoria_id: row.categoria_id, prioridade: 10, origem:'aprendida' }, 'padrao');
+  toast(cat && aprende && decisao !== 'entrada' ? `Anotado. "${nome}" agora cai sempre em ${cat}.` : 'Anotado.'); return true;
+}
+function dnFormResposta(ids, nome, entra) {
+  const l = FC.b.lancs.find(x => x.id === ids[0]), cartao = (FC.b.contas.find(c => c.id === l.conta_id) || {}).tipo === 'cartao';
+  const perto = Object.values(FC.junto).flatMap(m => m.linhas).filter(r => r.i != null && !r.lid && r.lado === (entra ? 'entrada' : 'saida') && r.data && dnDias(r.data, l.data) <= 25);
+  const nomes = [...new Set(perto.map(r => r.desc))];
+  form(l.descricao, [
+    { k:'cat', label:'Categoria', type:'select', value:'', opts:[{ v:'', t:'Escolha' }, ...(entra ? DN_CATS_ENT : DN_CATS).map(c => ({ v:c, t:c }))] },
+    ...(!cartao && ids.length === 1 && nomes.length ? [{ k:'conta', label:'Ou é uma conta que já está na lista', type:'select', value:'', opts:[{ v:'', t:'Não' }, ...nomes.map(n => ({ v:n, t:n }))], hint:'Dá baixa nela, mesmo que o valor tenha vindo diferente.' }] : []),
+    ...(!cartao ? [{ k:'nos', type:'checkbox', label:'Entre nós', cap: entra ? 'Já está contado, ou veio de outra conta nossa' : 'Foi pra outra conta nossa, então não é gasto' }] : []),
+    ...(entra ? [] : [{ k:'aprende', type:'checkbox', label:'Lembrar', cap:'Fazer sempre assim com esse nome', value:true }])
+  ], async d => {
+    if (d.nos) return dnResponde(ids, nome, null, 'entre-nos');
+    if (d.conta) return dnResponde(ids, nome, null, 'conta:' + d.conta);
+    if (!d.cat) { toast('Escolha a categoria.', { tipo:'info' }); return false; }
+    return dnResponde(ids, nome, d.cat, entra ? 'entrada' : null, d.aprende !== false);
+  });
+}
+
+/* conta nova ou edição, com repetição pelos meses seguintes */
+function dnFormConta(l) {
+  const pn = String(l?.parcela || '').match(/(\d+)\D+(\d+)/);
+  form(l ? 'Editar conta' : 'Nova conta', [
+    { k:'lado', label:'É', type:'select', value:l?.lado || 'saida', opts:[{ v:'saida', t:'Conta a pagar' }, { v:'entrada', t:'Dinheiro a receber' }] },
+    { k:'desc', label:'Nome', req:true, value:l?.desc, ph:'Ex.: Luz' },
+    { k:'valor', label:'Valor (R$)', type:'number', step:'0.01', req:true, value:l?.valor },
+    { k:'data', label:'Vencimento', type:'date', req:true, value:l?.data || dnDia(FC.mes || thData().slice(0, 7), 10) },
+    { k:'cat', label:'Categoria', type:'select', value:l?.cat || '', opts:[{ v:'', t:'Sem categoria' }, ...[...new Set([l?.cat, ...DN_CATS, ...DN_CATS_ENT].filter(Boolean))].map(c => ({ v:c, t:c }))] },
+    { k:'tipo', label:'Repete?', type:'select', value: ['Fixo', 'Parcela'].includes(l?.tipo) ? l.tipo : 'Variável', opts:[{ v:'Variável', t:'Só neste mês' }, { v:'Fixo', t:'Todo mês' }, { v:'Parcela', t:'É parcelado' }] },
+    { k:'n', label:'Parcela de agora', type:'number', value:pn?.[1], hint:'Só se for parcelado.' }, { k:'t', label:'Total de parcelas', type:'number', value:pn?.[2] },
+    { k:'pago', type:'checkbox', label:'Situação', cap:'Já foi pago ou recebido', value:!!l?.pago },
+    ...(l ? [{ k:'frente', type:'checkbox', label:'Alcance', cap:'Mudar também nos meses seguintes', value:false }] : [])
+  ], async d => {
+    if (d.tipo === 'Parcela' && !(d.n >= 1 && d.t >= d.n)) { toast('Diga qual é a parcela e o total.', { tipo:'info' }); return false; }
+    return dnSalvaConta(l, d);
+  });
+  if (l) setTimeout(() => {
+    const f = $('.mask .mf'); if (!f || f.querySelector('[data-apaga]')) return;
+    const b = document.createElement('button'); b.className = 'btn ghost'; b.dataset.apaga = '1'; b.style.marginRight = 'auto'; b.innerHTML = ico('trash', 14) + 'Apagar';
+    b.onclick = () => { const frente = !!$('.mask [data-k="frente"]')?.checked; $('.mask')?.remove();
+      confirma('Apagar ' + l.desc, frente ? 'Sai deste mês e dos seguintes. Não tem como voltar.' : 'Sai só deste mês. Não tem como voltar.', () => dnApagaConta(l, frente)); };
+    f.prepend(b);
+  }, 30);
+}
+const dnMesmo = (a, b) => a.desc === b.desc && a.lado === b.lado;
+async function dnSalvaConta(l, d) {
+  const mes = d.data.slice(0, 7), dia = Number(d.data.slice(8)), base = l?.mes || mes, mapa = new Map(FC.b.meses.map(m => [m.mes, [...(m.linhas || [])]])), mexeu = new Set();
+  const linha = (m, n) => ({ lado:d.lado, data:dnDia(m, dia), desc:d.desc, cat:d.cat || '', valor:d.valor, quem:l?.quem || 'Casal', forma:l?.forma || '', tipo:d.tipo,
+    parcela: d.tipo === 'Parcela' ? `${n} de ${d.t}` : '', termina: d.tipo === 'Parcela' ? dnSomaMes(mes, d.t - d.n).split('-').reverse().join('/') : '', pago:false, grupo: d.lado === 'entrada' ? 'Entrada' : d.tipo === 'Variável' ? 'Custo Variável' : 'Custo Fixo', ed:1 });
+  const poe = (m, r) => { if (!mapa.has(m)) mapa.set(m, []); mapa.get(m).push(r); mexeu.add(m); };
+  if (l) { const arr = mapa.get(base); arr.splice(l.i, 1); mexeu.add(base); }
+  poe(mes, { ...linha(mes, d.n), pago:d.pago });
+  const viraRepetida = d.tipo !== 'Variável' && (!l || l.tipo !== d.tipo);
+  if (viraRepetida || d.frente) {
+    const ultimo = d.tipo === 'Parcela' ? dnSomaMes(mes, d.t - d.n) : [...mapa.keys()].sort().pop();
+    if (l) for (const [m, arr] of mapa) if (m > base) { const novo = arr.filter(x => !dnMesmo(x, l) || x.pago); if (novo.length !== arr.length) { mapa.set(m, novo); mexeu.add(m); } }
+    if (d.tipo !== 'Variável') for (let k = 1, m = dnSomaMes(mes, 1); m <= ultimo; k++, m = dnSomaMes(m, 1)) poe(m, linha(m, (d.n || 0) + k));
+  }
+  for (const m of mexeu) if (!await TH.salva('fin_planilha', { mes:m, linhas:mapa.get(m) }, 'mes')) return false;
+  return true;
+}
+async function dnApagaConta(l, frente) {
+  for (const m of FC.b.meses) {
+    const linhas = m.mes === l.mes ? m.linhas.filter((x, i) => i !== l.i) : frente && m.mes > l.mes ? m.linhas.filter(x => !dnMesmo(x, l) || x.pago) : m.linhas;
+    if (linhas.length !== m.linhas.length && !await TH.salva('fin_planilha', { mes:m.mes, linhas: linhas.map((x, i) => i ? x : { ...x, ed:1 }) }, 'mes')) return false;
+  }
+  return true;
+}
+
+/* extrato ou fatura solto na tela */
+function dnFormArquivo(arqs) {
+  const prox = dnSomaMes(thData().slice(0, 7), 1), ultC = FC.b.contas[0], fat = /fatura|cart|card/i.test(arqs[0].name);
+  form(arqs.length > 1 ? `${arqs.length} arquivos` : arqs[0].name, [
+    { k:'tipo', label:'O que é', type:'select', value: fat ? 'cartao' : 'corrente', opts:[{ v:'corrente', t:'Extrato da conta' }, { v:'cartao', t:'Fatura do cartão' }] },
+    { k:'quem', label:'De quem', type:'select', value:'Philipe', opts:['Philipe', 'Letícia'].map(v => ({ v, t:v })) },
+    { k:'banco', label:'Banco', req:true, value: ultC?.instituicao || 'Sicredi' },
+    { k:'fatura', label:'Fatura que vence em', type:'select', value:prox, opts:[-3, -2, -1, 0, 1, 2].map(n => dnSomaMes(thData().slice(0, 7), n)).map(m => ({ v:m, t:fcMesNome(m) })), hint:'Só vale pra fatura do cartão.' },
+    { k:'senha', label:'Senha do PDF', ph:'Só se o arquivo pedir' }
+  ], async d => {
+    let itens = [];
+    try { for (const a of arqs) itens.push(...await dnLe(a, d)); }
+    catch (e) { const er = $('.mask .err'); er.textContent = e?.name === 'PasswordException' ? 'Esse PDF tem senha. Digite no campo de baixo.' : e.message || String(e); er.hidden = false; return false; }
+    if (!itens.length) { const er = $('.mask .err'); er.textContent = 'Li o arquivo, mas não achei nenhum lançamento nele.'; er.hidden = false; return false; }
+    const nome = `${d.tipo === 'cartao' ? 'Cartão' : 'Conta'} ${d.banco} ${d.quem}`;
+    const ct = FC.b.contas.find(c => c.nome === nome) || ((await dnGrava('fin_contas', { nome, tipo:d.tipo, instituicao:d.banco }, 'nome')) || [])[0]; if (!ct) return false;
+    const vistos = new Map(), linhas = itens.map(i => {
+      const base = finBaseImpressao(i, ct.id) + (d.tipo === 'cartao' && !i.fitid ? '|' + d.fatura : ''), n = vistos.get(base) || 0; vistos.set(base, n + 1);
+      return { conta_id:ct.id, data:i.data, descricao:i.descricao, descricao_original:i.descricao, valor:i.valor, origem:i.origem, id_externo:i.fitid || null, impressao: n ? `${base}#${n}` : base,
+        observacao: d.tipo === 'cartao' ? 'fatura:' + d.fatura : null };
+    });
+    const novos = []; for (let i = 0; i < linhas.length; i += 200) { const r = await dnGrava('fin_lancamentos', linhas.slice(i, i + 200), 'impressao'); if (!r) return false; novos.push(...r); }
+    const rep = linhas.length - novos.length;
+    FC.ult = novos.length ? { ids: novos.map(x => x.id), txt: `${novos.length} lançamentos entraram em ${nome}${rep ? `, ${rep} já estavam aqui` : ''}.` } : null;
+    if (!novos.length) toast('Tudo desse arquivo já estava aqui.', { tipo:'info' });
+    const alvo = d.tipo === 'cartao' ? d.fatura : itens.map(i => i.data).sort().pop().slice(0, 7); FC.mes = alvo; return true;
+  }, 'Trazer');
+}
+async function dnLe(file, d) {
+  const buf = await file.arrayBuffer(); let itens, origem = 'csv';
+  if (finEhPDF(file, buf)) {
+    const lido = await finLePDF(buf, d.senha);
+    if (lido.bruto.trim().length < 40) throw new Error('Esse PDF é uma imagem, sem texto dentro. Peça no banco a versão OFX ou CSV.');
+    const colunas = finColunasPDF(lido.linhas); if (!colunas.length) throw new Error('Não achei a coluna de valores nesse PDF. Tente a versão OFX ou CSV.');
+    const mapa = { valor: d.tipo === 'cartao' || colunas.length < 2 ? colunas.length - 1 : colunas.length - 2, saida:-1, entrada:-1, ano: finAnoProvavel(lido.bruto) };
+    itens = finMontaPDF({ linhas:lido.linhas, colunas, mapa, inverter:false });
+    /* fatura sem ano na linha: compra depois do vencimento é do ano passado */
+    if (d.tipo === 'cartao') itens.forEach(i => { while (i.data.slice(0, 7) > d.fatura) i.data = `${Number(i.data.slice(0, 4)) - 1}${i.data.slice(4)}`; });
+  } else {
+    const txt = finDecodifica(buf);
+    if (/\.ofx$/i.test(file.name) || /<STMTTRN>/i.test(txt)) { itens = finLeOFX(txt).itens; origem = 'ofx'; }
+    else { const ls = finLeCSV(txt); if (!ls.length) throw new Error('O arquivo está vazio ou não é um extrato.'); itens = finMontaCSV(ls, finAdivinhaColunas(ls), false); }
+  }
+  itens = itens.filter(i => !/^(saldo|total)\b/.test(finNorm(i.descricao)));
+  /* em fatura, cada banco escreve o sinal de um jeito: a maioria é compra, então a maioria é saída */
+  if (d.tipo === 'cartao' && itens.filter(i => i.valor > 0).length > itens.length / 2) itens.forEach(i => i.valor = -i.valor);
+  return itens.map(i => ({ ...i, origem }));
+}
 
 /* ── Faturas da agência ─────────────────────────────────────────── */
 const TF = { filtro: 'todas', f: null };
