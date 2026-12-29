@@ -1695,6 +1695,33 @@ kbd{font:600 11px Inter;background:var(--surface2);border:1px solid var(--line);
 .tq-como p{font-size:13px;color:var(--txt2);line-height:1.5}
 .tq-como strong{color:var(--txt)}
 @media(max-width:800px){.tq-como{grid-template-columns:1fr;gap:12px}}
+/* equipe de agentes e notícias (29/12/2026) */
+.te-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.te-card{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.te-card.montar{background:transparent;border-style:dashed;box-shadow:none}
+.te-topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.te-ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--ac-bg);color:var(--ac)}
+.te-card h3{font-size:18px}
+.te-card p{font-size:13px;color:var(--txt2);line-height:1.5;flex:1}
+.te-meta{display:flex;gap:7px;align-items:flex-start;font-size:12px;color:var(--dim)}
+.te-meta svg{flex:none;margin-top:2px}
+.te-card .btn{align-self:flex-start;margin-top:6px}
+.tn{max-width:720px}
+.tn-data{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+.tn-tit{font-size:28px;line-height:1.15;margin:6px 0 10px}
+.tn-res{font-size:15px;color:var(--txt2);line-height:1.6}
+.tn-sec{font-size:19px;margin:26px 0 4px;padding-top:18px;border-top:1px solid var(--line)}
+.tn-item{padding:12px 0;border-bottom:1px dashed var(--line)}
+.tn-item:last-of-type{border-bottom:0}
+.tn-item b{display:block;font-size:14.5px}
+.tn-item p{font-size:13.5px;color:var(--txt2);line-height:1.6;margin-top:3px}
+.tn-item a{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;font-weight:600;color:var(--ac);text-decoration:none}
+.tn-item a:hover{text-decoration:underline}
+.tn-ideia{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tn-ideia:last-child{border-bottom:0}
+.tn-ideia span{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--ac-bg);color:var(--ac)}
+.tn-ideia p{flex:1;font-size:13.5px;line-height:1.55}
+.ta-item.on{background:var(--ac-bg)}
 /* bolinhas da paleta nas preferências */
 .th-pal{display:inline-flex;align-items:center;gap:7px}
 .th-pal i{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.12) inset}
@@ -1938,7 +1965,7 @@ function aplicaPref() {
 }
 aplicaPref();
 
-let sb = null, sessao = null, eu = null, rota = VIDA ? 'thHoje' : 'inicio', area = null, abaCfg = 'perfil';
+let sb = null, sessao = null, eu = null, rota = VIDA ? 'thMural' : 'inicio', area = null, abaCfg = 'perfil';
 const cache = { usuarios: [], canais: [], campanhas: [], cargos: [], setores: [], metricas: [] };
 
 const $  = (s, r = document) => r.querySelector(s);
@@ -2246,18 +2273,17 @@ const NAV_PESSOAL = [
    categoria, e só uma categoria aberta por vez (sanfona, ver o clique
    em [data-grupo] no montaShell). Categoria nova = mais um grupo. */
 const NAV_VIDA = [
-  { tipo:'item', r:'thHoje' },
-  { tipo:'grupo', id:'v-mem', label:'Diário', icone:'book', semArea:true,
-    itens:['thDiario', 'thSemana', 'thCaixa'] },
   { tipo:'grupo', id:'v-metas', label:'Metas 2027', icone:'target', semArea:true,
     itens:['thMetas', 'thMural', 'thMandala'] },
   { tipo:'grupo', id:'v-agenda', label:'Agenda', icone:'cal', semArea:true,
     itens:['thEventos', 'thAniversarios'] },
   { tipo:'grupo', id:'v-fin', label:'Financeiro', icone:'wallet', semArea:true,
     itens:['vidaPainel', 'finOrganizador', 'finPainel', 'finLancamentos', 'finImportar', 'finCategorias', 'invCarteira'] },
-  { tipo:'item', r:'thConquistas' },
+  { tipo:'grupo', id:'v-equipe', label:'Equipe', icone:'users', semArea:true,
+    itens:['thEquipe', 'thNoticias'] },
   { tipo:'grupo', id:'v-dark', label:'Canais Dark', icone:'film', semArea:true,
-    itens:['rendaDark', 'darkProcesso', 'darkAprovar', 'darkPlataformas', 'darkCanais', 'darkRotina'] }
+    itens:['rendaDark', 'darkProcesso', 'darkAprovar', 'darkPlataformas', 'darkCanais', 'darkRotina'] },
+  { tipo:'item', r:'thCaixa' }
 ];
 const MODOS = {
   empresa: { nome:'Empresa',  desc:'Comercial, marketing e time', icone:'users',
@@ -2265,7 +2291,7 @@ const MODOS = {
   pessoal: { nome:'Pessoal',  desc:'Só você enxerga',             icone:'user',
              nav:NAV_PESSOAL, inicio:'finPainel' },
   vida:    { nome:'Vida',     desc:'Só você enxerga',             icone:'heart',
-             nav:NAV_VIDA, inicio:'thHoje' }
+             nav:NAV_VIDA, inicio:'thMural' }
 };
 if (VIDA) pref.modo = 'vida';
 else if (!MODOS[pref.modo] || pref.modo === 'vida') pref.modo = 'empresa';
@@ -12350,7 +12376,7 @@ R.thAniversarios = {
       </div>
       <div class="card"><div class="ch"><h3>${ico('gift', 15)} Próximos aniversários</h3></div>
         <div class="cb">${ls.length ? Object.entries(g).map(([m, l]) => `<div class="tc-mes">${thExt(m + '-15', { month:'long', year:'numeric' })} <small>${l.length}</small></div>${l.map(linha).join('')}`).join('')
-          : vazio('gift', 'Nenhum aniversário guardado', 'Comece pela família e pelo time. O Think avisa na tela Hoje quando estiver chegando.', { act:'novo', label:'Guardar o primeiro' })}</div></div>`;
+          : vazio('gift', 'Nenhum aniversário guardado', 'Comece pela família e pelo time. A contagem regressiva mostra quem está chegando.', { act:'novo', label:'Guardar o primeiro' })}</div></div>`;
   },
   acoes: {
     novo() { thFormAniv(); },
@@ -12509,6 +12535,85 @@ R.thMandala = {
         { k:'v', label:'O que eu vou fazer', value:p.a[j], ph:'Ex.: Treinar 4 vezes por semana' },
         { k:'f', type:'checkbox', value:p.f[j], cap:'Já está feito' }
       ], d => { p.a[j] = d.v || ''; p.f[j] = !!d.v && !!d.f; return grava(); });
+    }
+  }
+};
+
+/* ═══ THINK: equipe de agentes e notícias do mercado — 29/12/2026 ═══ */
+/* A equipe é fixa aqui no código: cada agente roda fora do Think (no Claude ou
+   no PC) e o Think só mostra quem são e o que entregaram. As edições das
+   notícias chegam pela tabela think_noticias, gravadas por agentes/noticias.py. */
+const TH_EQUIPE = [
+  { k:'noticias', nome:'Notícias do mercado', ic:'book', estado:'ativo', quando:'toda segunda, às 7h',
+    papel:'Pesquisa as novidades de provedores de internet, redes sociais e IA, separa o que interessa e sugere conteúdos.',
+    rota:'thNoticias', botao:'Ler a edição' },
+  { k:'maestro', nome:'Maestro dos canais dark', ic:'film', estado:'ativo', quando:'a cada minuto, com o PC ligado',
+    papel:'Leva cada vídeo do roteiro até o ar e para nos portões pra eu aprovar.',
+    rota:'darkProcesso', botao:'Ver o processo' },
+  { k:'editor', nome:'Editor de vídeo', ic:'edit', estado:'pedido', quando:'quando eu mando o bruto no Claude',
+    papel:'Edita o bruto até o MP4 pronto: cortes, legenda, música e efeitos, em 16 formatos.' },
+  { k:'trafego', nome:'Gestor de tráfego', ic:'trend', estado:'montar', quando:'falta a rotina semanal',
+    papel:'Vai analisar as campanhas do Meta Ads, apontar desperdício de verba e sugerir o próximo teste.' },
+  { k:'atendente', nome:'Atendente de WhatsApp', ic:'inbox', estado:'montar', quando:'falta o acesso ao WhatsApp e escolher a empresa',
+    papel:'Vai responder no meu tom, com os meus produtos e a minha forma de conduzir a venda.' }
+];
+const TH_ESTADOS = { ativo:['Ativo', 'ok'], pedido:['Sob pedido', 'dim'], montar:['A montar', 'warn'] };
+const thLinkOk = u => typeof u === 'string' && /^https?:\/\//i.test(u);
+const thHost = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'fonte'; } };
+TH.edicao = null;   // edição das notícias aberta (null = a mais nova)
+
+R.thEquipe = {
+  label:'Agentes', icone:'users', titulo:'Equipe',
+  async dados() { return { eds: await TH.lista('think_noticias', { col:'data' }) }; },
+  render({ eds }) {
+    const conta = e => TH_EQUIPE.filter(a => a.estado === e).length, ult = eds[0];
+    const card = a => { const [tx, cor] = TH_ESTADOS[a.estado];
+      const entrega = a.k === 'noticias' ? (ult ? `Última edição: ${dt(ult.data)} · ${esc(ult.titulo)}` : 'Nenhuma edição ainda') : '';
+      return `<div class="te-card${a.estado === 'montar' ? ' montar' : ''}">
+        <div class="te-topo"><div class="te-ic">${ico(a.ic, 19)}</div><span class="pill ${cor}">${tx}</span></div>
+        <h3>${esc(a.nome)}</h3><p>${esc(a.papel)}</p>
+        <div class="te-meta">${ico('clock', 13)}<span>${esc(a.quando)}</span></div>
+        ${entrega ? `<div class="te-meta">${ico('check', 13)}<span>${entrega}</span></div>` : ''}
+        ${a.rota ? `<button class="btn sm ghost" data-act="ir" data-v="${a.rota}">${esc(a.botao)} ${ico('arrowR', 13)}</button>` : ''}</div>`; };
+    return `<div class="head"><div><h2>Equipe</h2><div class="sub">Os agentes que trabalham pra mim, o que cada um faz e o que já entregou.</div></div></div>
+      ${TH.aviso()}
+      <div class="tiles stg th3">
+        <div class="tile"><div class="ic">${ico('check', 18)}</div><div class="n">${conta('ativo')}</div><div class="l">rodando sozinhos</div></div>
+        <div class="tile"><div class="ic">${ico('users', 18)}</div><div class="n">${conta('pedido')}</div><div class="l">sob pedido</div></div>
+        <div class="tile"><div class="ic">${ico('clock', 18)}</div><div class="n">${conta('montar')}</div><div class="l">a montar</div></div>
+      </div>
+      <div class="te-grid">${TH_EQUIPE.map(card).join('')}</div>`;
+  },
+  acoes: { ir(b) { vai(b.dataset.v); } }
+};
+
+R.thNoticias = {
+  label:'Notícias', icone:'book', titulo:'Notícias do mercado',
+  async dados() { return { eds: await TH.lista('think_noticias', { col:'data' }) }; },
+  render({ eds }) {
+    const cab = `<div class="head"><div><h2>Notícias do mercado</h2><div class="sub">O que mudou em provedores, redes sociais e IA, já separado e com ideias de conteúdo. Chega toda segunda.</div></div></div>${TH.aviso()}`;
+    if (!eds.length) return cab + `<div class="card"><div class="cb">${vazio('book', 'Nenhuma edição ainda', 'A primeira chega na próxima segunda de manhã, escrita pelo agente de notícias.')}</div></div>`;
+    const e = eds.find(x => x.id === TH.edicao) || eds[0];
+    TH.edAberta = e;
+    const item = i => `<div class="tn-item"><b>${esc(i.t)}</b><p>${esc(i.texto)}</p>
+      ${thLinkOk(i.fonte) ? `<a href="${esc(i.fonte)}" target="_blank" rel="noopener noreferrer">${esc(thHost(i.fonte))} ${ico('arrowR', 11)}</a>` : ''}</div>`;
+    const secoes = (e.secoes || []).map(s => `<h3 class="tn-sec">${esc(s.t)}</h3>${(s.itens || []).map(item).join('')}`).join('');
+    const ideias = (e.ideias || []).length ? `<h3 class="tn-sec">Ideias de conteúdo</h3>${e.ideias.map((t, i) => `<div class="tn-ideia"><span>${i + 1}</span>
+      <p>${esc(t)}</p><button class="btn sm ghost" data-act="guardar" data-i="${i}">${ico('plus', 12)}Guardar</button></div>`).join('')}` : '';
+    return `${cab}<div class="th-grid">
+      <div class="card"><div class="cb tn"><div class="tn-data">Edição de ${dtl(e.data)}</div>
+        <h2 class="tn-tit">${esc(e.titulo)}</h2>${e.resumo ? `<p class="tn-res">${esc(e.resumo)}</p>` : ''}${secoes}${ideias}</div></div>
+      <div class="th-col"><div class="card"><div class="ch"><h3>${ico('book', 15)} Edições</h3><span class="push sm2">${eds.length}</span></div>
+        <div class="cb">${eds.map(x => `<div class="ta-item${x.id === e.id ? ' on' : ''}" data-act="abrir" data-id="${x.id}">${thChipData(x.data)}
+          <div class="g"><div class="t">${esc(x.titulo)}</div><div class="m">${(x.secoes || []).reduce((n, s) => n + (s.itens || []).length, 0)} notícias · ${(x.ideias || []).length} ideias</div></div></div>`).join('')}</div></div></div></div>`;
+  },
+  acoes: {
+    abrir(b) { TH.edicao = b.dataset.id; pinta(); },
+    async guardar(b) {
+      const t = TH.edAberta?.ideias?.[+b.dataset.i]; if (!t) return;
+      if (await TH.salva('think_entradas', { texto:t, tipo:'conteudo', status:'organizado', data: thData(), origem:'app' })) {
+        toast('Ideia guardada na caixa de entrada.'); b.disabled = true; b.innerHTML = ico('check', 12) + 'Guardada';
+      }
     }
   }
 };
@@ -12845,7 +12950,7 @@ document.addEventListener('keydown', e => {
     gPend = false;
     const mapa = { i:'inicio', a:'acoes', g:'agenda', c:'config', p:'producao', m:'metas',
                    f:'financeiro', t:'time', d:'finPainel' };
-    if (VIDA) mapa.i = 'thHoje';
+    if (VIDA) mapa.i = 'thMural';
     if (mapa[k]) { e.preventDefault(); vai(mapa[k]); }
     return;
   }
@@ -12910,11 +13015,11 @@ function telaConexao() {
    frase girando, título grande, botão preto), com a cara do Think:
    azul-marinho, latão e os anéis da marca pulsando. */
 const TK_FRASES = [
-  ['Uma linha por dia vira um livro por ano.', 'Diário de bordo'],
-  ['O que não é escrito, a cabeça reescreve.', 'Memória'],
+  ['Sonho com foto na parede vira direção.', 'Mural do sonho'],
+  ['Uma meta, 8 pilares, 64 ações.', 'Quadro 9 por 9'],
   ['Meta sem placar é só vontade.', 'Metas'],
   ['Dinheiro que eu não vejo, eu não decido.', 'Financeiro'],
-  ['Conquista boa é a que eu lembro de onde veio.', 'Conquistas']
+  ['Quem lembra a data cuida da pessoa.', 'Agenda']
 ];
 function telaLoginThink() {
   const prev = PREVIA ? '<div class="tk-prev">Prévia do login: o botão não entra de verdade.</div>' : '';
@@ -12931,7 +13036,7 @@ function telaLoginThink() {
       <p class="tk-origem" id="tk-origem"></p>
       <div class="tk-pontos" id="tk-pontos" aria-hidden="true">${TK_FRASES.map(() => '<i></i>').join('')}</div>
     </div>
-    <p class="tk-grito">Think · anexo da minha mente<span>Metas + Financeiro + Diário + Conquistas</span></p>
+    <p class="tk-grito">Think · anexo da minha mente<span>Metas + Agenda + Financeiro + Equipe</span></p>
   </div>
   <section class="tk-form">
     <svg class="tk-onda" viewBox="0 0 170 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M170 0 L118 0 C60 120 150 230 92 360 C40 470 20 560 96 660 C150 735 60 860 104 1000 L170 1000 Z"/></svg>
@@ -12940,7 +13045,7 @@ function telaLoginThink() {
     <main class="tk-caixa">
       ${prev}
       <h1>Bem-vindo<br>de volta</h1>
-      <p class="tk-dica">${saudacao()}. Bora registrar o dia?</p>
+      <p class="tk-dica">${saudacao()}. Bora olhar pro que importa?</p>
       <div class="tk-grupo"><label for="e">E-mail</label>
         <input class="tk-campo" id="e" type="email" autocomplete="username" autocapitalize="off" spellcheck="false"></div>
       <div class="tk-grupo"><div class="tk-linha"><label for="s">Senha</label><button type="button" class="tk-link" id="esq">Esqueci a senha</button></div>
