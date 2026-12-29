@@ -1644,6 +1644,57 @@ kbd{font:600 11px Inter;background:var(--surface2);border:1px solid var(--line);
 :root[data-pal] .tk-canto::after{border-color:color-mix(in srgb,var(--pk-ac) 60%,transparent)}
 :root[data-pal] .tk-pe{border-top-color:#E5DED0}
 :root[data-pal] .tk-prev{background:#F0EBE0;color:#4B443C}
+/* agenda, mural do sonho e quadro 9 por 9 (29/12/2026) */
+.ta-item{display:flex;gap:12px;align-items:center;padding:9px 8px;margin:0 -8px;border-radius:var(--r);cursor:pointer;transition:background .15s}
+.ta-item:hover{background:var(--ac-bg)}
+.ta-item.foi{opacity:.55}
+.ta-item .g{flex:1;min-width:0}
+.ta-item .t{font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ta-item .m{font-size:12px;color:var(--dim);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ta-data{--c:var(--ac);width:44px;flex:none;border-radius:10px;padding:5px 0 6px;text-align:center;line-height:1.05;
+  background:color-mix(in srgb,var(--c) 13%,var(--surface));color:var(--c);border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
+.ta-data b{display:block;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600}
+.ta-data i{display:block;font-style:normal;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-top:2px}
+.ta-data.t-feriado{--c:var(--bad)}.ta-data.t-festa{--c:var(--warn)}.ta-data.t-saude{--c:var(--ok)}.ta-data.t-viagem{--c:var(--info)}
+.ta-falta{flex:none;font-size:12px;color:var(--dim);white-space:nowrap}
+.ta-falta.perto{color:var(--ac);font-weight:700}
+.ta-sep{margin:18px 0 4px;padding-top:14px;border-top:1px dashed var(--line2);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.tc-mes small{font-weight:500;letter-spacing:0;opacity:.7;margin-left:4px}
+.ta-ano{display:inline-flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.ta-ano b{font-family:Fraunces,Georgia,serif;font-size:16px;font-weight:600;padding:0 8px}
+.tmu-conta{font-size:12.5px;color:var(--dim);margin:-6px 0 14px}
+.tmu-grid{columns:3;column-gap:14px}
+.tmu-card{position:relative;break-inside:avoid;margin:0 0 14px;border-radius:var(--r-lg);overflow:hidden;cursor:pointer;background:var(--surface2);
+  border:6px solid var(--surface);box-shadow:var(--shadow);transition:transform .18s var(--ease)}
+.tmu-card:hover{transform:translateY(-3px) rotate(-.4deg)}
+.tmu-card img{display:block;width:100%;height:auto;border-radius:calc(var(--r-lg) - 6px)}
+.tmu-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;color:#fff;background:linear-gradient(180deg,transparent,rgba(0,0,0,.72));border-radius:0 0 calc(var(--r-lg) - 6px) calc(var(--r-lg) - 6px)}
+.tmu-card figcaption b{display:block;font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:500;line-height:1.2}
+.tmu-card figcaption i{display:block;font-style:normal;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;opacity:.85;margin-top:4px}
+.tmu-ok{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;background:var(--ok);color:#fff}
+[data-theme="dark"] .tmu-ok{color:#10140f}
+@media(max-width:1100px){.tmu-grid{columns:2}}
+@media(max-width:560px){.tmu-grid{column-gap:10px}.tmu-card{margin-bottom:10px;border-width:4px}}
+.tq-rola{overflow-x:auto;margin:0 -4px;padding:0 4px 4px}
+.tq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:540px;max-width:980px;margin:0 auto}
+.tq-bl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)}
+.tq-bl.meio{background:color-mix(in srgb,var(--ac) 16%,var(--surface));border-color:color-mix(in srgb,var(--ac) 35%,transparent)}
+.tq-c{position:relative;aspect-ratio:1;min-width:0;min-height:0;overflow:hidden;padding:0;border-radius:8px;background:var(--surface);border:1px solid var(--line);
+  font-size:11px;line-height:1.2;color:var(--txt);text-align:center;cursor:pointer;transition:border-color .15s,background .15s,transform .15s var(--ease)}
+.tq-c span{position:absolute;inset:4px;display:grid;place-items:center;overflow:hidden;overflow-wrap:anywhere}
+.tq-c:hover{border-color:var(--ac)}
+.tq-c.vazia{color:var(--dim);opacity:.6;border-style:dashed}
+.tq-c.pilar{background:var(--ac-bg);color:var(--ac);font-weight:700;border-color:color-mix(in srgb,var(--ac) 25%,transparent)}
+.tq-c.pilar.eco{background:var(--ac);color:var(--ac-fg);border-color:var(--ac)}
+.tq-c.pilar.eco.vazia{background:var(--ac-bg);color:var(--ac)}
+.tq-c.centro{background:var(--ac);color:var(--ac-fg);border-color:var(--ac);font-family:Fraunces,Georgia,serif;font-size:12.5px;font-weight:600;opacity:1}
+.tq-c.feita{background:var(--ok-bg);border-color:color-mix(in srgb,var(--ok) 35%,transparent);color:var(--ok);font-weight:600}
+.tq-como{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tq-como>div{display:flex;gap:11px;align-items:flex-start}
+.tq-como b{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12.5px;background:var(--ac-bg);color:var(--ac)}
+.tq-como p{font-size:13px;color:var(--txt2);line-height:1.5}
+.tq-como strong{color:var(--txt)}
+@media(max-width:800px){.tq-como{grid-template-columns:1fr;gap:12px}}
 /* bolinhas da paleta nas preferências */
 .th-pal{display:inline-flex;align-items:center;gap:7px}
 .th-pal i{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.12) inset}
@@ -1778,6 +1829,8 @@ const P = {
   heart:'M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z',
   trend:'M23 6l-9.5 9.5-5-5L1 18M17 6h6v6',
   wallet:'M20 12V8H6a2 2 0 010-4h12v4M4 6v12a2 2 0 002 2h14v-4M18 12a2 2 0 000 4h4v-4z',
+  gift:'M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z',
+  image:'M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zM8.5 10a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM21 15l-5-5L5 21',
   lock:'M5 11h14a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7a2 2 0 012-2zM7 11V7a5 5 0 0110 0v4'
 };
 const ico = (n, s = 17) =>
@@ -2196,7 +2249,10 @@ const NAV_VIDA = [
   { tipo:'item', r:'thHoje' },
   { tipo:'grupo', id:'v-mem', label:'Diário', icone:'book', semArea:true,
     itens:['thDiario', 'thSemana', 'thCaixa'] },
-  { tipo:'item', r:'thMetas' },
+  { tipo:'grupo', id:'v-metas', label:'Metas 2027', icone:'target', semArea:true,
+    itens:['thMetas', 'thMural', 'thMandala'] },
+  { tipo:'grupo', id:'v-agenda', label:'Agenda', icone:'cal', semArea:true,
+    itens:['thEventos', 'thAniversarios'] },
   { tipo:'grupo', id:'v-fin', label:'Financeiro', icone:'wallet', semArea:true,
     itens:['vidaPainel', 'finOrganizador', 'finPainel', 'finLancamentos', 'finImportar', 'finCategorias', 'invCarteira'] },
   { tipo:'item', r:'thConquistas' },
@@ -11650,9 +11706,10 @@ R.thHoje = {
     ]);
     let sobra = null;   // financeiro do mês, se o banco do financeiro responder
     if (!PREVIA) try { await finBase(); if (fin.temBanco) sobra = finResumo(await finLancsDoMes(thData().slice(0, 7))).sobrou; } catch {}
-    return { dia, d: dias.find(x => x.data === dia) || { data:dia }, dias, caps, metas, conqs, sobra };
+    const [evs, anivs] = await Promise.all([TH.lista('think_eventos', { col:'data', de: thData() }), TH.lista('think_aniversarios')]);
+    return { dia, d: dias.find(x => x.data === dia) || { data:dia }, dias, caps, metas, conqs, sobra, evs, anivs };
   },
-  render({ dia, d, dias, caps, metas, conqs, sobra }) {
+  render({ dia, d, dias, caps, metas, conqs, sobra, evs, anivs }) {
     TH.atual = d;
     const ehHoje = dia === thData(), h = new Date().getHours(), noite = !ehHoje || h >= 17 || h < 4;
     const prios = d.prioridades || [], hab = d.habitos || {};
@@ -11704,9 +11761,10 @@ R.thHoje = {
         <div class="push"><button class="btn sm ghost" data-act="caixa">Caixa de entrada ${ico('arrowR', 13)}</button></div></div>
       <div class="cb">${ehHoje ? thCaixaCampo() : ''}
         ${caps.length ? caps.map(e => thLinhaEntrada(e, false)).join('') : `<p class="sm2" style="margin-top:8px">Nada ${ehHoje ? 'ainda' : 'nesse dia'}.</p>`}</div></div>`;
-    const lado = noite ? `${abertura}${capturas}` : `${capturas}`;
+    const chegando = thProximosCard(evs, anivs);
+    const lado = noite ? `${chegando}${abertura}${capturas}` : `${capturas}`;
     return `${topo}${TH.aviso()}${tiles}
-      <div class="th-grid">${noite ? fecha : abertura}<div class="th-col">${noite ? lado : `${fecha.replace('th-fecha', 'th-fecha compacta')}${capturas}`}</div></div>`;
+      <div class="th-grid">${noite ? fecha : abertura}<div class="th-col">${noite ? lado : `${chegando}${fecha.replace('th-fecha', 'th-fecha compacta')}${capturas}`}</div></div>`;
   },
   pos({ dia }) {
     thLigaCaptura();
@@ -11966,7 +12024,7 @@ function thDiasDiario(dias) { return dias.filter(thTem).length; }
 
 /* ── Metas ──────────────────────────────────────────────────────── */
 R.thMetas = {
-  label:'Metas', icone:'target', titulo:'Metas',
+  label:'Focos e metas', icone:'target', titulo:'Metas',
   async dados() {
     const [metas, dias, finMetas] = await Promise.all([
       TH.lista('think_metas'), TH.lista('think_dias', { col:'data' }),
@@ -12175,6 +12233,285 @@ function thFormConquista(c) {
     f.prepend(b);
   }, 30);
 }
+
+/* ═══ THINK: agenda (eventos, aniversários) e metas do ano (mural do sonho, quadro 9 por 9) — 29/12/2026 ═══ */
+const TH_EV_TIPOS = { compromisso:'Compromisso', trabalho:'Trabalho', familia:'Família', igreja:'Igreja',
+  saude:'Saúde', viagem:'Viagem', festa:'Festa', feriado:'Feriado' };
+const TH_RELACOES = ['Família', 'Amigo', 'Trabalho', 'Igreja', 'Cliente', 'Outro'];
+const TH_MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const TH_MESES_L = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+/* Feriados nacionais de 2027 (Páscoa em 28/03) mais o aniversário de Joinville. */
+const TH_FERIADOS_2027 = [
+  ['2027-01-01', 'Confraternização Universal'], ['2027-02-08', 'Carnaval (segunda)'], ['2027-02-09', 'Carnaval (terça)'],
+  ['2027-03-09', 'Aniversário de Joinville'], ['2027-03-26', 'Sexta-feira Santa'], ['2027-03-28', 'Páscoa'],
+  ['2027-04-21', 'Tiradentes'], ['2027-05-01', 'Dia do Trabalho'], ['2027-05-27', 'Corpus Christi'],
+  ['2027-09-07', 'Independência do Brasil'], ['2027-10-12', 'Nossa Senhora Aparecida'], ['2027-11-02', 'Finados'],
+  ['2027-11-15', 'Proclamação da República'], ['2027-11-20', 'Consciência Negra'], ['2027-12-25', 'Natal']
+];
+const thFaltam = data => Math.round((new Date(data + 'T12:00:00') - new Date(thData() + 'T12:00:00')) / 864e5);
+const thFaltamTx = n => n === 0 ? 'hoje' : n === 1 ? 'amanhã' : n > 0 ? `faltam ${n} dias` : n === -1 ? 'ontem' : `há ${-n} dias`;
+const th2 = n => String(n).padStart(2, '0');
+/* Data do próximo aniversário (este ano, ou o ano que vem se já passou). */
+function thProxAniv(a) {
+  const hoje = thData(), y = +hoje.slice(0, 4), em = yy => `${yy}-${th2(a.mes)}-${th2(a.dia)}`;
+  return em(y) < hoje ? em(y + 1) : em(y);
+}
+const thChipData = (data, tipo) => `<div class="ta-data t-${tipo || 'compromisso'}"><b>${+data.slice(8)}</b><i>${TH_MESES[+data.slice(5, 7) - 1]}</i></div>`;
+function thBotaoApaga(tabela, id, titulo) {
+  setTimeout(() => {
+    const f = $('.mask .mf'); if (!f || f.querySelector('[data-apaga]')) return;
+    const b = document.createElement('button'); b.className = 'btn ghost'; b.dataset.apaga = '1'; b.style.marginRight = 'auto';
+    b.innerHTML = ico('trash', 14) + 'Apagar';
+    b.onclick = () => { $('.mask')?.remove(); confirma(titulo, 'Some de vez. Não tem como voltar.', () => TH.apaga(tabela, id)); };
+    f.prepend(b);
+  }, 30);
+}
+const thAnoNav = () => `<div class="ta-ano"><button class="ib" data-act="ano" data-v="-1" title="Ano anterior">${ico('arrowL', 15)}</button>
+  <b>${TH.ano}</b><button class="ib" data-act="ano" data-v="1" title="Próximo ano">${ico('arrowR', 15)}</button></div>`;
+TH.ano = 2027;          // ano aberto no Mural e no Quadro 9 por 9
+TH.evPassados = false;  // Eventos: mostrar os que já passaram
+
+/* ── Eventos ────────────────────────────────────────────────────── */
+R.thEventos = {
+  label:'Eventos', icone:'cal', titulo:'Eventos',
+  async dados() { return { evs: (await TH.lista('think_eventos', { col:'data' })).reverse() }; },
+  render({ evs }) {
+    const hoje = thData(), ano = hoje.slice(0, 4);
+    const fut = evs.filter(e => e.data >= hoje), pas = evs.filter(e => e.data < hoje).reverse();
+    const em30 = fut.filter(e => thFaltam(e.data) <= 30), prox = fut[0];
+    const semFeriado = !evs.some(e => e.tipo === 'feriado' && e.data.startsWith('2027'));
+    const linha = e => { const n = thFaltam(e.data);
+      return `<div class="ta-item${n < 0 ? ' foi' : ''}" data-act="editar" data-id="${e.id}">${thChipData(e.data, e.tipo)}
+        <div class="g"><div class="t">${esc(e.titulo)} <span class="pill dim">${TH_EV_TIPOS[e.tipo] || 'Compromisso'}</span></div>
+          <div class="m">${thExt(e.data, { weekday:'long' })}${e.hora ? ' · ' + esc(e.hora.slice(0, 5)) : ''}${e.nota ? ' · ' + esc(e.nota) : ''}</div></div>
+        <span class="ta-falta${n >= 0 && n <= 7 ? ' perto' : ''}">${thFaltamTx(n)}</span></div>`; };
+    const porMes = ls => { const g = {}; for (const e of ls) (g[e.data.slice(0, 7)] ||= []).push(e);
+      return Object.entries(g).map(([m, l]) => `<div class="tc-mes">${thExt(m + '-15', { month:'long', year:'numeric' })} <small>${l.length}</small></div>${l.map(linha).join('')}`).join(''); };
+    return `<div class="head"><div><h2>Eventos</h2><div class="sub">Compromissos e feriados dos próximos meses. Cada data mostra quantos dias faltam.</div></div>
+        <div class="push">${semFeriado ? `<button class="btn ghost" data-act="feriados">${ico('cal', 14)}Trazer feriados de 2027</button>` : ''}
+          <button class="btn" data-act="novo">${ico('plus', 14)}Novo evento</button></div></div>
+      ${TH.aviso()}
+      <div class="tiles stg th3">
+        <div class="tile"><div class="ic">${ico('cal', 18)}</div><div class="n">${em30.length}</div><div class="l">nos próximos 30 dias</div></div>
+        <div class="tile"><div class="ic">${ico('clock', 18)}</div><div class="n">${prox ? thFaltam(prox.data) : '—'}${prox ? '<small> dia(s)</small>' : ''}</div>
+          <div class="l">${prox ? 'até ' + esc(prox.titulo.slice(0, 30)) : 'nada marcado'}</div></div>
+        <div class="tile"><div class="ic">${ico('star', 18)}</div><div class="n">${evs.filter(e => e.data.startsWith(ano)).length}</div><div class="l">eventos em ${ano}</div></div>
+      </div>
+      <div class="card"><div class="ch"><h3>${ico('cal', 15)} Próximos</h3>
+          ${pas.length ? `<div class="push"><button class="btn sm ghost" data-act="passados">${TH.evPassados ? 'Esconder passados' : `Mostrar passados (${pas.length})`}</button></div>` : ''}</div>
+        <div class="cb">${fut.length ? porMes(fut) : vazio('cal', 'Nenhum evento marcado', 'Jantar, viagem, consulta, culto especial. Marque e o Think conta os dias.', { act:'novo', label:'Marcar o primeiro' })}
+          ${TH.evPassados && pas.length ? `<div class="ta-sep">Já passaram</div>${porMes(pas)}` : ''}</div></div>`;
+  },
+  acoes: {
+    novo() { thFormEvento(); },
+    async editar(b) { const e = (await TH.lista('think_eventos', { col:'data' })).find(x => x.id === b.dataset.id); if (e) thFormEvento(e); },
+    passados() { TH.evPassados = !TH.evPassados; pinta(); },
+    async feriados() {
+      const tem = new Set((await TH.lista('think_eventos', { col:'data' })).map(e => e.data + '|' + e.titulo));
+      let n = 0;
+      for (const [data, titulo] of TH_FERIADOS_2027) if (!tem.has(data + '|' + titulo) && await TH.salva('think_eventos', { data, titulo, tipo:'feriado' })) n++;
+      toast(n ? `${n} feriados de 2027 marcados.` : 'Os feriados já estavam marcados.'); pinta();
+    }
+  }
+};
+function thFormEvento(e) {
+  form(e ? 'Editar evento' : 'Novo evento', [
+    { k:'titulo', label:'O que é', req:true, value:e?.titulo, ph:'Ex.: Jantar com os pais' },
+    { k:'data', label:'Dia', type:'date', req:true, value:e?.data || thData() },
+    { k:'hora', label:'Hora', type:'time', value:e?.hora?.slice(0, 5) },
+    { k:'tipo', label:'Tipo', type:'select', value:e?.tipo || 'compromisso', opts:Object.entries(TH_EV_TIPOS).map(([v, t]) => ({ v, t })) },
+    { k:'nota', label:'Observação', value:e?.nota, ph:'Lugar, o que levar…' }
+  ], d => TH.salva('think_eventos', { ...d, ...(e ? { id:e.id } : {}) }));
+  if (e) thBotaoApaga('think_eventos', e.id, 'Apagar o evento?');
+}
+
+/* ── Aniversários ───────────────────────────────────────────────── */
+R.thAniversarios = {
+  label:'Aniversários', icone:'gift', titulo:'Aniversários',
+  async dados() {
+    const ls = (await TH.lista('think_aniversarios')).map(a => { const prox = thProxAniv(a); return { ...a, prox, falta: thFaltam(prox) }; });
+    return { ls: ls.sort((a, b) => a.falta - b.falta) };
+  },
+  render({ ls }) {
+    const mesAtual = +thData().slice(5, 7), prox = ls[0];
+    const linha = a => `<div class="ta-item" data-act="editar" data-id="${a.id}">${thChipData(a.prox, a.falta === 0 ? 'festa' : 'compromisso')}
+      <div class="g"><div class="t">${esc(a.nome)}${a.relacao ? ` <span class="pill dim">${esc(a.relacao)}</span>` : ''}</div>
+        <div class="m">${thExt(a.prox, { weekday:'long' })}${a.ano ? ` · faz ${+a.prox.slice(0, 4) - a.ano} anos` : ''}${a.nota ? ' · ' + esc(a.nota) : ''}</div></div>
+      <span class="ta-falta${a.falta <= 7 ? ' perto' : ''}">${a.falta === 0 ? 'é hoje' : a.falta === 1 ? 'amanhã' : `em ${a.falta} dias`}</span></div>`;
+    const g = {}; for (const a of ls) (g[a.prox.slice(0, 7)] ||= []).push(a);
+    return `<div class="head"><div><h2>Aniversários</h2><div class="sub">Mês a mês, com contagem regressiva, pra não esquecer de ninguém.</div></div>
+        <div class="push"><button class="btn" data-act="novo">${ico('plus', 14)}Novo aniversário</button></div></div>
+      ${TH.aviso()}
+      <div class="tiles stg th3">
+        <div class="tile"><div class="ic">${ico('gift', 18)}</div><div class="n">${ls.length}</div><div class="l">pessoas guardadas</div></div>
+        <div class="tile"><div class="ic">${ico('cal', 18)}</div><div class="n">${ls.filter(a => a.mes === mesAtual).length}</div><div class="l">em ${TH_MESES_L[mesAtual - 1].toLowerCase()}</div></div>
+        <div class="tile"><div class="ic">${ico('clock', 18)}</div><div class="n">${prox ? prox.falta : '—'}${prox ? '<small> dia(s)</small>' : ''}</div>
+          <div class="l">${prox ? 'até o de ' + esc(prox.nome.slice(0, 26)) : 'ninguém ainda'}</div></div>
+      </div>
+      <div class="card"><div class="ch"><h3>${ico('gift', 15)} Próximos aniversários</h3></div>
+        <div class="cb">${ls.length ? Object.entries(g).map(([m, l]) => `<div class="tc-mes">${thExt(m + '-15', { month:'long', year:'numeric' })} <small>${l.length}</small></div>${l.map(linha).join('')}`).join('')
+          : vazio('gift', 'Nenhum aniversário guardado', 'Comece pela família e pelo time. O Think avisa na tela Hoje quando estiver chegando.', { act:'novo', label:'Guardar o primeiro' })}</div></div>`;
+  },
+  acoes: {
+    novo() { thFormAniv(); },
+    async editar(b) { const a = (await TH.lista('think_aniversarios')).find(x => x.id === b.dataset.id); if (a) thFormAniv(a); }
+  }
+};
+function thFormAniv(a) {
+  form(a ? 'Editar aniversário' : 'Novo aniversário', [
+    { k:'nome', label:'Quem', req:true, value:a?.nome, ph:'Ex.: Letícia' },
+    { k:'dia', label:'Dia', type:'number', req:true, value:a?.dia, ph:'1 a 31' },
+    { k:'mes', label:'Mês', type:'select', value:a?.mes || +thData().slice(5, 7), opts:TH_MESES_L.map((t, i) => ({ v:i + 1, t })) },
+    { k:'ano', label:'Ano em que nasceu', type:'number', value:a?.ano, ph:'Opcional', hint:'Com o ano, o Think mostra quantos anos a pessoa faz.' },
+    { k:'relacao', label:'Quem é pra mim', type:'select', value:a?.relacao || '', opts:[{ v:'', t:'— não dizer —' }, ...TH_RELACOES.map(r => ({ v:r, t:r }))] },
+    { k:'nota', label:'Observação', value:a?.nota, ph:'Ideia de presente, como ela gosta de comemorar…' }
+  ], d => {
+    d.mes = Number(d.mes);
+    if (!(d.dia >= 1 && d.dia <= 31)) { toast('O dia vai de 1 a 31.', { tipo:'bad' }); return false; }
+    return TH.salva('think_aniversarios', { ...d, ...(a ? { id:a.id } : {}) });
+  });
+  if (a) thBotaoApaga('think_aniversarios', a.id, 'Apagar o aniversário?');
+}
+
+/* Cartão da tela Hoje: o que chega nos próximos 30 dias. */
+function thProximosCard(evs, anivs) {
+  const itens = [
+    ...evs.map(e => ({ data:e.data, tipo:e.tipo, t:e.titulo, m:TH_EV_TIPOS[e.tipo] || 'Compromisso', r:'thEventos' })),
+    ...anivs.map(a => { const prox = thProxAniv(a); return { data:prox, tipo:'festa', t:'Aniversário de ' + a.nome, m:a.ano ? `faz ${+prox.slice(0, 4) - a.ano} anos` : 'Aniversário', r:'thAniversarios' }; })
+  ].map(x => ({ ...x, n: thFaltam(x.data) })).filter(x => x.n >= 0 && x.n <= 30).sort((a, b) => a.n - b.n).slice(0, 6);
+  if (!itens.length) return '';
+  return `<div class="card"><div class="ch"><h3>${ico('cal', 15)} Chegando</h3><span class="push sm2">próximos 30 dias</span></div>
+    <div class="cb">${itens.map(x => `<div class="ta-item" data-act="ir" data-v="${x.r}">${thChipData(x.data, x.tipo)}
+      <div class="g"><div class="t">${esc(x.t)}</div><div class="m">${esc(x.m)}</div></div>
+      <span class="ta-falta${x.n <= 7 ? ' perto' : ''}">${thFaltamTx(x.n)}</span></div>`).join('')}</div></div>`;
+}
+
+/* ── Mural do sonho ─────────────────────────────────────────────── */
+/* A foto é encolhida no aparelho (lado maior 1280 px, JPEG) e guardada
+   na própria linha, como texto. Assim não precisa de balde de arquivos. */
+function thFotoPequena(file, max = 1280) {
+  return new Promise((ok, erro) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', .8));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); erro(new Error('foto')); };
+    im.src = url;
+  });
+}
+R.thMural = {
+  label:'Mural do sonho', icone:'image', titulo:'Mural do sonho',
+  async dados() {
+    const ls = (await TH.lista('think_mural')).filter(s => s.ano === TH.ano);
+    return { ls: ls.sort((a, b) => (a.ordem || 0) - (b.ordem || 0) || String(a.criado_em).localeCompare(String(b.criado_em))) };
+  },
+  render({ ls }) {
+    const feitos = ls.filter(s => s.realizado).length;
+    return `<div class="head"><div><h2>Mural do sonho</h2><div class="sub">As fotos do que eu quero viver em ${TH.ano}. Pra olhar todo dia.</div></div>
+        <div class="push">${thAnoNav()}<button class="btn" data-act="add">${ico('plus', 14)}Adicionar fotos</button></div></div>
+      <input type="file" id="tmu-file" accept="image/*" multiple hidden>
+      ${TH.aviso()}
+      ${ls.length ? `<div class="tmu-conta">${ls.length} sonho(s) no mural${feitos ? ` · ${feitos} já realizado(s)` : ''} · toque na foto pra dar nome</div>
+        <div class="tmu-grid">${ls.map(s => `<figure class="tmu-card${s.realizado ? ' ok' : ''}" data-act="editar" data-id="${s.id}">
+          <img src="${s.foto}" alt="${esc(s.titulo || 'Sonho')}" loading="lazy">
+          ${s.realizado ? `<span class="tmu-ok">${ico('check', 12)}Realizado</span>` : ''}
+          ${s.titulo || s.area ? `<figcaption>${s.titulo ? `<b>${esc(s.titulo)}</b>` : ''}${s.area ? `<i>${esc(s.area)}</i>` : ''}</figcaption>` : ''}</figure>`).join('')}</div>`
+        : `<div class="card"><div class="cb">${vazio('image', `O mural de ${TH.ano} está em branco`, 'A casa, a viagem, o corpo, o carro, a família, o palco. Escolha as fotos do que você quer viver e deixe aqui.', { act:'add', label:'Escolher as fotos' })}</div></div>`}`;
+  },
+  pos({ ls }) {
+    const f = $('#tmu-file'); if (!f) return;
+    f.onchange = async () => {
+      const arqs = [...f.files]; f.value = ''; if (!arqs.length) return;
+      let n = 0, ordem = ls.reduce((m, s) => Math.max(m, s.ordem || 0), 0);
+      toast(`Guardando ${arqs.length} foto(s)…`);
+      for (const a of arqs) {
+        try { if (await TH.salva('think_mural', { ano:TH.ano, foto: await thFotoPequena(a), ordem: ++ordem })) n++; }
+        catch { toast(`Não consegui abrir "${a.name}". Use JPG ou PNG.`, { tipo:'bad' }); }
+      }
+      if (n) toast(`${n} foto(s) no mural.`); pinta();
+    };
+  },
+  acoes: {
+    add() { $('#tmu-file')?.click(); },
+    ano(b) { TH.ano += Number(b.dataset.v); pinta(); },
+    async editar(b) {
+      const s = (await TH.lista('think_mural')).find(x => x.id === b.dataset.id); if (!s) return;
+      form('Este sonho', [
+        { k:'titulo', label:'O que é', value:s.titulo, ph:'Ex.: Casa própria em Joinville' },
+        { k:'area', label:'Área da vida', type:'select', value:s.area || '', opts:[{ v:'', t:'— nenhuma —' }, ...TH_AREAS.map(a => ({ v:a, t:a }))] },
+        { k:'realizado', type:'checkbox', value:s.realizado, cap:'Já realizei' }
+      ], d => TH.salva('think_mural', { id:s.id, ...d }));
+      thBotaoApaga('think_mural', s.id, 'Tirar a foto do mural?');
+    }
+  }
+};
+
+/* ── Quadro 9 por 9 ─────────────────────────────────────────────── */
+/* 81 quadrados: no centro a meta do ano; em volta dela, 8 pilares; cada
+   pilar reaparece no centro de um bloco de fora, cercado de 8 ações.
+   Bloco b e casa c contam de 0 a 8, da esquerda pra direita, de cima pra baixo. */
+const thQIdx = n => n < 4 ? n : n - 1;   // pula a casa do meio (4)
+function thQuadro(row) {
+  return { ano: TH.ano, centro: row?.centro || '',
+    pilares: Array.from({ length:8 }, (_, i) => { const p = row?.pilares?.[i] || {};
+      return { t: p.t || '', a: Array.from({ length:8 }, (_, j) => p.a?.[j] || ''), f: Array.from({ length:8 }, (_, j) => !!p.f?.[j]) }; }) };
+}
+R.thMandala = {
+  label:'Quadro 9 por 9', icone:'grid', titulo:'Quadro 9 por 9',
+  async dados() { return { q: thQuadro((await TH.lista('think_mandala')).find(m => m.ano === TH.ano)) }; },
+  render({ q }) {
+    TH.quadro = q;
+    const escritas = q.pilares.reduce((n, p) => n + p.a.filter(Boolean).length, 0);
+    const feitas = q.pilares.reduce((n, p) => n + p.a.filter((a, j) => a && p.f[j]).length, 0);
+    const pilares = q.pilares.filter(p => p.t).length;
+    const casa = (b, c) => {
+      let cls, tx, oco = false;
+      if (b === 4 && c === 4) { cls = 'centro'; tx = q.centro || `Meta de ${TH.ano}`; oco = !q.centro; }
+      else if (b === 4 || c === 4) { const p = q.pilares[thQIdx(b === 4 ? c : b)]; cls = 'pilar' + (b === 4 ? '' : ' eco'); tx = p.t || `Pilar ${thQIdx(b === 4 ? c : b) + 1}`; oco = !p.t; }
+      else { const p = q.pilares[thQIdx(b)], j = thQIdx(c); cls = 'acao' + (p.a[j] && p.f[j] ? ' feita' : ''); tx = p.a[j] || '+'; oco = !p.a[j]; }
+      return `<button class="tq-c ${cls}${oco ? ' vazia' : ''}" data-act="casa" data-b="${b}" data-c="${c}"><span>${esc(tx)}</span></button>`;
+    };
+    return `<div class="head"><div><h2>Quadro 9 por 9</h2><div class="sub">Uma meta no centro, 8 pilares em volta, 8 ações pra cada pilar. 64 ações que levam à meta de ${TH.ano}.</div></div>
+        <div class="push">${thAnoNav()}</div></div>
+      ${TH.aviso()}
+      <div class="tiles stg th3">
+        <div class="tile"><div class="ic">${ico('target', 18)}</div><div class="n">${pilares}<small>/8</small></div><div class="l">pilares definidos</div></div>
+        <div class="tile"><div class="ic">${ico('edit', 18)}</div><div class="n">${escritas}<small>/64</small></div><div class="l">ações escritas</div></div>
+        <div class="tile"><div class="ic">${ico('check', 18)}</div><div class="n">${feitas}<small>/${escritas || 64}</small></div><div class="l">ações feitas</div></div>
+      </div>
+      <div class="card"><div class="ch"><h3>${ico('grid', 15)} ${TH.ano}</h3><span class="push sm2">toque num quadrado pra escrever</span></div>
+        <div class="cb"><div class="tq-rola"><div class="tq">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(b =>
+          `<div class="tq-bl${b === 4 ? ' meio' : ''}">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(c => casa(b, c)).join('')}</div>`).join('')}</div></div></div></div>
+      <div class="card"><div class="ch"><h3>${ico('book', 15)} Como preencher</h3></div>
+        <div class="cb tq-como">
+          <div><b>1</b><p><strong>A meta no centro.</strong> Uma só, a que muda o ano. Escreva no quadrado do meio.</p></div>
+          <div><b>2</b><p><strong>8 pilares em volta.</strong> O que precisa estar de pé pra meta acontecer: saúde, fé, caixa, time, marca…</p></div>
+          <div><b>3</b><p><strong>8 ações por pilar.</strong> Cada pilar aparece de novo no centro de um bloco. Em volta dele, o que você vai fazer, de forma que dê pra marcar como feito.</p></div>
+        </div></div>`;
+  },
+  acoes: {
+    ano(b) { TH.ano += Number(b.dataset.v); pinta(); },
+    casa(el) {
+      const b = +el.dataset.b, c = +el.dataset.c, q = TH.quadro;
+      const grava = () => TH.salva('think_mandala', { ano:q.ano, centro:q.centro, pilares:q.pilares }, 'ano');
+      if (b === 4 && c === 4) return form(`A meta de ${q.ano}`, [
+        { k:'v', label:'Em uma frase', type:'textarea', value:q.centro, ph:'Ex.: Master com 10 mil clientes e eu fora da operação' }
+      ], d => { q.centro = d.v || ''; return grava(); });
+      if (b === 4 || c === 4) { const i = thQIdx(b === 4 ? c : b), p = q.pilares[i];
+        return form(`Pilar ${i + 1}`, [
+          { k:'v', label:'Nome do pilar', value:p.t, ph:'Ex.: Saúde', hint:'Curto. Uma ou duas palavras cabem melhor no quadrado.' }
+        ], d => { p.t = d.v || ''; return grava(); }); }
+      const p = q.pilares[thQIdx(b)], j = thQIdx(c);
+      form(p.t ? `Ação de ${p.t}` : `Ação do pilar ${thQIdx(b) + 1}`, [
+        { k:'v', label:'O que eu vou fazer', value:p.a[j], ph:'Ex.: Treinar 4 vezes por semana' },
+        { k:'f', type:'checkbox', value:p.f[j], cap:'Já está feito' }
+      ], d => { p.a[j] = d.v || ''; p.f[j] = !!d.v && !!d.f; return grava(); });
+    }
+  }
+};
 
 /* ── captura rápida (botão fixo no menu) ────────────────────────── */
 function thCapturaRapida() {
