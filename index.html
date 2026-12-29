@@ -1403,6 +1403,8 @@ kbd{font:600 11px Inter;background:var(--surface2);border:1px solid var(--line);
 .dk-dg.fila b,.dk-dg.fila p{color:var(--dim)}.dk-dg.fila p b{color:var(--dim);font-weight:500}
 .dk-dg.voce>div,.dk-dg.faz>div{background:var(--surface2);border-radius:var(--r);padding:10px 12px}
 .dk-dg .btn{margin-top:6px}
+.dk-ped{display:flex;gap:7px;align-items:flex-start;margin-top:6px;padding:8px 11px;border-radius:9px;background:var(--surface2);font-size:12.5px;color:var(--txt2);line-height:1.45}
+.dk-ped svg{flex:none;margin-top:2px}.dk-ped.faz{background:var(--info-bg);color:var(--info)}
 .dk-and{display:flex;align-items:center;gap:10px;width:100%;margin-top:4px}.dk-and i{flex:1;height:8px;border-radius:999px;background:var(--surface3);overflow:hidden}.dk-and u{display:block;height:100%;background:var(--ac);transition:width .5s}.dk-and span{font-size:12.5px;font-weight:600;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.dk-vivo>i,.dk-dg>i{animation:none}}
 @media (max-width:700px){.dk-dg-t em{margin-left:0;width:100%}.head .dk-vivo{margin-top:8px}}
@@ -10648,7 +10650,7 @@ const DK_EXEMPLO = {
 };
 /* A página fica até 10 minutos guardada no navegador. Em 23/12 isso fez uma tela antiga gravar uma
    escolha de pauta incompleta. Por isso a tela Aprovar confere, uma vez por visita, se saiu versão nova. */
-const DK_VERSAO = '1798511525';
+const DK_VERSAO = '1798557334';
 const DK = {
   nova: false, checou: false,
   async confere() {
@@ -10658,17 +10660,28 @@ const DK = {
       const m = t.match(/DK_VERSAO = '(\d+)'/); this.nova = !!m && m[1] !== DK_VERSAO;
     } catch { /* sem rede: segue com a que tem */ }
   },
-  aba: 'pendente', ligado: true, urls: {}, sel: {}, itens: [], precisa: 3,
+  aba: 'pendente', ligado: true, urls: {}, sel: {}, itens: [], precisa: 3, pedidos: [],
+  /* pedido = botão "Fazer agora" da tela Processo: uma linha em dark_itens com chave pedido:<vídeo>:<passo>, que o operário do PC cumpre */
+  separa(todos) { this.pedidos = todos.filter(i => String(i.chave).startsWith('pedido:')); return todos.filter(i => !String(i.chave).startsWith('pedido:')); },
+  async pede(canal, sid, k, nome, salmo) {
+    const agora = new Date().toISOString(), chave = `pedido:${sid}:${k}`;
+    const row = { canal, chave, origem:'avulso', tipo:'titulo', titulo:`Pedido: ${nome} do Salmo ${salmo}`, status:'aprovado',
+      decidido_em:agora, aplicado_em:null, aplicado_nota:null, criado_em:agora, atualizado_em:agora };
+    if (PREVIA) { const ls = TH.ls('dark_itens').filter(r => r.chave !== chave); ls.push({ id:crypto.randomUUID(), ...row }); return TH.lsGrava('dark_itens', ls); }
+    const r = await sb.from('dark_itens').upsert(row, { onConflict:'dono,chave' });
+    if (r.error) { toast(r.error.message, { tipo:'bad' }); return false; }
+    return true;
+  },
   async carrega() {
     if (PREVIA) {
       if (!localStorage.getItem('think:dark_itens') || TH.ls('dark_canais').length < DK_EXEMPLO.canais.length) { TH.lsGrava('dark_itens', DK_EXEMPLO.itens); TH.lsGrava('dark_canais', DK_EXEMPLO.canais); }
-      return { itens: TH.ls('dark_itens'), canais: TH.ls('dark_canais') };
+      return { itens: this.separa(TH.ls('dark_itens')), canais: TH.ls('dark_canais') };
     }
     const [itens, canais] = await Promise.all([
       qOpcional('dark_itens', x => x.order('criado_em', { ascending:false }).limit(300)),
       qOpcional('dark_canais', x => x.order('nome'))]);
     this.ligado = itens !== null;
-    return { itens: itens || [], canais: canais || [] };
+    return { itens: this.separa(itens || []), canais: canais || [] };
   },
   /* os arquivos ficam num balde fechado: cada um ganha um link que vale 6 horas */
   async assina(itens) {
@@ -11026,8 +11039,19 @@ function dkHa(ts) {
   return s < 60 ? `há ${s} s` : s < 3600 ? `há ${Math.round(s / 60)} min` : s < 86400 ? `há ${Math.floor(s / 3600)} h ${Math.round(s % 3600 / 60)} min` : `há ${Math.round(s / 86400)} dias`;
 }
 const dkSelo = () => `<span class="dk-vivo"><i></i><b>Ao vivo</b><span data-vivo>atualizado agora</span></span>`;
+/* o que dá pra fazer num passo parado: o PC faz sozinho (capa, publicação) ou o pedido vai pro Claude */
+const DK_AUTO = { capa:'Fazer agora', programar:'Publicar agora' };
+function dkFazer(v, s, slug) {
+  const pd = DK.pedidos.find(i => i.chave === `pedido:${v.sid}:${s.k}`);
+  if (pd && !pd.aplicado_em) return `<div class="dk-ped faz">${ico('clock', 13)}<span>Pedido enviado <span data-desde="${esc(pd.decidido_em)}">${dkHa(pd.decidido_em)}</span>. O PC pega em até 1 minuto, se estiver ligado.</span></div>`;
+  const recado = pd && pd.aplicado_nota ? `<div class="dk-ped">${ico('alert', 13)}<span>${esc(pd.aplicado_nota)}</span></div>` : '';
+  if (DK_AUTO[s.k]) return recado + `<button class="btn pri sm" data-act="fazer" data-canal="${esc(slug)}" data-sid="${esc(v.sid)}" data-k="${esc(s.k)}" data-nome="${esc(s.nome)}" data-salmo="${esc(v.salmo)}">${ico('zap', 13)} ${DK_AUTO[s.k]}</button>`;
+  const frase = `faz o passo ${s.nome} do Salmo ${v.salmo}`;
+  return `<div class="dk-ped">${ico('alert', 13)}<span>Esse passo é feito pelo Claude numa conversa. Copie o pedido e mande pra ele.</span></div>
+    <button class="btn sm" data-act="copiaPedido" data-txt="${esc(frase)}">${ico('copy', 13)} Copiar pedido</button>`;
+}
 /* um degrau: [classe, rótulo, linha de detalhe] */
-function dkDegrau(v, s, n, atualK, item, espera) {
+function dkDegrau(v, s, n, atualK, item, espera, slug) {
   const st = (v.etapas || {})[s.k] || null, p = (v.passos || {})[s.k] || {}, quem = DK_QUEM[s.quem] || s.quem || '';
   const [faz, voce] = DK_FAZ[s.k] || ['', ''];
   let cls = 'fila', rot = 'Na fila', det = '', extra = '';
@@ -11048,8 +11072,8 @@ function dkDegrau(v, s, n, atualK, item, espera) {
   }
   else if (st === 'adiantado') { cls = 'adi'; rot = 'Pronto, adiantado'; det = 'foi feito antes da hora e vai junto na aprovação do passo anterior'; }
   else if (st === 'ajuste') { cls = 'bad'; rot = 'Refazendo'; det = 'você pediu mudança'; }
-  else if (st === 'erro') { cls = 'bad'; rot = 'Travou'; }
-  else if (s.k === atualK) { cls = 'prox'; rot = 'É o próximo'; det = s.k === 'animacao' ? 'roda na madrugada de produção, com o PC ligado' : `na fila d${quem.slice(0, 1) === 'a' ? 'a' : 'o'}${quem.slice(1)}`; }
+  else if (st === 'erro') { cls = 'bad'; rot = 'Travou'; if (s.k === atualK) extra = dkFazer(v, s, slug); }
+  else if (s.k === atualK) { cls = 'prox'; rot = 'É o próximo'; det = s.k === 'animacao' ? 'roda na madrugada de produção, com o PC ligado' : `na fila d${quem.slice(0, 1) === 'a' ? 'a' : 'o'}${quem.slice(1)}`; extra = dkFazer(v, s, slug); }
   const nota = p.nota && !['aprovado no hub', 'aprovado junto no hub'].includes(p.nota) ? p.nota : '';
   return `<li class="dk-dg ${cls}"><i>${cls === 'ok' ? ico('check', 13) : n}</i>
     <div><div class="dk-dg-t"><b>${esc(s.nome)}</b><span class="dk-e ${cls === 'adi' ? 'ok' : cls === 'prox' || cls === 'fila' ? '' : cls}">${rot}</span>
@@ -11068,12 +11092,14 @@ function dkVideoProc(v, ests, itens, slug, espera) {
     : st === 'fazendo' ? `${quem.charAt(0).toUpperCase() + quem.slice(1)} está fazendo o passo ${esc(atual.nome)} agora.`
     : st === 'ajuste' ? `O passo ${esc(atual.nome)} está sendo refeito com a mudança que você pediu.`
     : st === 'erro' ? `O passo ${esc(atual.nome)} travou${v.nota ? ': ' + esc(v.nota) : ''}.`
-    : `O próximo passo é ${esc(atual.nome)}, com ${quem}.`;
+    : DK.pedidos.some(i => i.chave === `pedido:${v.sid}:${atual.k}` && !i.aplicado_em) ? `Você pediu o passo ${esc(atual.nome)}. O PC pega em até 1 minuto.`
+    : DK_AUTO[atual.k] ? `O próximo passo é ${esc(atual.nome)}. Toque em ${DK_AUTO[atual.k]} logo abaixo pra linha seguir.`
+    : `O próximo passo é ${esc(atual.nome)}, com ${quem}. Copie o pedido logo abaixo e mande pro Claude.`;
   const cls = noAr ? 'ok' : st === 'aprovar' ? (it && it.status !== 'pendente' ? 'ok' : 'voce') : st === 'fazendo' ? 'faz' : ['erro', 'ajuste'].includes(st) ? 'bad' : '';
   const corpo = `<div class="dk-agora ${cls === 'faz' ? 'ok' : cls}"><b>${frase}</b>
       <span>${feitos} de ${passos.length} passos feitos${noAr ? '' : ` · ${v.data_passou ? 'era pra entrar no ar ' : 'previsto pra entrar no ar '}${esc(v.data_br || '')}`}</span></div>
     <div class="dk-barra"><u style="width:${Math.round(feitos / passos.length * 100)}%"></u></div>
-    <ol class="dk-esc">${passos.map((s, n) => dkDegrau(v, s, n + 1, atual && atual.k, item(s.k), espera)).join('')}
+    <ol class="dk-esc">${passos.map((s, n) => dkDegrau(v, s, n + 1, atual && atual.k, item(s.k), espera, slug)).join('')}
       <li class="dk-dg ${noAr ? 'ok' : 'fila'}"><i>${noAr ? ico('check', 13) : passos.length + 1}</i><div><div class="dk-dg-t"><b>No ar</b>${noAr ? '<span class="dk-e ok">Publicado</span>' : ''}</div>
         <p>O vídeo aparece no canal na data marcada.${v.link ? ` <a href="${esc(v.link)}" target="_blank" rel="noopener">Abrir no YouTube</a>` : ''}</p></div></li></ol>`;
   const topo = `<b>Salmo ${esc(v.salmo)}</b>${v.nome ? `<span>${esc(String(v.nome).replace(/^Salmo \d+\s*\|\s*/, ''))}</span>` : ''}`;
@@ -11117,7 +11143,17 @@ R.darkProcesso = {
       ${ativos.length ? ativos.map(v => dkVideoProc(v, ests, itens, c.slug, lv.ok ? lv.espera : 'quando o PC ou a nuvem voltar')).join('') : `<div class="card"><div class="cb"><p class="dk-nada">Nenhum vídeo em produção. O próximo entra quando a pauta do mês for escolhida.</p></div></div>`}
       ${noAr.length ? `<div class="dk-sec"><i>${ico('check', 14)}</i><div><b>Já no ar</b><span>Toque pra ver por quais passos cada um passou</span></div></div>${noAr.map(v => dkVideoProc(v, ests, itens, c.slug, lv.ok ? lv.espera : 'quando o PC ou a nuvem voltar')).join('')}` : ''}`;
   },
-  acoes: { aprovar() { DK.aba = 'pendente'; vai('darkAprovar'); } }
+  acoes: {
+    aprovar() { DK.aba = 'pendente'; vai('darkAprovar'); },
+    async fazer(b) {
+      const d = b.dataset; b.disabled = true;
+      if (await DK.pede(d.canal, d.sid, d.k, d.nome, d.salmo)) { toast('Pedido enviado. O PC pega em até 1 minuto.'); pinta(); } else b.disabled = false;
+    },
+    async copiaPedido(b) {
+      try { await navigator.clipboard.writeText(b.dataset.txt); toast('Pedido copiado. Cole numa conversa com o Claude.'); }
+      catch { toast(b.dataset.txt); }
+    }
+  }
 };
 
 /* Plataformas e Canais (28/12/2026): o hub passa a cuidar de mais de um canal e de mais de uma rede.
