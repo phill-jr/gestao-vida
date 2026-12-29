@@ -1729,6 +1729,41 @@ kbd{font:600 11px Inter;background:var(--surface2);border:1px solid var(--line);
 .tn-ideia span{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--ac-bg);color:var(--ac)}
 .tn-ideia p{flex:1;font-size:13.5px;line-height:1.55}
 .ta-item.on{background:var(--ac-bg)}
+/* finanças da casa e faturas (29/12/2026) */
+.fc-nav{display:flex;align-items:center;gap:10px;margin:2px 0 14px}.fc-nav b{font-family:Fraunces,serif;font-size:20px;font-weight:600;min-width:210px;text-align:center}
+.fc-duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:14px;align-items:start}.fc-duas+.card{margin-top:14px}
+.fc-l .fc-d{flex:none;width:44px;font-size:12.5px;font-weight:700;color:var(--txt2);font-variant-numeric:tabular-nums}.fc-l .fc-d.atr{color:var(--bad)}
+.fc-l.pago .t{color:var(--txt2)}.fc-v{flex:none;font-variant-numeric:tabular-nums;font-size:13.5px;white-space:nowrap}
+.fc-cat{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13px;margin-bottom:10px}.fc-cat b{font-variant-numeric:tabular-nums}
+.fc-cat i{grid-column:1/-1;height:6px;border-radius:99px;background:var(--surface3);display:block}.fc-cat u{display:block;height:100%;border-radius:99px;background:var(--ac)}
+.fc-filtro{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.fc-filtro input{width:160px;padding:6px 10px}
+.tf-l{flex-wrap:wrap}.tf-nn{flex:none;font-family:Fraunces,serif;font-weight:600;font-size:15px;color:var(--txt2);width:48px}.tf-ac{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.tf-ed{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:1320px){.tf-ed{grid-template-columns:1fr}.tf-prev{position:static}}
+
+.tf-form{display:grid;gap:12px}.tf-form label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--txt2)}.tf-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tf-it-cab{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:4px}.tf-it-cab select{max-width:240px;padding:7px 10px}
+.tf-it{display:grid;grid-template-columns:minmax(0,1fr) 62px 96px 30px;gap:6px;align-items:center}.tf-it input{padding:8px 9px}
+.tf-prev{position:sticky;top:12px;overflow:auto}
+.tf-folha{--tf:#1F3552;background:#fff;color:#1c1c1c;border-radius:10px;box-shadow:var(--shadow);padding:34px 36px;font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:1.5;max-width:760px;margin:0 auto}
+.tf-folha small{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#777;font-weight:600}
+.tf-topo{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding-bottom:18px;border-bottom:3px solid var(--tf)}
+.tf-marca{display:flex;gap:12px;align-items:center}.tf-marca img{max-height:54px;max-width:150px;object-fit:contain}.tf-marca b{display:block;font-size:17px;color:var(--tf)}.tf-marca span{font-size:11.5px;color:#666}
+.tf-n{text-align:right}.tf-n b{font-size:20px;display:block}.tf-n em{display:inline-block;margin-top:4px;font-style:normal;font-weight:700;font-size:11px;letter-spacing:.1em;color:#1d7a46;border:1.5px solid #1d7a46;border-radius:5px;padding:1px 7px}
+.tf-meta{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:14px;margin:18px 0}.tf-meta b{display:block;font-size:14px}.tf-meta span{display:block;font-size:11.5px;color:#666}
+.tf-itens{width:100%;border-collapse:collapse}.tf-itens th{text-align:left;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--tf);padding:7px 9px}
+.tf-itens td{padding:8px 9px;border-bottom:1px solid #e8e8e8;vertical-align:top}.tf-itens th:nth-child(n+2),.tf-itens td:nth-child(n+2){text-align:right;white-space:nowrap}.tf-vz{text-align:center!important;color:#999}
+.tf-soma{margin:12px 0 0 auto;width:min(100%,260px);display:grid;gap:4px}.tf-soma div{display:flex;justify-content:space-between}.tf-soma .tf-tot{border-top:2px solid var(--tf);padding-top:6px;margin-top:2px;font-size:16px;color:var(--tf)}
+.tf-obs{margin-top:18px}.tf-obs p{margin-top:3px;color:#444}
+.tf-pix{display:flex;gap:16px;align-items:center;margin-top:20px;padding:14px;border:1px solid #ddd;border-radius:8px;break-inside:avoid}.tf-qr{flex:none;width:112px}.tf-qr svg{width:100%;height:auto;display:block}
+.tf-pix b{display:block;font-size:12.5px;margin:2px 0 6px}.tf-pix code{display:block;font-size:10px;line-height:1.4;word-break:break-all;color:#333;background:#f4f4f4;padding:7px 8px;border-radius:5px}
+.tf-mc{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.tf-mc img,.tf-semlogo{width:72px;height:72px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.tf-semlogo{display:grid;place-items:center;font-size:11px;color:var(--dim);background:var(--surface2)}.tf-mc .g{flex:1;min-width:200px;display:grid;gap:2px}.tf-mc span{font-size:12.5px;color:var(--txt2)}
+@media(max-width:620px){.tf-folha{padding:20px 16px}.tf-meta{grid-template-columns:1fr 1fr}.tf-meta>div:first-child{grid-column:1/-1}.tf-pix{flex-direction:column;align-items:flex-start}.tf-itens th,.tf-itens td{padding:7px 5px}}
+.fc-tiles .tile .n{font-size:clamp(19px,2.1vw,25px);white-space:nowrap}
+#tf-print{display:none}
+@media print{body.tf-imprime>*{display:none!important}body.tf-imprime>#tf-print{display:block!important}body.tf-imprime{background:#fff!important}
+  body.tf-imprime .tf-folha{box-shadow:none;border-radius:0;max-width:none;min-width:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{margin:14mm}}
 /* bolinhas da paleta nas preferências */
 .th-pal{display:inline-flex;align-items:center;gap:7px}
 .th-pal i{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.12) inset}
@@ -1836,6 +1871,7 @@ const P = {
   bell:'M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0',
   x:'M18 6L6 18M6 6l12 12',
   down:'M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3',
+  doc:'M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5M9 13h6M9 17h6',
   out:'M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9',
   alert:'M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01',
   clock:'M12 22a10 10 0 100-20 10 10 0 000 20zM12 6v6l4 2',
@@ -2285,7 +2321,7 @@ const NAV_VIDA = [
   { tipo:'grupo', id:'v-agenda', label:'Agenda', icone:'cal', semArea:true,
     itens:['thEventos', 'thAniversarios'] },
   { tipo:'grupo', id:'v-fin', label:'Financeiro', icone:'wallet', semArea:true,
-    itens:['vidaPainel', 'finOrganizador', 'finPainel', 'finLancamentos', 'finImportar', 'finCategorias', 'invCarteira'] },
+    itens:['finCasa', 'thFaturas'] },
   { tipo:'grupo', id:'v-equipe', label:'Equipe', icone:'users', semArea:true,
     itens:['thEquipe', 'thNoticias'] },
   { tipo:'grupo', id:'v-dark', label:'Canais Dark', icone:'film', semArea:true,
@@ -2308,7 +2344,7 @@ else if (!MODOS[pref.modo] || pref.modo === 'vida') pref.modo = 'empresa';
    tela com a barra lateral errada do lado. */
 const rotasDoNav = nav => nav.flatMap(s => s.tipo === 'item' ? [s.r] : s.itens);
 const ROTAS_PESSOAIS = new Set(NAV_PESSOAL.flatMap(s => s.itens));
-const ROTAS_VIDA = new Set([...rotasDoNav(NAV_VIDA), 'config']);
+const ROTAS_VIDA = new Set([...rotasDoNav(NAV_VIDA), 'config', 'thFatura', 'thFatCad']);
 const modoDaRota = r => VIDA ? 'vida' : ROTAS_PESSOAIS.has(r) ? 'pessoal' : 'empresa';
 
 /* ── acesso por módulo (correção 16) ──────────────────────────────
@@ -12640,6 +12676,341 @@ R.thNoticias = {
     }
   }
 };
+
+/* ══ THINK: finanças da casa (espelho da planilha) e faturas da agência (29/12/2026) ══
+   Finanças: a planilha "Finanças | Casa" continua sendo onde o casal lança. agentes/financas.py copia cada mês
+   pra fin_planilha (linhas jsonb) e esta tela só mostra: o que falta pagar, pra onde foi, parcelas.
+   Faturas: cobrança da agência (não é nota fiscal). Marca, clientes e serviços em think_fat_cadastros; a fatura em
+   think_faturas. "Atrasada" não é guardada: é a enviada com vencimento no passado. */
+const FC = { mes: null, lado: 'saida', busca: '' };
+const fcMesNome = m => `${TH_MESES_L[Number(m.slice(5)) - 1]} de ${m.slice(0, 4)}`;
+const fcSoma = ls => ls.reduce((a, l) => a + Number(l.valor || 0), 0);
+function fcLinha(l) {
+  const hoje = thData(), atras = !l.pago && l.data && l.data < hoje;
+  return `<div class="row fc-l${l.pago ? ' pago' : ''}"><span class="fc-d${atras ? ' atr' : ''}">${l.data ? dt(l.data) : '—'}</span>
+    <div class="g"><div class="t">${esc(l.desc)}</div><div class="m">${esc([l.cat, l.tipo, l.parcela && `parcela ${l.parcela}`, l.forma].filter(Boolean).join(' · '))}</div></div>
+    <b class="fc-v">${brl(l.valor)}</b><span class="pill ${l.pago ? 'ok' : atras ? 'bad' : 'warn'}">${l.pago ? (l.lado === 'entrada' ? 'recebido' : 'pago') : atras ? 'atrasado' : 'aberto'}</span></div>`;
+}
+R.finCasa = {
+  label:'Finanças da casa', icone:'wallet', titulo:'Finanças da casa',
+  async dados() {
+    const meses = (await TH.lista('fin_planilha')).sort((a, b) => a.mes.localeCompare(b.mes));
+    if (!FC.mes || !meses.some(m => m.mes === FC.mes)) FC.mes = (meses.find(m => m.mes === thData().slice(0, 7)) || meses[meses.length - 1] || {}).mes || null;
+    return { meses };
+  },
+  render({ meses }) {
+    const cab = (extra = '') => `<div class="head"><div><h2>Finanças da casa</h2><div class="sub">O mês da planilha de vocês, pronto pra olhar rápido. Pra lançar ou mudar, é na planilha.${extra}</div></div></div>${TH.aviso()}`;
+    const at = meses.find(m => m.mes === FC.mes);
+    if (!at) return cab() + `<div class="card"><div class="cb">${vazio('wallet', 'A planilha ainda não chegou aqui', 'Peça ao Claude: "atualiza as finanças". Ele copia a planilha da casa pra esta tela.')}</div></div>`;
+    const i = meses.indexOf(at), ls = at.linhas || [], ent = ls.filter(l => l.lado === 'entrada'), sai = ls.filter(l => l.lado === 'saida');
+    const pagar = sai.filter(l => !l.pago).sort((a, b) => String(a.data).localeCompare(String(b.data)));
+    const receber = ent.filter(l => !l.pago).sort((a, b) => String(a.data).localeCompare(String(b.data)));
+    const cats = Object.entries(sai.reduce((o, l) => (o[l.cat || 'Sem categoria'] = (o[l.cat || 'Sem categoria'] || 0) + l.valor, o), {})).sort((a, b) => b[1] - a[1]).slice(0, 7);
+    const parcelas = sai.filter(l => l.tipo === 'Parcela' && l.parcela).sort((a, b) => String(a.termina).slice(3).localeCompare(String(b.termina).slice(3)) || String(a.termina).localeCompare(String(b.termina)));
+    const fixo = fcSoma(sai.filter(l => l.grupo === 'Custo Fixo')), saldo = fcSoma(ent) - fcSoma(sai);
+    const lista = (FC.lado === 'entrada' ? ent : sai).filter(l => !FC.busca || (l.desc + ' ' + l.cat).toLowerCase().includes(FC.busca.toLowerCase()))
+      .sort((a, b) => String(a.data).localeCompare(String(b.data)));
+    return cab(` Copiado em ${dtl(String(at.atualizado_em).slice(0, 10))} às ${hora(at.atualizado_em)}.`) + `
+      <div class="fc-nav"><button class="ib" data-act="mes" data-d="-1"${i <= 0 ? ' disabled' : ''} title="Mês anterior">${ico('arrowL', 16)}</button>
+        <b>${fcMesNome(at.mes)}</b><button class="ib" data-act="mes" data-d="1"${i >= meses.length - 1 ? ' disabled' : ''} title="Próximo mês">${ico('arrowR', 16)}</button>
+        ${at.mes !== thData().slice(0, 7) && meses.some(m => m.mes === thData().slice(0, 7)) ? `<button class="btn sm ghost" data-act="mes" data-d="hoje">Voltar pro mês atual</button>` : ''}</div>
+      <div class="tiles stg fc-tiles">
+        <div class="tile"><div class="ic">${ico('arrowR', 18)}</div><div class="n">${brl(fcSoma(ent))}</div><div class="l">entra no mês · ${brl(fcSoma(ent.filter(l => l.pago)))} já recebido</div></div>
+        <div class="tile"><div class="ic">${ico('arrowL', 18)}</div><div class="n">${brl(fcSoma(sai))}</div><div class="l">sai no mês · ${brl(fixo)} é custo fixo</div></div>
+        <div class="tile ${saldo < 0 ? 'bad' : 'ok'}"><div class="ic">${ico('wallet', 18)}</div><div class="n">${brl(saldo)}</div><div class="l">${saldo < 0 ? 'falta no mês' : 'sobra no mês'}</div></div>
+        <div class="tile ${pagar.length ? 'warn' : 'ok'}"><div class="ic">${ico('clock', 18)}</div><div class="n">${brl(fcSoma(pagar))}</div><div class="l">${pagar.length ? `falta pagar · ${pagar.length} conta${pagar.length > 1 ? 's' : ''}` : 'tudo pago'}</div></div>
+      </div>
+      <div class="fc-duas">
+        <div class="card"><div class="ch"><h3>${ico('clock', 15)} Falta pagar</h3><span class="push sm2">${brl(fcSoma(pagar))}</span></div>
+          ${pagar.length ? pagar.map(fcLinha).join('') : `<div class="cb"><p class="sm2">Nenhuma conta em aberto neste mês.</p></div>`}</div>
+        <div class="card"><div class="ch"><h3>${ico('wallet', 15)} Falta receber</h3><span class="push sm2">${brl(fcSoma(receber))}</span></div>
+          ${receber.length ? receber.map(fcLinha).join('') : `<div class="cb"><p class="sm2">Tudo que era pra entrar já entrou.</p></div>`}</div>
+      </div>
+      <div class="fc-duas">
+        <div class="card"><div class="ch"><h3>Pra onde foi o dinheiro</h3></div><div class="cb">${cats.map(([c, v]) => `<div class="fc-cat"><span>${esc(c)}</span><b>${brl(v)}</b>
+          <i><u style="width:${Math.max(2, v / cats[0][1] * 100)}%"></u></i></div>`).join('') || '<p class="sm2">Sem saídas neste mês.</p>'}</div></div>
+        <div class="card"><div class="ch"><h3>Parcelas em andamento</h3><span class="push sm2">${brl(fcSoma(parcelas))} por mês</span></div>
+          ${parcelas.length ? parcelas.map(l => `<div class="row"><div class="g"><div class="t">${esc(l.desc.split(' - Pix')[0])}</div>
+            <div class="m">parcela ${esc(l.parcela)}${l.termina ? ` · termina em ${esc(l.termina)}` : ''}</div></div><b class="fc-v">${brl(l.valor)}</b></div>`).join('') : `<div class="cb"><p class="sm2">Nenhuma parcela neste mês.</p></div>`}</div>
+      </div>
+      <div class="card"><div class="ch"><h3>Tudo do mês</h3><div class="push fc-filtro"><input class="th-in" id="fc-busca" placeholder="Procurar" value="${esc(FC.busca)}">
+          <div class="seg"><button class="${FC.lado === 'saida' ? 'on' : ''}" data-act="lado" data-v="saida">Saídas (${sai.length})</button>
+            <button class="${FC.lado === 'entrada' ? 'on' : ''}" data-act="lado" data-v="entrada">Entradas (${ent.length})</button></div></div></div>
+        <div id="fc-lista">${lista.map(fcLinha).join('') || `<div class="cb"><p class="sm2">Nada encontrado.</p></div>`}</div></div>`;
+  },
+  pos({ meses }) {
+    const b = $('#fc-busca'); if (!b) return;
+    b.addEventListener('input', () => {
+      FC.busca = b.value; const at = meses.find(m => m.mes === FC.mes), q = FC.busca.toLowerCase();
+      const ls = (at.linhas || []).filter(l => l.lado === FC.lado && (!q || (l.desc + ' ' + l.cat).toLowerCase().includes(q))).sort((a, c) => String(a.data).localeCompare(String(c.data)));
+      $('#fc-lista').innerHTML = ls.map(fcLinha).join('') || `<div class="cb"><p class="sm2">Nada encontrado.</p></div>`;
+    });
+  },
+  acoes: {
+    async mes(b) {
+      const meses = (await TH.lista('fin_planilha')).map(m => m.mes).sort(), i = meses.indexOf(FC.mes);
+      FC.mes = b.dataset.d === 'hoje' ? thData().slice(0, 7) : meses[Math.max(0, Math.min(meses.length - 1, i + Number(b.dataset.d)))];
+      pinta();
+    },
+    lado(b) { FC.lado = b.dataset.v; pinta(); }
+  }
+};
+
+/* ── Faturas da agência ─────────────────────────────────────────── */
+const TF = { filtro: 'todas', f: null };
+const TF_ST = { rascunho:['Rascunho', 'dim'], enviada:['Enviada', 'info'], paga:['Paga', 'ok'], atrasada:['Atrasada', 'bad'] };
+const tfStatus = f => f.status === 'enviada' && f.vencimento && f.vencimento < thData() ? 'atrasada' : f.status;
+const tfSub = f => (f.itens || []).reduce((a, i) => a + (Number(i.qtd) || 0) * (Number(i.preco) || 0), 0);
+const tfTotal = f => Math.max(0, Math.round((tfSub(f) - (Number(f.desconto) || 0)) * 100) / 100);
+const tfNum = n => String(n || 0).padStart(4, '0');
+async function tfCad() {
+  const ls = await TH.lista('think_fat_cadastros');
+  return { marca: ls.find(c => c.tipo === 'marca') || null, clientes: ls.filter(c => c.tipo === 'cliente').sort((a, b) => a.nome.localeCompare(b.nome)),
+    servicos: ls.filter(c => c.tipo === 'servico').sort((a, b) => a.nome.localeCompare(b.nome)) };
+}
+/* Pix copia e cola (BR Code): campos id + tamanho + valor, e no fim o CRC16 de tudo */
+function tfPix(marca, valor, txid) {
+  const d = (marca || {}).dados || {}; let chave = String(d.pix_chave || '').trim(); if (!chave) return '';
+  if (d.pix_tipo === 'telefone') chave = '+55' + chave.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
+  else if (d.pix_tipo === 'doc') chave = chave.replace(/\D/g, '');
+  else if (d.pix_tipo === 'email') chave = chave.toLowerCase();
+  const limpa = (s, n) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 ]/g, '').trim().slice(0, n).toUpperCase();
+  const c = (id, v) => id + String(v.length).padStart(2, '0') + v;
+  let p = c('00', '01') + c('26', c('00', 'br.gov.bcb.pix') + c('01', chave)) + c('52', '0000') + c('53', '986')
+    + (valor > 0 ? c('54', valor.toFixed(2)) : '') + c('58', 'BR') + c('59', limpa(marca.nome, 25) || 'RECEBEDOR') + c('60', limpa(d.cidade, 15) || 'JOINVILLE')
+    + c('62', c('05', limpa(txid, 25).replace(/ /g, '') || '***')) + '6304';
+  let crc = 0xFFFF;
+  for (const ch of new TextEncoder().encode(p)) { crc ^= ch << 8; for (let i = 0; i < 8; i++) crc = crc & 0x8000 ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF; }
+  return p + crc.toString(16).toUpperCase().padStart(4, '0');
+}
+function tfQr(texto) {
+  if (!texto || typeof qrcode !== 'function') return '';
+  try { const q = qrcode(0, 'M'); q.addData(texto); q.make(); return q.createSvgTag({ cellSize: 3, margin: 0, scalable: true }); } catch { return ''; }
+}
+function tfQrLib() {
+  return TF.qr || (TF.qr = new Promise(ok => { if (typeof qrcode === 'function') return ok(true);
+    const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'; s.onload = () => ok(true); s.onerror = () => ok(false); document.head.appendChild(s); }));
+}
+/* a folha da fatura: a mesma na prévia e no PDF */
+function tfFolha(f, marca, cliente) {
+  const d = (marca || {}).dados || {}, cd = (cliente || {}).dados || {}, cor = /^#[0-9a-f]{6}$/i.test(d.cor || '') ? d.cor : '#1F3552';
+  const total = tfTotal(f), pix = tfPix(marca, total, 'FAT' + tfNum(f.numero)), st = tfStatus(f), qr = tfQr(pix);
+  return `<div class="tf-folha" style="--tf:${cor}">
+    <div class="tf-topo"><div class="tf-marca">${d.logo ? `<img src="${esc(d.logo)}" alt="">` : ''}<div><b>${esc((marca || {}).nome || 'Sua marca')}</b>
+        <span>${esc([d.doc, d.email, d.fone].filter(Boolean).join(' · '))}</span></div></div>
+      <div class="tf-n"><small>Fatura</small><b>Nº ${tfNum(f.numero)}</b>${st === 'paga' ? '<em>PAGA</em>' : ''}</div></div>
+    <div class="tf-meta"><div><small>Para</small><b>${esc((cliente || {}).nome || 'Escolha o cliente')}</b><span>${esc([cd.doc, cd.email, cd.fone].filter(Boolean).join(' · '))}</span>${cd.endereco ? `<span>${esc(cd.endereco)}</span>` : ''}</div>
+      <div><small>Emissão</small><b>${f.emissao ? dtl(f.emissao) : '—'}</b></div><div><small>Vencimento</small><b>${f.vencimento ? dtl(f.vencimento) : '—'}</b></div></div>
+    <table class="tf-itens"><thead><tr><th>Descrição</th><th>Qtd</th><th>Valor</th><th>Total</th></tr></thead><tbody>
+      ${(f.itens || []).filter(i => i.desc || i.preco).map(i => `<tr><td>${esc(i.desc || '')}</td><td>${num(Number(i.qtd) || 0)}</td><td>${brl(Number(i.preco) || 0)}</td><td>${brl((Number(i.qtd) || 0) * (Number(i.preco) || 0))}</td></tr>`).join('')
+        || '<tr><td colspan="4" class="tf-vz">Adicione os itens ao lado.</td></tr>'}</tbody></table>
+    <div class="tf-soma"><div><span>Subtotal</span><b>${brl(tfSub(f))}</b></div>${Number(f.desconto) > 0 ? `<div><span>Desconto</span><b>− ${brl(Number(f.desconto))}</b></div>` : ''}
+      <div class="tf-tot"><span>Total</span><b>${brl(total)}</b></div></div>
+    ${f.obs ? `<div class="tf-obs"><small>Observações</small><p>${esc(f.obs).replace(/\n/g, '<br>')}</p></div>` : ''}
+    ${pix ? `<div class="tf-pix">${qr ? `<div class="tf-qr">${qr}</div>` : ''}<div><small>Pague com Pix · ${brl(total)}</small><b>Aponte a câmera do banco ou use o copia e cola:</b><code>${esc(pix)}</code></div></div>`
+      : `<div class="tf-obs"><small>Pagamento</small><p>Cadastre a chave Pix em Cadastros pra ela aparecer aqui.</p></div>`}
+  </div>`;
+}
+function tfImprime(html, titulo) {
+  let d = $('#tf-print'); if (!d) { d = document.createElement('div'); d.id = 'tf-print'; document.body.appendChild(d); }
+  d.innerHTML = html; const antes = document.title; document.title = titulo; document.body.classList.add('tf-imprime');
+  const fim = () => { document.body.classList.remove('tf-imprime'); document.title = antes; d.innerHTML = ''; window.removeEventListener('afterprint', fim); };
+  window.addEventListener('afterprint', fim); setTimeout(() => window.print(), 80);
+}
+R.thFaturas = {
+  label:'Faturas', icone:'doc', titulo:'Faturas',
+  async dados() {
+    const [fats, cad] = await Promise.all([TH.lista('think_faturas'), tfCad()]);
+    return { fats: fats.sort((a, b) => b.numero - a.numero), ...cad };
+  },
+  render({ fats, marca, clientes, servicos }) {
+    const com = fats.map(f => ({ ...f, st: tfStatus(f) })), soma = st => com.filter(f => f.st === st).reduce((a, f) => a + Number(f.total || 0), 0);
+    const mes = thData().slice(0, 7), pagoMes = com.filter(f => f.st === 'paga' && String(f.pago_em || '').startsWith(mes)).reduce((a, f) => a + Number(f.total || 0), 0);
+    const vis = com.filter(f => TF.filtro === 'todas' || f.st === TF.filtro);
+    const falta = [!marca && 'a sua marca', !clientes.length && 'um cliente', !servicos.length && 'um serviço'].filter(Boolean);
+    return `<div class="head"><div><h2>Faturas</h2><div class="sub">Cobranças da agência, com Pix no valor certo. Não é nota fiscal.</div></div>
+        <div class="push"><button class="btn ghost" data-act="cad">${ico('users', 14)} Cadastros</button><button class="btn pri" data-act="nova">${ico('plus', 14)} Nova fatura</button></div></div>
+      ${TH.aviso()}
+      ${falta.length ? `<div class="th-aviso">${ico('alert', 15)}<div><b>Antes da primeira fatura</b><span>Falta cadastrar ${falta.join(', ')}. Leva dois minutos.</span></div>
+        <button class="btn sm" data-act="cad">Abrir cadastros</button></div>` : ''}
+      <div class="tiles stg th3">
+        <div class="tile"><div class="ic">${ico('clock', 18)}</div><div class="n">${brl(soma('enviada'))}</div><div class="l">a receber, no prazo</div></div>
+        <div class="tile ${soma('atrasada') ? 'bad' : ''}"><div class="ic">${ico('alert', 18)}</div><div class="n">${brl(soma('atrasada'))}</div><div class="l">atrasado</div></div>
+        <div class="tile ok"><div class="ic">${ico('check', 18)}</div><div class="n">${brl(pagoMes)}</div><div class="l">recebido neste mês</div></div>
+      </div>
+      <div class="card"><div class="ch"><h3>Todas as faturas</h3><div class="push seg">${['todas', 'rascunho', 'enviada', 'atrasada', 'paga'].map(s =>
+          `<button class="${TF.filtro === s ? 'on' : ''}" data-act="filtro" data-v="${s}">${s === 'todas' ? 'Todas' : TF_ST[s][0]}${s !== 'todas' && com.some(f => f.st === s) ? ` (${com.filter(f => f.st === s).length})` : ''}</button>`).join('')}</div></div>
+        ${vis.length ? vis.map(f => `<div class="row tf-l"><span class="tf-nn">${tfNum(f.numero)}</span>
+            <div class="g"><div class="t">${esc((f.cliente || {}).nome || 'Sem cliente')}</div><div class="m">emitida ${dtl(f.emissao)}${f.vencimento ? ` · vence ${dtl(f.vencimento)}` : ''}${f.st === 'paga' && f.pago_em ? ` · paga em ${dtl(f.pago_em)}` : ''}</div></div>
+            <b class="fc-v">${brl(f.total)}</b><span class="pill ${TF_ST[f.st][1]}">${TF_ST[f.st][0]}</span>
+            <div class="tf-ac">${f.st === 'rascunho' ? `<button class="btn sm" data-act="status" data-id="${f.id}" data-v="enviada">Marcar enviada</button>` : ''}
+              ${f.st === 'enviada' || f.st === 'atrasada' ? `<button class="btn sm" data-act="status" data-id="${f.id}" data-v="paga">Marcar paga</button>` : ''}
+              <button class="ib" data-act="pdf" data-id="${f.id}" title="Gerar PDF">${ico('down', 14)}</button>
+              <button class="ib" data-act="pix" data-id="${f.id}" title="Copiar Pix copia e cola">${ico('copy', 14)}</button>
+              <button class="ib" data-act="editar" data-id="${f.id}" title="Abrir">${ico('edit', 14)}</button></div></div>`).join('')
+          : `<div class="cb">${vazio('doc', fats.length ? 'Nenhuma fatura nesse filtro' : 'Nenhuma fatura ainda', fats.length ? 'Troque o filtro acima.' : 'Crie a primeira: escolhe o cliente, os serviços e o vencimento.', { act:'nova', label:'Nova fatura' })}</div>`}</div>`;
+  },
+  acoes: {
+    cad() { vai('thFatCad'); },
+    filtro(b) { TF.filtro = b.dataset.v; pinta(); },
+    async nova() {
+      const fats = await TH.lista('think_faturas'), venc = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+      TF.f = { numero: fats.reduce((a, f) => Math.max(a, f.numero), 0) + 1, emissao: thData(), vencimento: venc, cliente_id: '', itens: [{ desc:'', qtd:1, preco:0 }], desconto: 0, obs: '', status: 'rascunho' };
+      vai('thFatura');
+    },
+    async editar(b) { const f = (await TH.lista('think_faturas')).find(x => x.id === b.dataset.id); if (f) { TF.f = JSON.parse(JSON.stringify({ ...f, cliente_id: f.cliente_id || '' })); vai('thFatura'); } },
+    async status(b) {
+      const row = { id:b.dataset.id, status:b.dataset.v, pago_em: b.dataset.v === 'paga' ? thData() : null };
+      if (await TH.salva('think_faturas', row)) { toast(b.dataset.v === 'paga' ? 'Fatura marcada como paga.' : 'Fatura marcada como enviada.'); pinta(); }
+    },
+    async pdf(b) {
+      const [fats, cad] = await Promise.all([TH.lista('think_faturas'), tfCad()]), f = fats.find(x => x.id === b.dataset.id); if (!f) return;
+      await tfQrLib(); tfImprime(tfFolha(f, cad.marca, f.cliente), `Fatura ${tfNum(f.numero)} - ${(f.cliente || {}).nome || ''}`);
+    },
+    async pix(b) {
+      const [fats, cad] = await Promise.all([TH.lista('think_faturas'), tfCad()]), f = fats.find(x => x.id === b.dataset.id); if (!f) return;
+      const p = tfPix(cad.marca, tfTotal(f), 'FAT' + tfNum(f.numero)); if (!p) return toast('Cadastre a chave Pix em Cadastros.', { tipo:'bad' });
+      try { await navigator.clipboard.writeText(p); toast(`Pix de ${brl(tfTotal(f))} copiado.`); } catch { toast(p); }
+    }
+  }
+};
+/* editor com a prévia ao lado */
+R.thFatura = {
+  label:'Fatura', icone:'doc', titulo:'Fatura',
+  async dados() { const cad = await tfCad(); await tfQrLib(); return cad; },
+  render({ marca, clientes, servicos }) {
+    const f = TF.f; if (!f) return `<div class="card"><div class="cb">${vazio('doc', 'Nenhuma fatura aberta', 'Volte pra lista e abra uma.', { act:'voltar', label:'Ver faturas' })}</div></div>`;
+    const cli = clientes.find(c => c.id === f.cliente_id) || (f.cliente && f.cliente.nome ? f.cliente : null);
+    return `<div class="head"><div><h2>Fatura nº ${tfNum(f.numero)}</h2><div class="sub">Preencha de um lado e veja a folha do outro. Salva quando você tocar em Salvar.</div></div>
+        <div class="push"><button class="btn ghost" data-act="voltar">Voltar</button><button class="btn" data-act="pdf">${ico('down', 14)} Gerar PDF</button><button class="btn pri" data-act="salvar">${ico('check', 14)} Salvar</button></div></div>
+      <div class="tf-ed"><div class="card"><div class="cb tf-form" id="tf-form">
+          <label>Cliente<select class="th-in" data-f="cliente_id"><option value="">Escolha</option>${clientes.map(c => `<option value="${c.id}"${c.id === f.cliente_id ? ' selected' : ''}>${esc(c.nome)}</option>`).join('')}</select></label>
+          ${clientes.length ? '' : `<p class="sm2">Nenhum cliente cadastrado. <a href="#thFatCad">Cadastrar agora</a></p>`}
+          <div class="tf-2"><label>Emissão<input class="th-in" type="date" data-f="emissao" value="${esc(f.emissao || '')}"></label>
+            <label>Vencimento<input class="th-in" type="date" data-f="vencimento" value="${esc(f.vencimento || '')}"></label></div>
+          <div class="tf-it-cab"><b>Itens</b>${servicos.length ? `<select class="th-in" id="tf-serv"><option value="">Adicionar serviço cadastrado</option>${servicos.map(s => `<option value="${s.id}">${esc(s.nome)} · ${brl((s.dados || {}).preco || 0)}</option>`).join('')}</select>` : ''}</div>
+          ${f.itens.map((it, i) => `<div class="tf-it"><input class="th-in" data-i="${i}" data-c="desc" placeholder="Descrição" value="${esc(it.desc || '')}">
+            <input class="th-in" type="number" min="0" step="1" data-i="${i}" data-c="qtd" title="Quantidade" value="${esc(it.qtd ?? 1)}">
+            <input class="th-in" type="number" min="0" step="0.01" data-i="${i}" data-c="preco" title="Valor unitário" value="${esc(it.preco ?? 0)}">
+            <button class="ib" data-act="tiraItem" data-i="${i}" title="Tirar item">${ico('x', 14)}</button></div>`).join('')}
+          <button class="tm-add" data-act="maisItem">${ico('plus', 13)} Item em branco</button>
+          <div class="tf-2"><label>Desconto (R$)<input class="th-in" type="number" min="0" step="0.01" data-f="desconto" value="${esc(f.desconto || 0)}"></label>
+            <label>Situação<select class="th-in" data-f="status">${['rascunho', 'enviada', 'paga'].map(s => `<option value="${s}"${f.status === s ? ' selected' : ''}>${TF_ST[s][0]}</option>`).join('')}</select></label></div>
+          <label>Observações<textarea class="th-in" rows="3" data-f="obs" placeholder="Ex.: referente a janeiro de 2027">${esc(f.obs || '')}</textarea></label>
+          ${f.id ? `<button class="btn ghost sm" data-act="apagar" style="justify-self:start">${ico('trash', 13)} Apagar fatura</button>` : ''}
+        </div></div>
+        <div class="tf-prev" id="tf-prev">${tfFolha(f, marca, cli)}</div></div>`;
+  },
+  pos({ marca, clientes, servicos }) {
+    const fm = $('#tf-form'); if (!fm) return;
+    const cli = () => clientes.find(c => c.id === TF.f.cliente_id) || (TF.f.cliente && TF.f.cliente.nome ? TF.f.cliente : null);
+    const previa = () => { $('#tf-prev').innerHTML = tfFolha(TF.f, marca, cli()); };
+    fm.addEventListener('input', e => {
+      const el = e.target, f = TF.f;
+      if (el.dataset.f) f[el.dataset.f] = el.type === 'number' ? Number(el.value) || 0 : el.value;
+      else if (el.dataset.c) f.itens[Number(el.dataset.i)][el.dataset.c] = el.type === 'number' ? Number(el.value) || 0 : el.value;
+      else return;
+      previa();
+    });
+    const sv = $('#tf-serv'); if (sv) sv.addEventListener('change', () => {
+      const s = servicos.find(x => x.id === sv.value); if (!s) return;
+      const novo = { desc: s.nome + ((s.dados || {}).desc ? ' · ' + s.dados.desc : ''), qtd: 1, preco: Number((s.dados || {}).preco) || 0 };
+      const vazioI = TF.f.itens.findIndex(i => !i.desc && !Number(i.preco)); if (vazioI >= 0) TF.f.itens[vazioI] = novo; else TF.f.itens.push(novo);
+      pinta();
+    });
+  },
+  acoes: {
+    voltar() { TF.f = null; vai('thFaturas'); },
+    maisItem() { TF.f.itens.push({ desc:'', qtd:1, preco:0 }); pinta(); },
+    tiraItem(b) { TF.f.itens.splice(Number(b.dataset.i), 1); if (!TF.f.itens.length) TF.f.itens.push({ desc:'', qtd:1, preco:0 }); pinta(); },
+    async salvar() {
+      const f = TF.f, cad = await tfCad(), c = cad.clientes.find(x => x.id === f.cliente_id);
+      if (!c && !(f.cliente && f.cliente.nome)) return toast('Escolha o cliente.', { tipo:'bad' });
+      const itens = f.itens.filter(i => i.desc || Number(i.preco)); if (!itens.length) return toast('Adicione pelo menos um item.', { tipo:'bad' });
+      const row = { ...(f.id ? { id:f.id } : {}), numero:f.numero, emissao:f.emissao || thData(), vencimento:f.vencimento || null, cliente_id:c ? c.id : null,
+        cliente: c ? { nome:c.nome, dados:c.dados || {} } : f.cliente, itens, desconto:Number(f.desconto) || 0, total:tfTotal({ ...f, itens }), obs:f.obs || null,
+        status:f.status, pago_em: f.status === 'paga' ? (f.pago_em || thData()) : null };
+      if (await TH.salva('think_faturas', row)) { toast(`Fatura ${tfNum(f.numero)} salva.`); TF.f = null; vai('thFaturas'); }
+    },
+    async pdf() {
+      const f = TF.f, cad = await tfCad(), c = cad.clientes.find(x => x.id === f.cliente_id) || f.cliente;
+      tfImprime(tfFolha(f, cad.marca, c), `Fatura ${tfNum(f.numero)} - ${(c || {}).nome || ''}`);
+    },
+    apagar() { const id = TF.f.id; confirma('Apagar a fatura?', 'Some de vez e o número fica livre. Não tem como voltar.', async () => { await TH.apaga('think_faturas', id); TF.f = null; vai('thFaturas'); }); }
+  }
+};
+/* cadastros: marca, clientes e serviços */
+R.thFatCad = {
+  label:'Cadastros', icone:'users', titulo:'Faturas · Cadastros',
+  dados: tfCad,
+  render({ marca, clientes, servicos }) {
+    const d = (marca || {}).dados || {};
+    return `<div class="head"><div><h2>Cadastros</h2><div class="sub">O que aparece em toda fatura: a sua marca, os clientes e os serviços com preço.</div></div>
+        <div class="push"><button class="btn" data-act="voltar">${ico('arrowL', 14)} Faturas</button></div></div>${TH.aviso()}
+      <div class="card"><div class="ch"><h3>Minha marca</h3><div class="push"><button class="btn sm" data-act="marca">${ico('edit', 13)} ${marca ? 'Editar' : 'Cadastrar'}</button></div></div>
+        <div class="cb tf-mc">${d.logo ? `<img src="${esc(d.logo)}" alt="">` : `<div class="tf-semlogo">sem logo</div>`}
+          <div class="g">${marca ? `<b>${esc(marca.nome)}</b><span>${esc([d.doc, d.email, d.fone].filter(Boolean).join(' · ') || 'Sem documento nem contato')}</span>
+            <span>${d.pix_chave ? `Pix: ${esc(d.pix_chave)}` : 'Sem chave Pix: a fatura sai sem o copia e cola'}</span>` : `<span>Nome, documento, cor e chave Pix. Sem isso a fatura sai em branco no topo.</span>`}</div>
+          ${marca ? `<label class="btn sm ghost">${ico('image', 13)} ${d.logo ? 'Trocar logo' : 'Colocar logo'}<input type="file" id="tf-logo" accept="image/*" hidden></label>` : ''}</div></div>
+      <div class="fc-duas">
+        <div class="card"><div class="ch"><h3>Clientes</h3><div class="push"><button class="btn sm" data-act="cliente">${ico('plus', 13)} Cliente</button></div></div>
+          ${clientes.length ? clientes.map(c => `<div class="row"><div class="g"><div class="t">${esc(c.nome)}</div><div class="m">${esc([(c.dados || {}).doc, (c.dados || {}).email, (c.dados || {}).fone].filter(Boolean).join(' · ') || 'sem dados')}</div></div>
+            <button class="ib" data-act="cliente" data-id="${c.id}">${ico('edit', 14)}</button></div>`).join('') : `<div class="cb"><p class="sm2">Nenhum cliente ainda.</p></div>`}</div>
+        <div class="card"><div class="ch"><h3>Serviços</h3><div class="push"><button class="btn sm" data-act="servico">${ico('plus', 13)} Serviço</button></div></div>
+          ${servicos.length ? servicos.map(s => `<div class="row"><div class="g"><div class="t">${esc(s.nome)}</div><div class="m">${esc((s.dados || {}).desc || '')}</div></div><b class="fc-v">${brl((s.dados || {}).preco || 0)}</b>
+            <button class="ib" data-act="servico" data-id="${s.id}">${ico('edit', 14)}</button></div>`).join('') : `<div class="cb"><p class="sm2">Nenhum serviço ainda.</p></div>`}</div>
+      </div>`;
+  },
+  pos({ marca }) {
+    const i = $('#tf-logo'); if (!i || !marca) return;
+    i.addEventListener('change', async () => {
+      const file = i.files[0]; if (!file) return;
+      try { const logo = await thFotoPequena(file, 480); if (await TH.salva('think_fat_cadastros', { id:marca.id, dados:{ ...(marca.dados || {}), logo } })) { toast('Logo salva.'); pinta(); } }
+      catch { toast('Não consegui ler essa imagem. Tente PNG ou JPG.', { tipo:'bad' }); }
+    });
+  },
+  acoes: {
+    voltar() { vai('thFaturas'); },
+    async marca() {
+      const { marca } = await tfCad(), d = (marca || {}).dados || {};
+      form('Minha marca', [
+        { k:'nome', label:'Nome que aparece na fatura', req:true, value:marca?.nome, ph:'Agência Philipe e Letícia' },
+        { k:'doc', label:'CNPJ ou CPF', value:d.doc },
+        { k:'email', label:'E-mail', value:d.email }, { k:'fone', label:'WhatsApp', value:d.fone },
+        { k:'cidade', label:'Cidade', value:d.cidade || 'Joinville', hint:'Vai dentro do código do Pix.' },
+        { k:'cor', label:'Cor da marca', type:'color', value:d.cor || '#1F3552' },
+        { k:'pix_tipo', label:'Tipo da chave Pix', type:'select', value:d.pix_tipo || 'doc', opts:[{ v:'doc', t:'CNPJ ou CPF' }, { v:'telefone', t:'Celular' }, { v:'email', t:'E-mail' }, { v:'aleatoria', t:'Chave aleatória' }] },
+        { k:'pix_chave', label:'Chave Pix', value:d.pix_chave, hint:'É a chave pra RECEBER. Aparece na fatura como QR e copia e cola.' }
+      ], async v => { const { nome, ...resto } = v; return TH.salva('think_fat_cadastros', { ...(marca ? { id:marca.id } : { tipo:'marca' }), nome, dados:{ ...d, ...resto } }); });
+    },
+    async cliente(b) {
+      const c = b.dataset.id ? (await tfCad()).clientes.find(x => x.id === b.dataset.id) : null, d = (c || {}).dados || {};
+      form(c ? 'Editar cliente' : 'Novo cliente', [
+        { k:'nome', label:'Nome ou razão social', req:true, value:c?.nome }, { k:'doc', label:'CNPJ ou CPF', value:d.doc },
+        { k:'email', label:'E-mail', value:d.email }, { k:'fone', label:'WhatsApp', value:d.fone }, { k:'endereco', label:'Endereço', value:d.endereco }
+      ], async v => { const { nome, ...resto } = v; return TH.salva('think_fat_cadastros', { ...(c ? { id:c.id } : { tipo:'cliente' }), nome, dados:resto }); });
+      if (c) tfBotaoApaga(c.id, 'cliente');
+    },
+    async servico(b) {
+      const s = b.dataset.id ? (await tfCad()).servicos.find(x => x.id === b.dataset.id) : null, d = (s || {}).dados || {};
+      form(s ? 'Editar serviço' : 'Novo serviço', [
+        { k:'nome', label:'Serviço', req:true, value:s?.nome, ph:'Gestão de redes sociais' },
+        { k:'preco', label:'Preço (R$)', type:'number', step:'0.01', req:true, value:d.preco },
+        { k:'desc', label:'Detalhe que vai na fatura', value:d.desc, ph:'mensal' }
+      ], async v => { const { nome, ...resto } = v; return TH.salva('think_fat_cadastros', { ...(s ? { id:s.id } : { tipo:'servico' }), nome, dados:resto }); });
+      if (s) tfBotaoApaga(s.id, 'serviço');
+    }
+  }
+};
+function tfBotaoApaga(id, o_que) {
+  setTimeout(() => {
+    const f = $('.mask .mf'); if (!f || f.querySelector('[data-apaga]')) return;
+    const b = document.createElement('button'); b.className = 'btn ghost'; b.dataset.apaga = '1'; b.style.marginRight = 'auto';
+    b.innerHTML = ico('trash', 14) + 'Apagar';
+    b.onclick = () => { $('.mask')?.remove(); confirma(`Apagar o ${o_que}?`, 'As faturas já feitas continuam como estão.', async () => { await TH.apaga('think_fat_cadastros', id); pinta(); }); };
+    f.prepend(b);
+  }, 30);
+}
 
 /* ── captura rápida (botão fixo no menu) ────────────────────────── */
 function thCapturaRapida() {
