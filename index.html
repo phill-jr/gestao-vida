@@ -10513,7 +10513,7 @@ const DK_EXEMPLO = {
 };
 /* A página fica até 10 minutos guardada no navegador. Em 23/12 isso fez uma tela antiga gravar uma
    escolha de pauta incompleta. Por isso a tela Aprovar confere, uma vez por visita, se saiu versão nova. */
-const DK_VERSAO = '1798511470';
+const DK_VERSAO = '1798511525';
 const DK = {
   nova: false, checou: false,
   async confere() {
@@ -10568,13 +10568,15 @@ function dkVisto(ts) {
 const dkPcVivo = ts => !!ts && Date.now() - new Date(ts) < 5 * 60000;
 // desde 28/12/2026 o maestro pode rodar na nuvem (repositório SECOND): aí quem fala com o hub é ele, não o PC
 function dkVivo(c) {
-  const m = ((c || {}).esteira || {}).maestro || {}, pc = (c || {}).pc_visto_em;
+  const m = ((c || {}).esteira || {}).maestro || {}, pc = (c || {}).pc_visto_em, pcOk = dkPcVivo(pc);
   if (m.onde === 'nuvem') {
-    const cada = m.a_cada_min || 30;
-    return { ok: !!m.visto_em && Date.now() - new Date(m.visto_em) < (cada * 2 + 20) * 60000, ts: m.visto_em, sim: 'Maestro na nuvem', nao: 'Maestro parado',
-      ritmo: `olha a linha a cada ${cada} minutos, sem depender do PC`, fora: 'O maestro na nuvem não roda há mais de uma hora. Nada anda até ele voltar.' };
+    const cada = m.a_cada_min || 30, nuvemOk = !!m.visto_em && Date.now() - new Date(m.visto_em) < (cada * 2 + 20) * 60000;
+    // desde 28/12 à noite o PC ligado também aplica as decisões, a cada minuto; a nuvem é a reserva de quando ele está desligado
+    if (pcOk) return { ok:true, ts:pc, sim:'PC ligado', nao:'', espera:'em até 1 minuto', ritmo:`aplica as suas decisões a cada minuto${nuvemOk ? '; a nuvem cobre quando o PC desliga' : '; a nuvem está desligada'}`, fora:'' };
+    return { ok:nuvemOk, ts:m.visto_em, sim:'Maestro na nuvem', nao:'Tudo parado', espera:`em até ${cada} minutos`,
+      ritmo:`olha a linha a cada ${cada} minutos, sem depender do PC`, fora:'O PC está desligado e o maestro da nuvem não roda há mais de uma hora. As suas decisões ficam guardadas, mas nada anda até um dos dois voltar.' };
   }
-  return { ok: dkPcVivo(pc), ts: pc, sim: 'PC ligado', nao: 'PC parado', ritmo: 'olha a linha a cada minuto', fora: 'O PC está desligado ou sem internet. Nada anda até ele voltar.' };
+  return { ok:pcOk, ts:pc, sim:'PC ligado', nao:'PC parado', espera:'em até 1 minuto', ritmo:'olha a linha a cada minuto', fora:'O PC está desligado ou sem internet. Nada anda até ele voltar.' };
 }
 function dkMidia(i) {
   const ms = i.midia || []; if (!ms.length) return '';
@@ -10619,7 +10621,7 @@ function dkCartao(i, canais) {
       </div>
       <div class="dk-pc">${i.aplicado_em
         ? `${ico('check', 13)}<span>O maestro leu em ${dkQuando(i.aplicado_em)}${i.aplicado_nota ? ': ' + esc(i.aplicado_nota) : ''}</span>`
-        : `${ico('clock', 13)}<span>O maestro ainda não leu (confere a cada 30 min)</span><button class="btn sm ghost" data-act="desfazer" data-id="${i.id}">Desfazer</button>`}</div>`;
+        : `${ico('clock', 13)}<span>A linha ainda não leu</span><button class="btn sm ghost" data-act="desfazer" data-id="${i.id}">Desfazer</button>`}</div>`;
   }
   return `<article class="dk-card${pend ? '' : ' decidido'}">
     ${dkMidia(i)}
@@ -10671,7 +10673,7 @@ R.darkAprovar = {
     async sim(b) {
       const n = b.dataset.n ? +b.dataset.n : null;
       if (await DK.grava(b.dataset.id, { status:'aprovado', escolha:n, motivos:[], comentario:null,
-        decidido_em:new Date().toISOString(), aplicado_em:null, aplicado_nota:null })) { toast('Aprovado. A linha segue em até 30 min.'); pinta(); }
+        decidido_em:new Date().toISOString(), aplicado_em:null, aplicado_nota:null })) { toast('Aprovado. A linha segue sozinha.'); pinta(); }
     },
     nao(b) {
       const id = b.dataset.id, pauta = DK.itens.find(x => x.id === id)?.tipo === 'pauta';
@@ -10890,7 +10892,7 @@ function dkHa(ts) {
 }
 const dkSelo = () => `<span class="dk-vivo"><i></i><b>Ao vivo</b><span data-vivo>atualizado agora</span></span>`;
 /* um degrau: [classe, rótulo, linha de detalhe] */
-function dkDegrau(v, s, n, atualK, item, ests) {
+function dkDegrau(v, s, n, atualK, item, espera) {
   const st = (v.etapas || {})[s.k] || null, p = (v.passos || {})[s.k] || {}, quem = DK_QUEM[s.quem] || s.quem || '';
   const [faz, voce] = DK_FAZ[s.k] || ['', ''];
   let cls = 'fila', rot = 'Na fila', det = '', extra = '';
@@ -10903,7 +10905,7 @@ function dkDegrau(v, s, n, atualK, item, ests) {
     if (item && item.status !== 'pendente' && !item.aplicado_em) {
       const sim = item.status === 'aprovado';
       cls = sim ? 'ok' : 'bad'; rot = sim ? 'Você aprovou' : 'Você não aprovou';
-      det = `em ${dkQuando(item.decidido_em)} · o maestro confirma na próxima volta, em até 30 min`;
+      det = `em ${dkQuando(item.decidido_em)} · a linha confirma e segue ${espera}`;
     } else {
       cls = 'voce'; rot = 'Esperando você'; det = p.pronto ? `pronto <span data-desde="${esc(p.pronto)}">${dkHa(p.pronto)}</span>` : '';
       extra = `<button class="btn sm" data-act="aprovar">${ico('check', 13)} Decidir agora</button>`;
@@ -10920,13 +10922,13 @@ function dkDegrau(v, s, n, atualK, item, ests) {
       <p>${faz}${voce ? ` <b>${voce}</b>` : ''}</p>
       ${nota || det ? `<small>${[nota ? esc(nota) : '', det].filter(Boolean).join(' · ')}</small>` : ''}${extra}</div></li>`;
 }
-function dkVideoProc(v, ests, itens, slug) {
+function dkVideoProc(v, ests, itens, slug, espera) {
   const passos = ests.filter(s => s.k !== 'pauta' && s.k !== 'no_ar'), et = v.etapas || {};
   const feitos = passos.filter(s => et[s.k] === 'ok').length, noAr = v.estacao === 'no_ar';
   const atual = passos.find(s => et[s.k] !== 'ok'), item = k => itens.find(i => i.canal === slug && i.chave === `linha:${v.sid}:${k}`);
   const st = atual ? et[atual.k] : 'ok', it = atual ? item(atual.k) : null, quem = atual ? (DK_QUEM[atual.quem] || '') : '';
   const frase = noAr ? `Publicado${v.nota ? ': ' + esc(v.nota) : ''}.`
-    : st === 'aprovar' && it && it.status !== 'pendente' && !it.aplicado_em ? `Você já decidiu o passo ${atual.nome}. O maestro confirma e a linha segue em até 30 minutos.`
+    : st === 'aprovar' && it && it.status !== 'pendente' && !it.aplicado_em ? `Você já decidiu o passo ${esc(atual.nome)}. A linha confirma e segue ${espera}.`
     : st === 'aprovar' ? `Parado esperando o seu sim no passo ${esc(atual.nome)}. Nada anda até você decidir.`
     : st === 'fazendo' ? `${quem.charAt(0).toUpperCase() + quem.slice(1)} está fazendo o passo ${esc(atual.nome)} agora.`
     : st === 'ajuste' ? `O passo ${esc(atual.nome)} está sendo refeito com a mudança que você pediu.`
@@ -10936,7 +10938,7 @@ function dkVideoProc(v, ests, itens, slug) {
   const corpo = `<div class="dk-agora ${cls === 'faz' ? 'ok' : cls}"><b>${frase}</b>
       <span>${feitos} de ${passos.length} passos feitos${noAr ? '' : ` · ${v.data_passou ? 'era pra entrar no ar ' : 'previsto pra entrar no ar '}${esc(v.data_br || '')}`}</span></div>
     <div class="dk-barra"><u style="width:${Math.round(feitos / passos.length * 100)}%"></u></div>
-    <ol class="dk-esc">${passos.map((s, n) => dkDegrau(v, s, n + 1, atual && atual.k, item(s.k), ests)).join('')}
+    <ol class="dk-esc">${passos.map((s, n) => dkDegrau(v, s, n + 1, atual && atual.k, item(s.k), espera)).join('')}
       <li class="dk-dg ${noAr ? 'ok' : 'fila'}"><i>${noAr ? ico('check', 13) : passos.length + 1}</i><div><div class="dk-dg-t"><b>No ar</b>${noAr ? '<span class="dk-e ok">Publicado</span>' : ''}</div>
         <p>O vídeo aparece no canal na data marcada.${v.link ? ` <a href="${esc(v.link)}" target="_blank" rel="noopener">Abrir no YouTube</a>` : ''}</p></div></li></ol>`;
   const topo = `<b>Salmo ${esc(v.salmo)}</b>${v.nome ? `<span>${esc(String(v.nome).replace(/^Salmo \d+\s*\|\s*/, ''))}</span>` : ''}`;
@@ -10963,6 +10965,7 @@ R.darkProcesso = {
         <div class="tile${fazendo ? ' ok' : ''}"><div class="ic">${ico('zap', 18)}</div><div class="n">${fazendo}</div><div class="l">sendo feitos agora</div></div>
         <div class="tile ${lv.ok ? 'ok' : 'bad'}"><div class="ic">${ico('refresh', 18)}</div><div class="n dk-n">${lv.ok ? lv.sim : lv.nao}</div><div class="l">conferiu a linha ${dkVisto(lv.ts)}</div></div>
       </div>
+      ${lv.ok ? '' : `<div class="th-aviso">${ico('alert', 15)}<div><b>Tudo parado</b><span>${lv.fora}</span></div></div>`}
       <div class="card"><div class="cb"><div class="dk-trilho">${passos.map((s, n) => `<div class="${s.portao ? 'portao' : ''}"><i>${n}</i><b>${esc(s.nome)}</b><span>${esc(DK_QUEM[s.quem] || s.quem || '')}</span>${s.portao ? '<em>seu sim</em>' : ''}</div>`).join('')}
           <div class="fim"><i>${ico('check', 12)}</i><b>No ar</b><span>YouTube</span></div></div>
         <p class="dk-nota">Todo vídeo passa por esses passos, nessa ordem. Nos passos marcados com <b>seu sim</b> a linha para e só anda depois que você decide em Aprovar.</p></div></div>
@@ -10976,8 +10979,8 @@ R.darkProcesso = {
           : `<p class="dk-nada">A lista de sugestões sai sozinha a partir do dia ${((e.config || {}).referencias || {}).dia_mes || 20} de cada mês.</p>`}</div></div>
 
       <div class="dk-sec"><i>${ico('film', 14)}</i><div><b>Vídeos em produção</b><span>${ativos.length ? `${ativos.length} na linha agora` : 'Nenhum na linha agora'}</span></div></div>
-      ${ativos.length ? ativos.map(v => dkVideoProc(v, ests, itens, c.slug)).join('') : `<div class="card"><div class="cb"><p class="dk-nada">Nenhum vídeo em produção. O próximo entra quando a pauta do mês for escolhida.</p></div></div>`}
-      ${noAr.length ? `<div class="dk-sec"><i>${ico('check', 14)}</i><div><b>Já no ar</b><span>Toque pra ver por quais passos cada um passou</span></div></div>${noAr.map(v => dkVideoProc(v, ests, itens, c.slug)).join('')}` : ''}`;
+      ${ativos.length ? ativos.map(v => dkVideoProc(v, ests, itens, c.slug, lv.ok ? lv.espera : 'quando o PC ou a nuvem voltar')).join('') : `<div class="card"><div class="cb"><p class="dk-nada">Nenhum vídeo em produção. O próximo entra quando a pauta do mês for escolhida.</p></div></div>`}
+      ${noAr.length ? `<div class="dk-sec"><i>${ico('check', 14)}</i><div><b>Já no ar</b><span>Toque pra ver por quais passos cada um passou</span></div></div>${noAr.map(v => dkVideoProc(v, ests, itens, c.slug, lv.ok ? lv.espera : 'quando o PC ou a nuvem voltar')).join('')}` : ''}`;
   },
   acoes: { aprovar() { DK.aba = 'pendente'; vai('darkAprovar'); } }
 };
