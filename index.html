@@ -1546,6 +1546,11 @@ kbd{font:600 11px Inter;background:var(--surface2);border:1px solid var(--line);
 .tm-mc.on span{text-decoration:line-through;color:var(--dim)}
 .tm-add{border:1px dashed var(--line2);border-radius:var(--r);padding:9px;font:inherit;font-size:13px;color:var(--dim);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 .tm-add:hover{color:var(--txt);border-color:var(--txt)}
+.tm-rapida{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.tm-rapida>input{flex:1 1 260px}
+.tm-rapida label{display:grid;gap:4px;font-size:11.5px;color:var(--dim)}.tm-rapida .btn{height:40px}
+.tm-lista{display:grid;gap:10px;margin-top:14px}
+.tm-ok{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line2);background:none;color:transparent;display:grid;place-items:center;cursor:pointer;margin-top:1px}
+.tm-ok:hover{border-color:var(--ac);color:var(--ac)}.tm-s .tm-topo{gap:11px}.tm-atr{color:var(--bad)!important}
 .tc-selos{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
 .tc-selo{text-align:center;padding:14px 8px 12px;border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;gap:4px}
 .tc-med{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:2px dashed var(--line2);color:var(--dim);font-weight:800;font-size:15px;margin-bottom:6px;font-family:"Inter Tight"}
@@ -12086,73 +12091,61 @@ function thDiasDiario(dias) { return dias.filter(thTem).length; }
 
 /* ── Metas ──────────────────────────────────────────────────────── */
 R.thMetas = {
-  label:'Focos e metas', icone:'target', titulo:'Metas',
+  label:'Minhas metas', icone:'target', titulo:'Minhas metas',
   async dados() {
-    const [metas, dias, finMetas] = await Promise.all([
-      TH.lista('think_metas'), TH.lista('think_dias', { col:'data' }),
-      PREVIA ? null : qOpcional('fin_metas', x => x.eq('concluida', false).order('ordem'))
-    ]);
-    return { metas: metas.sort((a, b) => (a.ordem ?? 99) - (b.ordem ?? 99) || String(a.criado_em).localeCompare(String(b.criado_em))),
-      nDiario: thDiasDiario(dias), finMetas: finMetas || [] };
+    const metas = await TH.lista('think_metas');
+    const peso = m => m.prazo ? new Date(m.prazo).getTime() : 9e15;
+    return { metas: metas.sort((a, b) => peso(a) - peso(b) || String(a.criado_em).localeCompare(String(b.criado_em))) };
   },
-  render({ metas, nDiario, finMetas }) {
+  render({ metas }) {
     const ativas = metas.filter(m => m.status !== 'concluida'), feitas = metas.filter(m => m.status === 'concluida');
-    const media = ativas.length ? ativas.reduce((a, m) => a + thProg(m, nDiario).p, 0) / ativas.length : 0;
-    const atras = ativas.filter(m => { const r = thRitmo(m, thProg(m, nDiario).p); return r && r.dif < -0.05 && !(m.tipo === 'numero' && m.atual == null); }).length;
+    const prazoTx = m => {
+      if (!m.prazo) return 'sem prazo';
+      const d = Math.round((new Date(m.prazo) - new Date(thData())) / 864e5);
+      return `até ${dtl(m.prazo)} · ${d > 1 ? `faltam ${d} dias` : d === 1 ? 'é amanhã' : d === 0 ? 'é hoje' : `passou há ${-d} dia${d === -1 ? '' : 's'}`}`;
+    };
     const cartao = m => {
-      const { p, txt } = thProg(m, nDiario), r = thRitmo(m, p);
-      const st = m.tipo === 'numero' && m.atual == null ? `<span class="pill dim">sem número ainda</span>` : !r ? '' : r.dias < 0 ? `<span class="pill bad">prazo passou</span>`
-        : r.dif < -0.05 ? `<span class="pill warn">atrás do ritmo</span>` : r.dif > 0.05 ? `<span class="pill ok">à frente</span>` : `<span class="pill dim">no ritmo</span>`;
-      const marcos = m.tipo === 'marcos' ? `<div class="tm-marcos">${(m.marcos || []).map((x, i) => `<button class="tm-mc${x.feito ? ' on' : ''}" data-act="marco" data-id="${m.id}" data-i="${i}">
-          <i>${ico('check', 11)}</i><span>${esc(x.t)}</span></button>`).join('')}</div>` : '';
-      return `<div class="tm-meta${m.status === 'concluida' ? ' feita' : ''}">
-        <div class="tm-topo"><div class="g"><b>${esc(m.titulo)}</b>${m.descricao ? `<p>${esc(m.descricao)}</p>` : ''}</div>
+      const temNum = m.tipo === 'numero' && Number(m.alvo) > 0, passos = m.tipo === 'marcos' ? (m.marcos || []) : [];
+      const pr = temNum || passos.length ? thProg(m, 0) : null;
+      const atrasada = m.prazo && m.prazo < thData();
+      return `<div class="tm-meta tm-s">
+        <div class="tm-topo"><button class="tm-ok" data-act="concluir" data-id="${m.id}" title="Marcar como concluída">${ico('check', 14)}</button>
+          <div class="g"><b>${esc(m.titulo)}</b><p class="${atrasada ? 'tm-atr' : ''}">${prazoTx(m)}</p>${m.descricao ? `<p>${esc(m.descricao)}</p>` : ''}</div>
           <button class="ib" data-act="editar" data-id="${m.id}" title="Editar">${ico('edit', 14)}</button></div>
-        <div class="tm-num"><strong>${thPct(p)}</strong><span>${txt}</span>${st}</div>
-        <div class="tm-barra"><i style="width:${Math.max(1.5, p * 100)}%"></i>${r ? `<u style="left:${r.esperado * 100}%" title="Onde deveria estar hoje: ${thPct(r.esperado)}"></u>` : ''}</div>
-        <div class="tm-pe">${r ? `${r.dias >= 0 ? `faltam ${r.dias} dias` : `${-r.dias} dias depois do prazo`} · hoje deveria estar em ${thPct(r.esperado)}` : m.status === 'concluida' ? `concluída em ${dtl(m.concluida_em)}` : 'sem prazo'}
-          ${m.tipo === 'numero' && m.status !== 'concluida' ? `<button class="btn sm" data-act="atualizar" data-id="${m.id}">Atualizar número</button>` : ''}</div>
-        ${marcos}
+        ${pr ? `<div class="tm-barra"><i style="width:${Math.max(1.5, pr.p * 100)}%"></i></div>
+          <div class="tm-pe"><span>${thPct(pr.p)} · ${pr.txt.replace('marcos', 'passos')}</span>
+            ${temNum ? `<button class="btn sm" data-act="atualizar" data-id="${m.id}">Atualizar número</button>` : ''}</div>` : ''}
+        ${passos.length ? `<div class="tm-marcos">${passos.map((x, i) => `<button class="tm-mc${x.feito ? ' on' : ''}" data-act="marco" data-id="${m.id}" data-i="${i}">
+          <i>${ico('check', 11)}</i><span>${esc(x.t)}</span></button>`).join('')}</div>` : ''}
       </div>`;
     };
-    const focos = TH_FOCOS.map(f => {
-      const ls = ativas.filter(m => (m.foco || 'outro') === f.k);
-      if (!ls.length && f.k === 'outro') return '';
-      const pf = ls.length ? ls.reduce((a, m) => a + thProg(m, nDiario).p, 0) / ls.length : 0;
-      return `<section class="tm-foco"><div class="tm-fcab"><div><span class="th-lb" style="margin:0">${f.nome}</span>
-          <h3>${f.sub}</h3><small>${f.prazo ? 'até ' + dtl(f.prazo) : ''}${ls.length ? ` · ${ls.length} meta(s)` : ''}</small></div>
-          <div class="tm-fpc">${thPct(pf)}</div></div>
-        ${ls.length ? ls.map(cartao).join('') : `<p class="sm2">Nenhuma meta neste foco.</p>`}
-        <button class="tm-add" data-act="nova" data-foco="${f.k}">${ico('plus', 13)} Meta em ${f.nome.toLowerCase()}</button></section>`;
-    }).join('');
-    const dinheiro = finMetas.length ? `<div class="card" style="margin-top:14px"><div class="ch"><h3>${ico('wallet', 15)} Metas de dinheiro</h3>
-        <div class="push"><button class="btn sm ghost" data-act="ir" data-v="finOrganizador">Organizador ${ico('arrowR', 13)}</button></div></div>
-      ${finMetas.map(fm => { const pct = Math.min(100, fm.guardado / fm.alvo * 100);
-        return `<div class="fgasto"><div class="g"><div class="t">${esc(fm.nome)}</div><div class="bar"><i style="width:${Math.max(2, pct)}%;background:var(--ac)"></i></div>
-          <div class="m">${brl(fm.guardado)} de ${brl(fm.alvo)} · ${pc(pct)}</div></div></div>`; }).join('')}</div>` : '';
-    const vaziaTudo = !metas.length ? `<div class="card"><div class="cb">${vazio('target', 'Suas metas ainda não estão aqui',
-      'Os 3 focos já estão escritos na Segunda Mente (Objetivos e Metas). Um clique e eles entram, com todos os marcos.', { act:'semear', label:'Trazer minhas metas' })}</div></div>` : '';
-    return `<div class="head"><div><h2>Metas</h2><div class="sub">Os 3 focos, com placar e ritmo. A linha fina na barra é onde deveria estar hoje.</div></div>
-        <div class="push"><button class="btn" data-act="nova" data-foco="curto">${ico('plus', 14)}Nova meta</button></div></div>
+    return `<div class="head"><div><h2>Minhas metas</h2><div class="sub">O que você quer alcançar e até quando. Só isso.</div></div></div>
       ${TH.aviso()}
-      ${metas.length ? `<div class="tiles stg th3">
-        <div class="tile"><div class="ic">${ico('target', 18)}</div><div class="n">${thPct(media)}</div><div class="l">média das metas ativas</div></div>
-        <div class="tile"><div class="ic">${ico('check', 18)}</div><div class="n">${feitas.length}<small>/${metas.length}</small></div><div class="l">metas concluídas</div></div>
-        <div class="tile ${atras ? 'warn' : ''}"><div class="ic">${ico('clock', 18)}</div><div class="n">${atras}</div><div class="l">atrás do ritmo</div></div>
-      </div>` : ''}
-      ${vaziaTudo}<div class="tm-focos">${metas.length ? focos : ''}</div>${dinheiro}
-      ${feitas.length ? `<div class="card" style="margin-top:14px"><div class="ch"><h3>${ico('medal', 15)} Concluídas</h3></div>
-        ${feitas.map(m => `<div class="row"><div class="g"><div class="t">${esc(m.titulo)}</div><div class="m">${dtl(m.concluida_em)}</div></div>
+      <div class="card"><div class="cb tm-rapida">
+        <input class="th-in" id="tm-novo" placeholder="Escreva uma meta. Ex.: correr 10 km sem parar" maxlength="160">
+        <label><span>Até quando (se quiser)</span><input class="th-in" id="tm-prazo" type="date"></label>
+        <button class="btn pri" data-act="rapida">${ico('plus', 14)} Adicionar</button></div></div>
+      ${ativas.length ? `<div class="tm-lista">${ativas.map(cartao).join('')}</div>`
+        : `<div class="card"><div class="cb">${vazio('target', 'Nenhuma meta em andamento', 'Escreva a primeira ali em cima. O prazo é opcional e pode ser qualquer data.')}</div></div>`}
+      ${feitas.length ? `<div class="card" style="margin-top:14px"><div class="ch"><h3>${ico('check', 15)} Concluídas</h3><span class="push sm2">${feitas.length}</span></div>
+        ${feitas.map(m => `<div class="row"><div class="g"><div class="t">${esc(m.titulo)}</div><div class="m">${m.concluida_em ? 'em ' + dtl(m.concluida_em) : ''}</div></div>
+          <button class="btn sm ghost" data-act="reabrir" data-id="${m.id}">Reabrir</button>
           <button class="ib" data-act="editar" data-id="${m.id}">${ico('edit', 14)}</button></div>`).join('')}</div>` : ''}`;
   },
+  pos() {
+    const i = $('#tm-novo'); if (i) i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); R.thMetas.acoes.rapida(); } });
+  },
   acoes: {
-    ir(b) { vai(b.dataset.v); },
-    async semear() {
-      for (const [i, s] of TH_SEMENTES.entries())
-        await TH.salva('think_metas', { ...s, ordem:i, status:'ativa', inicio:'2026-10-27', marcos: s.marcos || [], prazo: TH_FOCOS.find(f => f.k === s.foco).prazo });
-      toast(`${TH_SEMENTES.length} metas trazidas da Segunda Mente.`); pinta();
+    async rapida() {
+      const i = $('#tm-novo'), titulo = (i?.value || '').trim();
+      if (!titulo) { i?.focus(); return toast('Escreva a meta primeiro.'); }
+      const ok = await TH.salva('think_metas', { titulo, prazo: $('#tm-prazo')?.value || null, foco:'outro', tipo:'marcos', marcos:[], status:'ativa', inicio: thData(), ordem: 99 });
+      if (ok) { toast('Meta adicionada.'); pinta(); }
     },
-    nova(b) { thFormMeta(null, b.dataset.foco); },
+    async concluir(b) {
+      if (await TH.salva('think_metas', { id:b.dataset.id, status:'concluida', concluida_em: thData() })) { toast('Meta concluída.'); pinta(); }
+    },
+    async reabrir(b) { if (await TH.salva('think_metas', { id:b.dataset.id, status:'ativa', concluida_em: null })) pinta(); },
     async editar(b) { const m = (await TH.lista('think_metas')).find(x => x.id === b.dataset.id); if (m) thFormMeta(m); },
     async marco(b) {
       const m = (await TH.lista('think_metas')).find(x => x.id === b.dataset.id); if (!m) return;
@@ -12161,35 +12154,30 @@ R.thMetas = {
     },
     async atualizar(b) {
       const m = (await TH.lista('think_metas')).find(x => x.id === b.dataset.id); if (!m) return;
-      form(`Atualizar · ${m.titulo}`, [{ k:'atual', label:`Valor de hoje${m.unidade ? ' (' + m.unidade + ')' : ''}`, type:'number', step:'0.01', req:true, value:m.atual,
-        hint:`Alvo: ${m.alvo}. Ao chegar no alvo, a meta vira conquista sozinha.` }],
+      form(`Atualizar · ${m.titulo}`, [{ k:'atual', label:`Quanto está hoje${m.unidade ? ' (' + m.unidade + ')' : ''}`, type:'number', step:'0.01', req:true, value:m.atual,
+        hint:`A meta é chegar em ${m.alvo}.` }],
         async d => { const ok = await TH.salva('think_metas', { id:m.id, atual:d.atual }); if (ok) await thConfereMeta({ ...m, atual:d.atual }); return ok; }, 'Atualizar');
     }
   }
 };
-/* meta que chegou em 100% vira concluída e entra nas conquistas */
 async function thConfereMeta(m) {
   if (m.status === 'concluida' || m.tipo === 'diario') return;
+  if (m.tipo === 'marcos' && !(m.marcos || []).length) return;
   if (thProg(m, 0).p < 1) return;
   await TH.salva('think_metas', { id:m.id, status:'concluida', concluida_em: thData() });
-  await TH.salva('think_conquistas', { data: thData(), titulo: 'Meta batida: ' + m.titulo, origem:'meta', meta_id: m.id,
-    area: { curto:'Carreira e Negócios', medio:'Carreira e Negócios', longo:'Marca Pessoal' }[m.foco] || null });
-  toast('Meta batida! Entrou nas conquistas.');
+  toast('Meta concluída.');
 }
-function thFormMeta(m, foco) {
+function thFormMeta(m) {
   form(m ? 'Editar meta' : 'Nova meta', [
-    { k:'titulo', label:'Meta', req:true, value:m?.titulo, ph:'Ex.: 3 clientes pagantes' },
-    { k:'foco', label:'Foco', type:'select', value:m?.foco || foco || 'curto', opts:TH_FOCOS.map(f => ({ v:f.k, t:`${f.nome} · ${f.sub}` })) },
-    { k:'tipo', label:'Como mede', type:'select', value:m?.tipo || 'numero', opts:[
-      { v:'numero', t:'Por número (atual de alvo)' }, { v:'marcos', t:'Por marcos (lista de etapas)' }, { v:'diario', t:'Pelo diário (dias registrados)' }] },
-    { k:'alvo', label:'Alvo (número)', type:'number', step:'0.01', value:m?.alvo, hint:'Para "por número" e "pelo diário".' },
-    { k:'atual', label:'Valor de hoje', type:'number', step:'0.01', value:m?.atual },
-    { k:'unidade', label:'Unidade', value:m?.unidade, ph:'clientes, conteúdos, R$ por mês…' },
-    { k:'marcos_txt', label:'Marcos (um por linha)', type:'textarea', value:(m?.marcos || []).map(x => (x.feito ? '[x] ' : '') + x.t).join('\n'),
-      hint:'Para "por marcos". Comece a linha com [x] para marcar como feito.' },
-    { k:'prazo', label:'Prazo', type:'date', value:m?.prazo || TH_FOCOS.find(f => f.k === (m?.foco || foco))?.prazo },
+    { k:'titulo', label:'Meta', req:true, value:m?.titulo, ph:'Ex.: correr 10 km sem parar' },
+    { k:'prazo', label:'Até quando', type:'date', value:m?.prazo, hint:'Opcional. Qualquer data.' },
     { k:'descricao', label:'Nota', type:'textarea', value:m?.descricao },
-    ...(m ? [{ k:'status', label:'Situação', type:'select', value:m.status, opts:[{ v:'ativa', t:'Ativa' }, { v:'pausada', t:'Pausada' }, { v:'concluida', t:'Concluída' }] }] : [])
+    { k:'tipo', label:'Como acompanhar', type:'select', value: m?.tipo === 'numero' ? 'numero' : 'marcos', opts:[
+      { v:'marcos', t:'Só marcar quando concluir, ou por uma lista de passos' }, { v:'numero', t:'Por um número (ex.: guardar 10.000)' }] },
+    { k:'marcos_txt', label:'Passos (um por linha, opcional)', type:'textarea', value:(m?.marcos || []).map(x => (x.feito ? '[x] ' : '') + x.t).join('\n') },
+    { k:'alvo', label:'Número da meta', type:'number', step:'0.01', value:m?.alvo, hint:'Só se escolheu acompanhar por número.' },
+    { k:'atual', label:'Quanto está hoje', type:'number', step:'0.01', value:m?.atual },
+    { k:'unidade', label:'Unidade', value:m?.unidade, ph:'km, livros, R$…' }
   ], async d => {
     const antigos = new Map((m?.marcos || []).map(x => [x.t, x]));
     const marcos = (d.marcos_txt || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
@@ -12197,10 +12185,9 @@ function thFormMeta(m, foco) {
       return { t, feito, em: feito ? (antigos.get(t)?.em || thData()) : null };
     });
     delete d.marcos_txt;
-    const row = { ...d, marcos, ...(m ? { id:m.id } : { status:'ativa', inicio: thData(), ordem: 99 }) };
-    if (m && d.status === 'concluida' && m.status !== 'concluida') row.concluida_em = thData();
+    const row = { ...d, prazo: d.prazo || null, marcos, ...(m ? { id:m.id } : { foco:'outro', status:'ativa', inicio: thData(), ordem: 99 }) };
     const ok = await TH.salva('think_metas', row);
-    if (ok && row.status !== 'concluida') await thConfereMeta({ ...m, ...row });
+    if (ok && (m?.status || 'ativa') !== 'concluida') await thConfereMeta({ ...m, ...row });
     return ok;
   });
   if (m) setTimeout(() => {
