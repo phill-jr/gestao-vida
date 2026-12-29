@@ -8,7 +8,7 @@
 <title>Think</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400..700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <!-- Projeto fixo. Preenchido em config.js, o sistema nunca mais pergunta. -->
 <script>
@@ -18,6 +18,7 @@
 window.MI_APP = 'vida';
 window.TK_RECUPERA = /type=recovery/.test(location.hash);
 </script>
+<script>(function(){var ok=['couro','marinho','garrafa'],k='think:pal',p=new URLSearchParams(location.search).get('pal');try{if(ok.indexOf(p)>=0)localStorage.setItem(k,p);else p=localStorage.getItem(k)}catch(e){}document.documentElement.dataset.pal=ok.indexOf(p)>=0?p:'marinho'})()</script>
 <script src="config.js"></script>
 <style>
 /* ═══════════════════════════════════════════════════════════
@@ -1569,35 +1570,83 @@ kbd{font:600 11px Inter;background:var(--surface2);border:1px solid var(--line);
 .tiles.th4b{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:900px){.tiles.th4b{grid-template-columns:1fr 1fr}}
 
-/* ═══ THINK (08/11/2026) ═══ */
-/* Think em preto e branco (08/11): fundo preto com pontinhos, menu e conteúdo em
-   blocos brancos arredondados, como o Hub (que usa laranja no lugar do preto). */
-:root[data-accent="think"]{--ac:#0A0A0A;--ac2:#3a3a3a;--ac-bg:rgba(10,10,10,.06);--ac-fg:#fff;
-  --surface2:#f4f4f4;--surface3:#e9e9e9;--line:#e6e6e6;--line2:#d4d4d4;--txt:#0A0A0A;--txt2:#3f3f46;--dim:#71717a;
-  --skel:linear-gradient(90deg,#efefef 25%,#f7f7f7 50%,#efefef 75%)}
-:root[data-theme="dark"][data-accent="think"]{--ac:#fafafa;--ac2:#d4d4d4;--ac-bg:rgba(255,255,255,.08);--ac-fg:#0A0A0A;
-  --bg:#0d0d0d;--surface:#121212;--surface2:#1a1a1a;--surface3:#232323;--line:#262626;--line2:#333;--txt:#f5f5f5;--txt2:#c4c4c4;--dim:#8a8a8a;
-  --skel:linear-gradient(90deg,#1a1a1a 25%,#222 50%,#1a1a1a 75%)}
-:root[data-accent="think"] aside{background:var(--surface)}
-:root[data-accent="think"] .tile .ic{background:var(--surface2)!important;color:var(--txt)!important}
-:root[data-accent="think"] .head h2{font-weight:800;letter-spacing:-.8px}
-:root[data-accent="think"] .th-lb{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;text-transform:lowercase;letter-spacing:0;font-weight:500}
-:root[data-accent="think"] .th-lb::before{content:"// "}
+/* ═══ THINK ═══ */
+/* Think em papel (29/12/2026): papel creme, título em serifa, rótulos espaçados e
+   uma cor só no item ativo e nos botões. A cor vem de data-pal (couro, marinho,
+   garrafa), gravada no navegador em think:pal. */
+:root[data-pal="couro"]{--pk-ac:#7A4320;--pk-ac2:#93552C;--pk-acd:#D69B6C;--pk-fundo:#1E1814}
+:root,:root[data-pal="marinho"]{--pk-ac:#1F3552;--pk-ac2:#2C4A70;--pk-acd:#9DB9DE;--pk-fundo:#101A29}
+:root[data-pal="garrafa"]{--pk-ac:#24483A;--pk-ac2:#31604E;--pk-acd:#93C4AB;--pk-fundo:#11201A}
+:root[data-accent="think"]{--ac:var(--pk-ac);--ac2:var(--pk-ac2);--ac-bg:color-mix(in srgb,var(--pk-ac) 10%,transparent);--ac-fg:#FFF9F0;
+  --r:9px;--r-lg:16px;
+  --bg:#F7F3EB;--surface:#FCFAF5;--surface2:#F0EBE0;--surface3:#E7E0D2;--line:#E5DED0;--line2:#D3C9B7;
+  --txt:#201C18;--txt2:#4B443C;--dim:#857B6E;
+  --ok:#2F6B45;--warn:#9A6212;--bad:#A8382B;--info:#2F5D8A;
+  --ok-bg:rgba(47,107,69,.11);--warn-bg:rgba(154,98,18,.12);--bad-bg:rgba(168,56,43,.10);--info-bg:rgba(47,93,138,.10);
+  --skel:linear-gradient(90deg,#EEE8DC 25%,#F6F2E9 50%,#EEE8DC 75%);
+  --shadow:0 1px 2px rgba(60,40,20,.05),0 12px 28px -18px rgba(60,40,20,.28);
+  --shadow-lg:0 24px 60px -20px rgba(60,40,20,.30)}
+:root[data-theme="dark"][data-accent="think"]{--ac:var(--pk-acd);--ac2:color-mix(in srgb,var(--pk-acd) 82%,#fff);--ac-bg:color-mix(in srgb,var(--pk-acd) 15%,transparent);--ac-fg:#17120D;
+  --bg:#171411;--surface:#1D1A16;--surface2:#25211C;--surface3:#2E2923;--line:#2F2A24;--line2:#3D362E;
+  --txt:#F1EBE1;--txt2:#C9C0B3;--dim:#93897B;
+  --ok:#7FC79A;--warn:#E0B062;--bad:#E58A7C;--info:#8FB6DE;
+  --ok-bg:rgba(127,199,154,.13);--warn-bg:rgba(224,176,98,.13);--bad-bg:rgba(229,138,124,.13);--info-bg:rgba(143,182,222,.13);
+  --skel:linear-gradient(90deg,#25211C 25%,#2E2923 50%,#25211C 75%);
+  --shadow:0 1px 2px rgba(0,0,0,.2),0 12px 28px -16px rgba(0,0,0,.6)}
+:root[data-accent="think"] body{background:var(--bg)}
+:root[data-accent="think"] aside{background:color-mix(in srgb,var(--ac) 7%,var(--surface))}
+:root[data-accent="think"] :is(h1,h2,h3,h4,.top .ttl,.tile .n,.fsaldo,.placar .big,.anel .mid .p,.fnums .n,.lado .v,.brand.vida .vtx b){
+  font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.015em}
+:root[data-accent="think"] .head h2{font-size:31px;font-weight:500;letter-spacing:-.02em}
+:root[data-accent="think"] .card>.ch h3{font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+:root[data-accent="think"] .tile .n{font-size:34px}
+:root[data-accent="think"] .brand.vida .vtx b{font-size:17px;font-weight:600}
+:root[data-accent="think"] .brand.vida .vtx i{font-size:9.5px;text-transform:uppercase;letter-spacing:.16em}
+:root[data-accent="think"] .grp{font-size:9.5px;letter-spacing:.16em}
+:root[data-accent="think"] :is(.card,.tile){box-shadow:var(--shadow)}
+:root[data-accent="think"] .tile .ic{background:var(--ac-bg)!important;color:var(--ac)!important}
+:root[data-accent="think"] nav a:hover,:root[data-accent="think"] nav .gt:hover{background:color-mix(in srgb,var(--ac) 9%,transparent)}
+:root[data-accent="think"] nav a.on:hover{background:var(--ac)}
+:root[data-accent="think"] .th-lb{font-size:10px;letter-spacing:.14em;font-weight:700}
 @media(min-width:901px){
-  :root[data-accent="think"] body{background:#0A0A0A}
-  :root[data-accent="think"][data-theme="dark"] body{background:#000}
+  :root[data-accent="think"] body{background-color:var(--pk-fundo)}
+  :root[data-accent="think"][data-theme="dark"] body{background-color:color-mix(in srgb,var(--pk-fundo) 55%,#000)}
+  /* trama de tecido bem leve no fundo */
   :root[data-accent="think"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1.2px);background-size:22px 22px}
+    background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px)}
   :root[data-accent="think"] .app{position:relative;z-index:1;padding:14px;gap:14px;grid-template-columns:var(--sb) minmax(0,1fr)}
   :root[data-accent="think"] aside{border:0;border-radius:22px;height:calc(100vh - 28px);top:14px}
-  :root[data-accent="think"] main{background:var(--bg);border-radius:22px;min-height:calc(100vh - 28px);overflow:clip}
+  :root[data-accent="think"] .app>main{background:var(--bg);border-radius:22px;min-height:calc(100vh - 28px);overflow:clip}
   :root[data-accent="think"] .top{border-radius:22px 22px 0 0}
 }
 @media(max-width:900px){
-  :root[data-accent="think"] .top{background:#0A0A0A;color:#fff;border-bottom:0}
+  :root[data-accent="think"] .top{background:var(--pk-fundo);color:#fff;border-bottom:0}
   :root[data-accent="think"] .top .ib,:root[data-accent="think"] .top .ttl{color:#fff}
-  :root[data-accent="think"] .top .search{background:#1f1f1f;border-color:#2e2e2e;color:#bbb}
+  :root[data-accent="think"] .top .search{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#d8d0c4}
 }
+/* login no mesmo papel */
+:root[data-pal] .tk-login{--tk-tinta:var(--pk-ac);--tk-navy:var(--pk-ac);--tk-latao2:#FFF6E8;--tk-borda:#D3C9B7;--tk-suave:#857B6E;background:#E9E3D7;color:#201C18}
+:root[data-pal] .tk-tela,:root[data-pal] .tk-form{background:#FCFAF5}
+:root[data-pal] .tk-onda path{fill:#FCFAF5}
+:root[data-pal] .tk-lado{background:radial-gradient(900px 600px at 85% -10%,rgba(255,246,232,.14) 0%,rgba(255,246,232,0) 60%),
+  linear-gradient(160deg,color-mix(in srgb,var(--pk-ac) 70%,var(--pk-fundo)) 0%,var(--pk-fundo) 62%,color-mix(in srgb,var(--pk-fundo) 70%,#000) 100%)}
+:root[data-pal] .tk-lado::before{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);background-size:auto;background-position:0 0}
+:root[data-pal] :is(.tk-frase,.tk-caixa h1,.tk-logo,.tk-grito){font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.02em}
+:root[data-pal] .tk-caixa h1{color:#201C18}
+:root[data-pal] .tk-logo{color:#201C18;font-weight:600}
+:root[data-pal] :is(.tk-origem,.tk-grito span){font-family:Inter,system-ui,sans-serif;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.18em}
+:root[data-pal] .tk-origem::before{content:""}
+:root[data-pal] .tk-grupo label{color:#201C18}
+:root[data-pal] .tk-campo{color:#201C18}
+:root[data-pal] .tk-campo:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--pk-ac) 18%,transparent)}
+:root[data-pal] .tk-link:hover{color:var(--pk-ac)}
+:root[data-pal] .tk-btn:hover{background:var(--pk-ac2)}
+:root[data-pal] .tk-canto::after{border-color:color-mix(in srgb,var(--pk-ac) 60%,transparent)}
+:root[data-pal] .tk-pe{border-top-color:#E5DED0}
+:root[data-pal] .tk-prev{background:#F0EBE0;color:#4B443C}
+/* bolinhas da paleta nas preferências */
+.th-pal{display:inline-flex;align-items:center;gap:7px}
+.th-pal i{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.12) inset}
 .th-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
 .th-col{display:grid;gap:14px;align-content:start}
 @media(max-width:900px){.th-grid{grid-template-columns:1fr}}
@@ -1832,7 +1881,7 @@ function aplicaPref() {
   const r = document.documentElement;
   r.dataset.theme = pref.theme; r.dataset.density = pref.density;
   document.querySelector('meta[name=theme-color]')
-    ?.setAttribute('content', pref.theme === 'dark' ? '#0a0b0e' : '#ffffff');
+    ?.setAttribute('content', pref.theme === 'dark' ? (VIDA ? '#171411' : '#0a0b0e') : (VIDA ? '#F7F3EB' : '#ffffff'));
 }
 aplicaPref();
 
@@ -7785,6 +7834,7 @@ R.config = {
     aba(b) { abaCfg = b.dataset.v; pinta(); },
     tema(b) { pref.theme = b.dataset.v; savePref(); montaShell(); },
     densidade(b) { pref.density = b.dataset.v; savePref(); pinta(); },
+    paleta(b) { try { localStorage.setItem('think:pal', b.dataset.v); } catch (e) {} document.documentElement.dataset.pal = b.dataset.v; pinta(); },
 
     /* ── identidade visual ───────────────────────────────────────── */
     accent(b) { visual.accent = b.dataset.v; visual.accent_hex = null; aplicaVisual(); pinta(); },
@@ -8315,6 +8365,9 @@ function cfgCorpo() {
       <div class="sw"><div><div class="lb">Tema</div><div class="ds">Claro ou escuro.</div></div>
         <div class="ct seg">${[['light','Claro'],['dark','Escuro']].map(([v,l]) =>
           `<button data-act="tema" data-v="${v}" class="${pref.theme===v?'on':''}">${l}</button>`).join('')}</div></div>
+      ${VIDA ? `<div class="sw"><div><div class="lb">Cor do Think</div><div class="ds">A cor do menu, dos botões e da moldura.</div></div>
+        <div class="ct seg">${[['couro','Couro','#7A4320'],['marinho','Marinho','#1F3552'],['garrafa','Garrafa','#24483A']].map(([v,l,c]) =>
+          `<button data-act="paleta" data-v="${v}" class="${(document.documentElement.dataset.pal||'marinho')===v?'on':''}"><span class="th-pal"><i style="background:${c}"></i>${l}</span></button>`).join('')}</div></div>` : ''}
       <div class="sw"><div><div class="lb">Densidade das tabelas</div><div class="ds">Compacto mostra mais linhas na tela.</div></div>
         <div class="ct seg">${[['normal','Confortável'],['compact','Compacto']].map(([v,l]) =>
           `<button data-act="densidade" data-v="${v}" class="${pref.density===v?'on':''}">${l}</button>`).join('')}</div></div>
