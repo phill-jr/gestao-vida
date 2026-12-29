@@ -1320,6 +1320,17 @@ kbd{font:600 11px Inter;background:var(--surface2);border:1px solid var(--line);
 .dk-v b{font-size:13px}.dk-v span{font-size:12px;color:var(--txt2)}.dk-v small{font-size:11px;color:var(--dim)}
 .dk-v.voce{border-left-color:var(--warn)}.dk-v.faz{border-left-color:var(--info)}.dk-v.bad{border-left-color:var(--bad)}.dk-v.ok{border-left-color:var(--ok)}
 .dk-nada{font-size:13px;color:var(--dim)}
+.dk-plat{margin-bottom:16px}.dk-plat-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.dk-plat-t h3{font-size:19px;letter-spacing:-.3px}.dk-plat-t .btn{margin-left:auto}
+.dk-conta{border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;display:grid;gap:10px;margin-top:10px}
+.dk-conta-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dk-conta-t b{font-size:14.5px}.dk-conta-t>span:not(.pill){font-size:12.5px;color:var(--dim);font-family:ui-monospace,Menlo,Consolas,monospace}.dk-conta-t .btn{margin-left:auto}
+.dk-conta-i{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;font-size:13px;color:var(--txt2)}.dk-conta-i small{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--dim);margin-bottom:2px}
+.dk-conta .dk-nota{margin-top:0}
+.dk-meta{display:grid;gap:5px}.dk-meta>div{display:flex;align-items:baseline;gap:6px;font-size:12.5px;color:var(--txt2)}.dk-meta b{font-size:15px;color:var(--txt)}.dk-meta em{margin-left:auto;font-style:normal;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--dim)}
+.dk-meta>i{display:block;height:6px;border-radius:3px;background:var(--surface2);overflow:hidden}.dk-meta u{display:block;height:100%;background:var(--ac);border-radius:3px;text-decoration:none}
+.dk-sub{display:flex;align-items:baseline;gap:8px;margin:18px 0 8px}.dk-sub b{font-size:14.5px}.dk-sub span{font-size:12px;color:var(--dim)}
+.dk-passos{display:grid;gap:7px}.dk-passos>div{display:grid;grid-template-columns:auto 1fr auto;gap:9px;align-items:center;font-size:13.5px}
+.dk-passos>div>i{font-style:normal;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center}.dk-passos .ok>i{background:var(--ok);border-color:var(--ok);color:#fff}.dk-passos .ok b{color:var(--dim);font-weight:500}
+.dk-passos b{font-weight:600}.dk-passos em{font-style:normal;font-size:11.5px;color:var(--dim);font-family:ui-monospace,Menlo,Consolas,monospace}
 @media (max-width:640px){.dk-grade{grid-template-columns:1fr}.dk-bts .btn{padding:13px 12px}}
 .dk-parte{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .dk-parte>div{background:var(--surface2);border-radius:var(--r);padding:13px 14px;display:grid;gap:4px}
@@ -2108,7 +2119,7 @@ const NAV_VIDA = [
     itens:['vidaPainel', 'finOrganizador', 'finPainel', 'finLancamentos', 'finImportar', 'finCategorias', 'invCarteira'] },
   { tipo:'item', r:'thConquistas' },
   { tipo:'grupo', id:'v-dark', label:'Canais Dark', icone:'film', semArea:true,
-    itens:['rendaDark', 'darkAprovar', 'darkRotina'] }
+    itens:['rendaDark', 'darkPlataformas', 'darkCanais', 'darkAprovar', 'darkRotina'] }
 ];
 const MODOS = {
   empresa: { nome:'Empresa',  desc:'Comercial, marketing e time', icone:'users',
@@ -10436,7 +10447,13 @@ const DK_EXEMPLO = {
         { k:'thumb', nome:'Thumb + título', portao:true }, { k:'programar', nome:'Programar' }, { k:'validar', nome:'Validar' }, { k:'no_ar', nome:'No ar' }],
       videos:[{ sid:'23', salmo:23, data_br:'08/12', estacao:'edicao', status:'aprovar', nota:'assistir prévia' },
         { sid:'91', salmo:91, data_br:'10/12', estacao:'captacao', status:'erro', nota:'parou no meio' },
-        { sid:'121', salmo:121, data_br:'12/12', estacao:'thumb', status:'aprovar', nota:'escolher título' }] } }],
+        { sid:'121', salmo:121, data_br:'12/12', estacao:'thumb', status:'aprovar', nota:'escolher título' }] } },
+    { id:'c2', slug:'historias-absurdas', nome:'Histórias Absurdas do Brasil', nicho:'Histórias reais e absurdas do Brasil, em animação', plataforma:'TikTok + YouTube', status:'montando', pc_visto_em:new Date().toISOString(),
+      esteira:{ formato:'Vídeo vertical de 61 a 75 s, personagem 2D em mundo 3D, feito por código',
+        contas:[{ plataforma:'tiktok', status:'criar', postagem:'agendador', ligada:false, nota:'Você cria a conta pelo celular (conta pessoal).' },
+          { plataforma:'youtube', status:'criar', postagem:'api', ligada:false, formato:'Shorts', nota:'Canal novo de Shorts, separado do Um Salmo por Dia.' }],
+        passos:[{ t:'Prévia do estilo aprovada', quem:'você', feito:false }, { t:'Criar a conta no TikTok', quem:'você', feito:false }, { t:'Escolher o agendador do TikTok', quem:'Claude', feito:false }],
+        publicacoes:[{ titulo:'A guerra que a Austrália perdeu pros emus', conta:'tiktok', quando:'02/01 12:00', status:'agendado' }] } }],
   itens: [
     { id:'e1', canal:'um-salmo-por-dia', chave:'avulso:exemplo-1', origem:'avulso', tipo:'video', titulo:'Piloto Salmo 144 · voz dirigida',
       olhar:'A voz passa raiva contida ou ainda soa como leitura? O crescendo chega no fim?', midia:[{ t:'video', nome:'Piloto Salmo 144' }],
@@ -10457,7 +10474,7 @@ const DK_EXEMPLO = {
 };
 /* A página fica até 10 minutos guardada no navegador. Em 23/12 isso fez uma tela antiga gravar uma
    escolha de pauta incompleta. Por isso a tela Aprovar confere, uma vez por visita, se saiu versão nova. */
-const DK_VERSAO = '1798006861';
+const DK_VERSAO = '1798509728';
 const DK = {
   nova: false, checou: false,
   async confere() {
@@ -10470,7 +10487,7 @@ const DK = {
   aba: 'pendente', ligado: true, urls: {}, sel: {}, itens: [], precisa: 3,
   async carrega() {
     if (PREVIA) {
-      if (!localStorage.getItem('think:dark_itens')) { TH.lsGrava('dark_itens', DK_EXEMPLO.itens); TH.lsGrava('dark_canais', DK_EXEMPLO.canais); }
+      if (!localStorage.getItem('think:dark_itens') || TH.ls('dark_canais').length < DK_EXEMPLO.canais.length) { TH.lsGrava('dark_itens', DK_EXEMPLO.itens); TH.lsGrava('dark_canais', DK_EXEMPLO.canais); }
       return { itens: TH.ls('dark_itens'), canais: TH.ls('dark_canais') };
     }
     const [itens, canais] = await Promise.all([
@@ -10762,9 +10779,97 @@ R.rendaDark = {
     return `<div class="head"><div><h2>Visão geral</h2><div class="sub">O que é o canal, como ele está indo, o que acontece agora e o que vem pela frente.</div></div>
         <button class="btn sm ghost" data-act="rotina">${ico('cal', 14)} Ver a rotina</button></div>
       ${DK.avisoBanco()}
-      ${canais.length ? canais.map(canal).join('') : `<div class="card">${vazio('film', 'Nenhum canal ainda', 'Assim que o PC falar com o hub, o canal aparece aqui.')}</div>`}`;
+      ${canais.length ? canais.map(c => (c.esteira || {}).estacoes ? canal(c) : `<div class="card dk-oque"><div class="cb"><div class="dk-oque-t"><h3>${esc(c.nome)}</h3><span class="pill warn">Em montagem</span>
+          <button class="btn sm" data-act="canais">${ico('film', 13)} Ver o que falta</button></div>
+        <p class="dk-oque-p"><b>${esc(c.nicho || '')}</b>. Ainda sem linha de produção: as contas e os passos estão em Canais.</p></div></div>`).join('') : `<div class="card">${vazio('film', 'Nenhum canal ainda', 'Assim que o PC falar com o hub, o canal aparece aqui.')}</div>`}`;
   },
-  acoes: { aprovar() { DK.aba = 'pendente'; vai('darkAprovar'); }, rotina() { vai('darkRotina'); } }
+  acoes: { aprovar() { DK.aba = 'pendente'; vai('darkAprovar'); }, rotina() { vai('darkRotina'); }, canais() { vai('darkCanais'); } }
+};
+
+/* Plataformas e Canais (28/12/2026): o hub passa a cuidar de mais de um canal e de mais de uma rede.
+   Canal = a linha editorial. Conta = o perfil do canal numa plataforma. As contas, os passos e as publicações
+   vêm dentro de esteira (contas, passos, publicacoes), que o PC manda; sem contas, vale a plataforma antiga do canal.
+   A regra de cada plataforma (como posta, limite, meta de monetização) fica aqui, uma vez só. */
+const DK_PLAT = {
+  youtube: { nome:'YouTube', formato:'Vídeo longo e Shorts', ligada:true,
+    posta:'Direto pela API do YouTube, já com data e hora marcadas.', limite:'Sem limite prático pro nosso ritmo.',
+    regra:'1.000 inscritos mais 4.000 horas assistidas em 12 meses, ou 10 milhões de views de Shorts em 90 dias.',
+    metas:[{ k:'inscritos', rot:'inscritos', alvo:1000 }] },
+  tiktok: { nome:'TikTok', formato:'Vídeo vertical de 61 a 75 s', ligada:false,
+    posta:'Por um agendador já auditado pelo TikTok. Reserva: o vídeo cai como rascunho no celular e você toca em publicar.',
+    limite:'Cerca de 15 posts por dia por conta.',
+    regra:'10 mil seguidores, 100 mil views em 30 dias e vídeo original com mais de 1 minuto. Tirado de blogs: conferir no TikTok Studio.',
+    aviso:'App próprio não publica em público no TikTok: só depois de auditoria, e ela não aprova ferramenta de uso interno.',
+    metas:[{ k:'inscritos', rot:'seguidores', alvo:10000 }, { k:'views30', rot:'views em 30 dias', alvo:100000 }] }
+};
+const DK_CONTA_ST = { no_ar:['No ar', 'ok'], montando:['Em montagem', 'warn'], criar:['Falta criar', 'bad'], pausado:['Pausado', 'dim'] };
+const DK_POSTA = { api:'API direta', agendador:'Agendador', rascunho:'Rascunho no celular', manual:'Manual' };
+const DK_PUB_ST = { agendado:['Agendado', 'ac'], no_ar:['No ar', 'ok'], erro:['Erro', 'bad'], rascunho:['Rascunho', 'warn'] };
+function dkContas(c) {
+  const e = c.esteira || {};
+  if (Array.isArray(e.contas) && e.contas.length) return e.contas;
+  return [{ plataforma: /tiktok/i.test(c.plataforma || '') ? 'tiktok' : 'youtube', arroba:(c.link || '').split('/').pop() || '', link:c.link,
+    status: c.status === 'no_ar' ? 'no_ar' : 'montando', postagem:'api', ligada:true, resultados:e.resultados || null }];
+}
+function dkMeta(v, m) {
+  const n = Number(v || 0), pc = Math.min(100, Math.round(n / m.alvo * 100));
+  return `<div class="dk-meta"><div><b>${n.toLocaleString('pt-BR')}</b><span>de ${m.alvo.toLocaleString('pt-BR')} ${m.rot}</span><em>${pc}%</em></div><i><u style="width:${pc}%"></u></i></div>`;
+}
+function dkContaLinha(ct, titulo) {
+  const [rot, cls] = DK_CONTA_ST[ct.status] || DK_CONTA_ST.montando, r = ct.resultados || {}, p = DK_PLAT[ct.plataforma] || { nome:ct.plataforma, metas:[] };
+  return `<div class="dk-conta"><div class="dk-conta-t"><b>${esc(titulo)}</b>${ct.arroba ? `<span>${esc(ct.arroba)}</span>` : ''}<span class="pill ${cls}">${rot}</span>
+      ${ct.link ? `<a class="btn sm" href="${esc(ct.link)}" target="_blank" rel="noopener">${ico('link', 13)} Abrir</a>` : ''}</div>
+    <div class="dk-conta-i"><span><small>// como posta</small>${esc(DK_POSTA[ct.postagem] || 'a definir')}${ct.ligada ? '' : ' · ainda não ligado'}</span>
+      <span><small>// formato</small>${esc(ct.formato || p.formato || '')}</span></div>
+    ${ct.status === 'criar' ? `<p class="dk-nota">${esc(ct.nota || 'A conta ainda não existe.')}</p>` : p.metas.map(m => dkMeta(r[m.k], m)).join('')}</div>`;
+}
+R.darkPlataformas = {
+  label:'Plataformas', icone:'play', titulo:'Canais Dark · Plataformas',
+  async dados() { return DK.carrega(); },
+  render({ canais }) {
+    const todas = canais.flatMap(c => dkContas(c).map(ct => ({ ct, c })));
+    const chaves = [...new Set([...Object.keys(DK_PLAT), ...todas.map(x => x.ct.plataforma)])];
+    return `<div class="head"><div><h2>Plataformas</h2><div class="sub">Cada rede, como o hub posta nela, o que falta pra monetizar e quais canais estão lá.</div></div>
+        <button class="btn sm ghost" data-act="canais">${ico('film', 14)} Ver por canal</button></div>
+      ${DK.avisoBanco()}
+      ${chaves.map(k => {
+        const p = DK_PLAT[k] || { nome:k, metas:[] }, cts = todas.filter(x => x.ct.plataforma === k), ligada = cts.some(x => x.ct.ligada);
+        return `<div class="card dk-plat"><div class="cb">
+          <div class="dk-plat-t"><h3>${esc(p.nome)}</h3><span class="pill ${ligada ? 'ok' : 'warn'}">${ligada ? 'postagem ligada' : 'postagem a ligar'}</span>
+            <span class="pill dim">${cts.length} ${cts.length === 1 ? 'conta' : 'contas'}</span></div>
+          <div class="dk-como"><div><small>// como o hub posta</small><p>${esc(p.posta || 'A definir.')}</p></div>
+            <div><small>// limite</small><p>${esc(p.limite || 'A levantar.')}</p></div>
+            <div><small>// pra monetizar</small><p>${esc(p.regra || 'A levantar.')}</p></div></div>
+          ${p.aviso ? `<p class="dk-nota">${ico('alert', 13)} ${esc(p.aviso)}</p>` : ''}
+          ${cts.length ? cts.map(x => dkContaLinha(x.ct, x.c.nome)).join('') : `<p class="dk-nada" style="margin-top:12px">Nenhum canal nesta plataforma ainda.</p>`}
+        </div></div>`; }).join('')}`;
+  },
+  acoes: { canais() { vai('darkCanais'); } }
+};
+R.darkCanais = {
+  label:'Canais', icone:'film', titulo:'Canais Dark · Canais',
+  async dados() { return DK.carrega(); },
+  render({ itens, canais }) {
+    const st = { montando:['Em montagem', 'warn'], no_ar:['No ar', 'ok'], pausado:['Pausado', 'dim'] };
+    return `<div class="head"><div><h2>Canais</h2><div class="sub">Cada canal, em quais redes ele está, o que falta fazer e o que já foi publicado.</div></div>
+        <button class="btn sm ghost" data-act="plataformas">${ico('play', 14)} Ver por plataforma</button></div>
+      ${DK.avisoBanco()}
+      ${canais.length ? canais.map(c => {
+        const e = c.esteira || {}, [rot, cls] = st[c.status] || st.montando, passos = e.passos || [], pubs = e.publicacoes || [];
+        const pend = itens.filter(i => i.canal === c.slug && i.status === 'pendente').length, feitos = passos.filter(p => p.feito).length;
+        return `<div class="card dk-plat"><div class="cb">
+          <div class="dk-plat-t"><h3>${esc(c.nome)}</h3><span class="pill ${cls}">${rot}</span>
+            ${pend ? `<button class="btn sm" data-act="aprovar">${pend} pra decidir</button>` : ''}</div>
+          <p class="dk-oque-p"><b>${esc(c.nicho || 'vídeos narrados')}</b>${e.formato ? `. ${esc(e.formato)}` : ''}</p>
+          ${dkContas(c).map(ct => dkContaLinha(ct, (DK_PLAT[ct.plataforma] || { nome:ct.plataforma }).nome)).join('')}
+          ${passos.length ? `<div class="dk-sub"><b>O que falta pra entrar no ar</b><span>${feitos} de ${passos.length} feitos</span></div>
+            <div class="dk-passos">${passos.map(p => `<div class="${p.feito ? 'ok' : ''}"><i>${p.feito ? ico('check', 12) : ''}</i><b>${esc(p.t)}</b><em>${esc(p.quem || '')}</em></div>`).join('')}</div>` : ''}
+          ${pubs.length ? `<div class="dk-sub"><b>Publicações</b><span>um vídeo vira uma publicação por conta</span></div>
+            <div class="dk-passos">${pubs.map(p => { const [r2, c2] = DK_PUB_ST[p.status] || DK_PUB_ST.agendado;
+              return `<div><span class="pill ${c2}">${r2}</span><b>${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.titulo)}</a>` : esc(p.titulo)}</b><em>${esc((DK_PLAT[p.conta] || { nome:p.conta }).nome)} · ${esc(p.quando || '')}</em></div>`; }).join('')}</div>` : ''}
+        </div></div>`; }).join('') : `<div class="card">${vazio('film', 'Nenhum canal ainda', 'Assim que o PC falar com o hub, os canais aparecem aqui.')}</div>`}`;
+  },
+  acoes: { plataformas() { vai('darkPlataformas'); }, aprovar() { DK.aba = 'pendente'; vai('darkAprovar'); } }
 };
 
 /* Rotina: a semana do canal e o caminho de um vídeo, com quem faz cada parte.
@@ -10783,7 +10888,7 @@ R.darkRotina = {
   label:'Rotina', icone:'cal', titulo:'Canais Dark · Rotina',
   async dados() { return DK.carrega(); },
   render({ itens, canais }) {
-    const c = canais[0];
+    const c = canais.find(x => (x.esteira || {}).estacoes) || canais[0];
     if (!c) return `<div class="head"><div><h2>Rotina</h2></div></div>${DK.avisoBanco()}
       <div class="card">${vazio('cal', 'Sem rotina ainda', 'Assim que o PC falar com o hub, a agenda do canal aparece aqui.')}</div>`;
     const e = c.esteira || {}, cf = e.config || {}, ref = { dia_mes:20, hora:8, ...(cf.referencias || {}) };
