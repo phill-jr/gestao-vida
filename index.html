@@ -10474,7 +10474,7 @@ const DK_EXEMPLO = {
 };
 /* A página fica até 10 minutos guardada no navegador. Em 23/12 isso fez uma tela antiga gravar uma
    escolha de pauta incompleta. Por isso a tela Aprovar confere, uma vez por visita, se saiu versão nova. */
-const DK_VERSAO = '1798509728';
+const DK_VERSAO = '1798510360';
 const DK = {
   nova: false, checou: false,
   async confere() {
@@ -10527,6 +10527,16 @@ function dkVisto(ts) {
   return min < 2 ? 'agora' : min < 60 ? `há ${min} min` : min < 1440 ? `há ${Math.round(min / 60)} h` : 'em ' + dkQuando(ts);
 }
 const dkPcVivo = ts => !!ts && Date.now() - new Date(ts) < 5 * 60000;
+// desde 28/12/2026 o maestro pode rodar na nuvem (repositório SECOND): aí quem fala com o hub é ele, não o PC
+function dkVivo(c) {
+  const m = ((c || {}).esteira || {}).maestro || {}, pc = (c || {}).pc_visto_em;
+  if (m.onde === 'nuvem') {
+    const cada = m.a_cada_min || 30;
+    return { ok: !!m.visto_em && Date.now() - new Date(m.visto_em) < (cada * 2 + 20) * 60000, ts: m.visto_em, sim: 'Maestro na nuvem', nao: 'Maestro parado',
+      ritmo: `olha a linha a cada ${cada} minutos, sem depender do PC`, fora: 'O maestro na nuvem não roda há mais de uma hora. Nada anda até ele voltar.' };
+  }
+  return { ok: dkPcVivo(pc), ts: pc, sim: 'PC ligado', nao: 'PC parado', ritmo: 'olha a linha a cada minuto', fora: 'O PC está desligado ou sem internet. Nada anda até ele voltar.' };
+}
 function dkMidia(i) {
   const ms = i.midia || []; if (!ms.length) return '';
   return `<div class="dk-midia${ms.length > 1 ? ' varios' : ''}">${ms.map(m => {
@@ -10596,8 +10606,7 @@ R.darkAprovar = {
     const n = s => itens.filter(i => i.status === s).length;
     const lista = itens.filter(i => i.status === DK.aba);
     const espera = itens.filter(i => i.status !== 'pendente' && !i.aplicado_em).length;
-    const visto = canais.map(c => c.pc_visto_em).filter(Boolean).sort().pop();
-    const vivo = dkPcVivo(visto);
+    const lv = dkVivo(canais.find(c => (c.esteira || {}).estacoes) || canais[0]), visto = lv.ts, vivo = lv.ok;
     const vazios = {
       pendente: ['check', 'Nada esperando você', 'Quando a linha terminar uma peça que precisa do seu sim, ela aparece aqui.'],
       aprovado: ['check', 'Nada aprovado ainda', 'O que você aprovar fica guardado aqui, com o que o PC fez depois.'],
@@ -10611,7 +10620,7 @@ R.darkAprovar = {
       <div class="tiles stg th3">
         <div class="tile${n('pendente') ? ' warn' : ''}"><div class="ic">${ico('clock', 18)}</div><div class="n">${n('pendente')}</div><div class="l">esperando você</div></div>
         <div class="tile"><div class="ic">${ico('refresh', 18)}</div><div class="n">${espera}</div><div class="l">decididas, esperando o PC ler</div></div>
-        <div class="tile ${vivo ? 'ok' : 'bad'}"><div class="ic">${ico('zap', 18)}</div><div class="n dk-n">${vivo ? 'PC ligado' : 'PC parado'}</div>
+        <div class="tile ${vivo ? 'ok' : 'bad'}"><div class="ic">${ico('zap', 18)}</div><div class="n dk-n">${vivo ? lv.sim : lv.nao}</div>
           <div class="l">falou com o hub ${dkVisto(visto)}</div></div>
       </div>
       <div class="tabs">${DK_ABAS.map(([k, t]) => `<button class="${DK.aba === k ? 'on' : ''}" data-act="aba" data-v="${k}">${t}${n(k) ? ` <span class="dk-ct">${n(k)}</span>` : ''}</button>`).join('')}</div>
@@ -10717,11 +10726,11 @@ R.rendaDark = {
       const e = c.esteira || {}, vids = e.videos || [], ests = e.estacoes || [], cf = e.config || {}, jan = cf.janela || null;
       const posts = cf.dias || ['seg', 'qua', 'sex'], hp = cf.hora || '05:30', r = e.resultados || null, prog = e.programa || {};
       const pend = itens.filter(i => i.canal === c.slug && i.status === 'pendente');
-      const [rot, cls] = st[c.status] || st.montando, vivo = dkPcVivo(c.pc_visto_em);
+      const [rot, cls] = st[c.status] || st.montando, lv = dkVivo(c), vivo = lv.ok;
       const diasTxt = posts.map(d => DK_DIA_NOME[d].toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' e $1');
       const ativos = vids.filter(v => v.estacao !== 'no_ar');
       const fazendo = ativos.filter(v => v.status === 'fazendo'), parados = ativos.filter(v => ['erro', 'ajuste'].includes(v.status));
-      const frase = !vivo ? 'O PC está desligado ou sem internet. Nada anda até ele voltar.'
+      const frase = !vivo ? lv.fora
         : fazendo.length ? `O PC está trabalhando no Salmo ${fazendo.map(v => v.salmo).join(', ')}.`
         : pend.length ? `Está tudo parado esperando ${pend.length === 1 ? 'uma decisão sua' : pend.length + ' decisões suas'}.`
         : parados.length ? `${parados.length} vídeo${parados.length > 1 ? 's' : ''} em ajuste ou travado${parados.length > 1 ? 's' : ''}. O Claude refaz na próxima rodada (10h ou 16h).`
@@ -10754,7 +10763,7 @@ R.rendaDark = {
       <div class="dk-sec"><i>2</i><div><b>Agora</b><span>O que está acontecendo neste momento</span></div></div>
       <div class="card"><div class="cb">
         <div class="dk-agora ${vivo ? (pend.length ? 'voce' : 'ok') : 'bad'}"><b>${frase}</b>
-          <span>${vivo ? 'PC ligado' : 'PC parado'} · falou com o hub ${dkVisto(c.pc_visto_em)}${jan ? ` · próxima madrugada de produção: ${dkProxMadrugada(jan)}` : ''}</span></div>
+          <span>${vivo ? lv.sim : lv.nao} · falou com o hub ${dkVisto(lv.ts)}${jan ? ` · próxima madrugada de produção: ${dkProxMadrugada(jan)}` : ''}</span></div>
         ${pend.length ? `<div class="dk-lin voce"><span class="dk-e voce">Esperando você</span><div><b>${pend.length} ${pend.length === 1 ? 'item' : 'itens'} pra decidir</b>
           <small>${pend.slice(0, 3).map(i => esc(i.titulo)).join(' · ')}${pend.length > 3 ? ' · …' : ''}</small></div><button class="btn sm" data-act="aprovar">Decidir agora</button></div>` : ''}
         ${ativos.map(v => { const [k, rot2, det] = dkEstado(v, ests, jan, e.produzindo); return `<div class="dk-lin"><span class="dk-e ${k}">${rot2}</span>
@@ -10918,8 +10927,8 @@ R.darkRotina = {
       <div class="tiles stg th3">
         <div class="tile${pend ? ' warn' : ''}" data-act="aprovar"><div class="ic">${ico('clock', 18)}</div><div class="n">${pend}</div><div class="l">esperando você agora</div></div>
         <div class="tile${travados ? ' bad' : ''}"><div class="ic">${ico('alert', 18)}</div><div class="n">${travados}</div><div class="l">vídeos travados ou com data vencida</div></div>
-        <div class="tile ${dkPcVivo(c.pc_visto_em) ? 'ok' : 'bad'}"><div class="ic">${ico('zap', 18)}</div><div class="n dk-n">${dkPcVivo(c.pc_visto_em) ? 'PC ligado' : 'PC parado'}</div>
-          <div class="l">olha a linha a cada minuto · ${dkVisto(c.pc_visto_em)}</div></div>
+        <div class="tile ${dkVivo(c).ok ? 'ok' : 'bad'}"><div class="ic">${ico('zap', 18)}</div><div class="n dk-n">${dkVivo(c).ok ? dkVivo(c).sim : dkVivo(c).nao}</div>
+          <div class="l">${dkVivo(c).ritmo} · ${dkVisto(dkVivo(c).ts)}</div></div>
       </div>
       <div class="card"><div class="ch"><h3>${ico('user', 15)} A sua parte</h3><span class="push sm2">1 escolha por mês e 3 decisões por vídeo; o resto é automático</span></div>
         <div class="cb"><div class="dk-parte">
