@@ -1770,7 +1770,7 @@ kbd{font:600 11px Inter;background:var(--surface2);border:1px solid var(--line);
 .dn-cart{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12.5px;color:var(--txt2);padding-top:10px;margin-top:10px;border-top:1px dashed var(--line)}
 .dn-ult{display:flex;align-items:center;gap:9px;padding:9px 13px;margin-bottom:14px;border-radius:10px;background:var(--ok-bg);color:var(--ok);font-size:13px}.dn-ult span,.dn-falta span{flex:1}.dn-falta{display:flex;gap:9px;align-items:center;padding:11px 14px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:13px}
 .dn-cinco{grid-template-columns:repeat(5,minmax(0,1fr))}.dn-tt{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;margin-bottom:8px;color:var(--txt2)}:root .tiles.dn-cinco .tile .n{font-size:22px}
-.dn-sobra{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:12px 2px 14px;font-size:14px}.dn-sobra b{font-variant-numeric:tabular-nums;font-size:17px;color:var(--ok)}.dn-sobra.bad b{color:var(--bad)}.dn-sobra small{color:var(--dim);font-size:12.5px}
+.dn-sobra{margin:10px 2px 14px;font-size:12.5px;color:var(--dim)}:root .tiles.dn-cinco .dn-mx .n{color:var(--ok)}:root .tiles.dn-cinco .dn-mx.bad .n{color:var(--bad)}
 .dn-visao{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:16px 0 12px;padding:4px;border-radius:12px;background:var(--surface2)}.dn-visao button{padding:10px;border:0;border-radius:9px;background:none;font:inherit;font-weight:700;font-size:14px;color:var(--dim);cursor:pointer}.dn-visao button.on{background:var(--surface);color:var(--txt);box-shadow:var(--shadow)}.dn-visao small{display:block;font-weight:500;font-size:12.5px;font-variant-numeric:tabular-nums}
 .dn-tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.dn-tres button{text-align:left;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font:inherit;color:var(--txt);cursor:pointer}.dn-tres button:hover,.dn-tres button.on{border-color:var(--ac)}.dn-tres button.on{box-shadow:inset 0 0 0 1px var(--ac)}.dn-tres b{display:block;margin:8px 0 2px;font-size:18px;font-variant-numeric:tabular-nums}.dn-tres small{color:var(--dim);font-size:12.5px}
 .dn-t{display:inline-block;font-style:normal;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--surface3);color:var(--txt2);white-space:nowrap}.dn-t.F{background:var(--ac);color:var(--surface)}.dn-t.P{background:var(--warn-bg);color:var(--warn)}
@@ -12841,16 +12841,14 @@ const dnTipo = l => DN_TIPOS[l.tipo] ? l.tipo : 'Variável';
 const dnParc = l => { const m = dnTipo(l) === 'Parcela' && String(l.parcela || '').match(/(\d+)\D+(\d+)/); return m ? { n:+m[1], t:+m[2], falta:Math.max(0, m[2] - m[1]) } : null; };
 const DN_INVEST = new Set(['Investimentos', 'Reserva de emergência', 'Previdência', 'Sonhos (viagem, casa, carro)']);
 const DN_PESSOAL = new Set(['Beleza / cuidados', 'Roupas', 'Restaurante / delivery', 'Presentes', 'Assinaturas (streaming, apps)', 'Uber / transporte', 'Pets', 'Lazer / passeios', 'Outros gastos']);
-const DN_EXTRA = new Set(['Freelas e extras', 'Cliente', 'Empresas / pró-labore']);
 const dnInvest = l => l.lado === 'saida' && DN_INVEST.has(l.cat);
-const dnExtra = l => l.lado === 'entrada' && dnTipo(l) === 'Variável' && DN_EXTRA.has(l.cat);
 /* fatura lançada como "Outros gastos" não é gasto pessoal; fatura com as compras dentro conta só as compras pessoais */
 const dnPessoal = l => l.lado !== 'saida' ? 0 : l.cartao ? Math.max(0, -fcSoma(l.cartao.itens.filter(i => DN_PESSOAL.has(i.cat)))) : DN_PESSOAL.has(l.cat) && !/^(fatura|cart)/i.test(l.desc) ? l.valor : 0;
 
 function fcLinha(l) {
   const atras = !l.pago && l.data && l.data < thData(), edita = l.i != null, k = l.cartao, t = dnTipo(l), p = dnParc(l);
   const [nome, pix] = String(l.desc).split(/ - Pix:?\s*/);
-  const sub = [l.cat, dnExtra(l) ? 'milha extra' : !k && dnPessoal(l) ? 'gasto pessoal' : '', k && `${k.itens.length} compras dentro`, pix && `Pix ${pix}`].filter(Boolean).join(' · ');
+  const sub = [l.cat, !k && dnPessoal(l) ? 'gasto pessoal' : '', k && `${k.itens.length} compras dentro`, pix && `Pix ${pix}`].filter(Boolean).join(' · ');
   const prazo = p ? (p.falta ? `${p.falta > 1 ? 'faltam ' + p.falta : 'falta 1'}, até ${dnSomaMes(l.mes, p.falta).split('-').reverse().join('/')}` : 'última parcela') : '';
   return `<div class="row fc-l${l.pago ? ' pago' : ''}"><span class="fc-d${atras ? ' atr' : ''}">${l.data ? dt(l.data) : '—'}</span>
     <${edita ? `button class="g dn-ed" data-act="editar" data-mes="${l.mes}" data-i="${l.i}"` : l.lid ? `button class="g dn-ed" data-act="mudacat" data-id="${l.lid}"` : 'div class="g"'}><span class="t">${esc(nome)}</span>
@@ -12877,7 +12875,7 @@ R.finCasa = {
     const m = junto[FC.mes];
     if (!m) return cab + `<div class="card"><div class="cb">${vazio('wallet', 'Nenhum mês por aqui ainda', 'Traga um extrato ou cadastre a primeira conta.')}</div></div>`;
     const i = meses.indexOf(FC.mes), ls = m.linhas, ent = ls.filter(l => l.lado === 'entrada'), sai = ls.filter(l => l.lado === 'saida');
-    const cats = dnPorCategoria(ls), saldo = fcSoma(ent) - fcSoma(sai), inv = fcSoma(sai.filter(dnInvest)), pess = sai.reduce((a, l) => a + dnPessoal(l), 0), extra = fcSoma(ent.filter(dnExtra));
+    const cats = dnPorCategoria(ls), saldo = fcSoma(ent) - fcSoma(sai), inv = fcSoma(sai.filter(dnInvest)), pess = sai.reduce((a, l) => a + dnPessoal(l), 0), hojeM = thData().slice(0, 7);
     const lado = FC.lado === 'entrada' ? ent : sai, aberto = lado.filter(l => !l.pago), depois = lado.reduce((a, l) => a + (dnParc(l)?.falta || 0) * l.valor, 0);
     const ps = dnPerguntas(m.perguntas), ver = FC.aberto ? ps : ps.slice(0, 4), sugere = cats.map(c => c[0]).filter(c => DN_CATS.includes(c) && !/^(Aluguel|Parcela|Fatura|Investimentos|Cheque|Custos|Dízimo|Internet)/.test(c)).slice(0, 4);
     const vazioDia = FC.mes <= thData().slice(0, 7) && sai.length > 5 && sai.filter(l => ['Gasto dia a dia', 'Dia a dia'].includes(l.tipo)).length < 5;
@@ -12900,11 +12898,10 @@ R.finCasa = {
         ${FC.mes !== thData().slice(0, 7) && junto[thData().slice(0, 7)] ? `<button class="btn sm ghost" data-act="mes" data-d="hoje">Voltar pro mês atual</button>` : ''}</div>
       ${FC.ult ? `<div class="dn-ult">${ico('check', 14)}<span>${esc(FC.ult.txt)}</span><button class="btn sm ghost" data-act="desfaz">Desfazer</button></div>` : ''}
       <div class="tiles stg fc-tiles dn-cinco">
-        ${[['Entrada', fcSoma(ent), 'tudo que entra', 'down'], ['Saída', fcSoma(sai) - inv, 'sem o investimento', 'out'], ['Investimento', inv, 'o que vai ser guardado', 'target'], ['Gastos pessoais', pess, 'já dentro da saída', 'user'], ['Milha extra', extra, 'já dentro da entrada', 'star']]
-          .map(([t, v, o, ic]) => `<div class="tile"><div class="dn-tt">${ico(ic, 15)}${t}</div><div class="n">${brl(v)}</div><div class="l">${o}</div></div>`).join('')}
+        ${[['Entrada', fcSoma(ent), 'tudo que entra', 'down'], ['Saída', fcSoma(sai) - inv, 'sem o investimento', 'out'], ['Investimento', inv, 'o que foi separado pra investir', 'target'], ['Gastos pessoais', pess, 'já dentro da saída', 'user'], ['Milha extra', saldo, saldo < 0 ? 'faltou dinheiro no mês' : FC.mes < hojeM ? 'o que sobrou pra guardar' : 'o que deve sobrar pra guardar', 'star']]
+          .map(([t, v, o, ic]) => `<div class="tile${t === 'Milha extra' ? (v < 0 ? ' dn-mx bad' : ' dn-mx') : ''}"><div class="dn-tt">${ico(ic, 15)}${t}</div><div class="n">${brl(v)}</div><div class="l">${o}</div></div>`).join('')}
       </div>
-      <div class="dn-sobra ${saldo < 0 ? 'bad' : ''}"><span>${saldo < 0 ? 'Falta no mês' : 'Sobra no mês'}</span><b>${brl(saldo)}</b><small>entrada menos saída menos investimento</small>
-      </div>${vazioDia ? `<div class="dn-falta">${ico('help', 15)}<span>Este mês está sem os gastos do dia a dia, então a sobra parece maior do que é. Traga o extrato pra completar.</span></div>` : ''}${fila}
+      <p class="dn-sobra">Milha extra é a entrada menos a saída menos o investimento.</p>${vazioDia ? `<div class="dn-falta">${ico('help', 15)}<span>Este mês está sem os gastos do dia a dia, então a milha extra parece maior do que é. Traga o extrato pra completar.</span></div>` : ''}${fila}
       <div class="dn-visao" role="group" aria-label="Escolher a visão">${[['entrada', 'Visão de entradas', ent], ['saida', 'Visão de saídas', sai]].map(([v, t, q]) => `<button class="${FC.lado === v ? 'on' : ''}" aria-pressed="${FC.lado === v}" data-act="lado" data-v="${v}">${t}<small>${brl(fcSoma(q))}</small></button>`).join('')}</div>
       <div class="dn-tres">${Object.entries(DN_TIPOS).map(([t, [nome, exp]]) => { const q = lado.filter(l => dnTipo(l) === t);
         return `<button class="${FC.tipo === t ? 'on' : ''}" aria-pressed="${FC.tipo === t}" data-act="tipo" data-v="${t}"><em class="dn-t ${t[0]}">${nome}</em><b>${brl(fcSoma(q))}</b><small>${q.length} ${q.length === 1 ? 'conta' : 'contas'} · ${t === 'Parcela' && depois > 0 ? `depois deste mês, mais ${brl(depois)}` : exp}</small></button>`; }).join('')}</div>
