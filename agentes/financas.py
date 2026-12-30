@@ -50,9 +50,32 @@ def le_mes(ws):
         grupo = str(r[10] or "").strip() or ("Entrada" if lado == "entrada" else "Custo Fixo" if tipo in ("Fixo", "Parcela") else "Custo Variável")
         linhas.append({"lado": lado, "data": data(r[0]), "desc": str(r[1]).strip(), "cat": str(r[2] or "").strip(), "valor": valor,
                        "quem": str(r[4] or "").strip(), "forma": str(r[5] or "").strip(), "tipo": tipo,
-                       "parcela": str(r[12] or "").strip(), "termina": str(r[13] or "").strip(),
+                       "parcela": str(r[12] or "").strip(), "_n": f"{num(r[7]):.0f} de {num(r[8]):.0f}" if r[7] and r[8] else "", "termina": str(r[13] or "").strip(),
                        "pago": str(r[9] or "").strip().lower() == "pago", "grupo": grupo})
     return linhas
+
+
+def corrige_parcelas(meses):
+    """Conta marcada como Fixo mas com número de parcela (o carro, 5 de 36) é parcela: segue a contagem nos meses seguintes e para na última."""
+    chave = lambda l: (l["lado"], re.split(r" - Pix", l["desc"])[0].strip().lower())
+    ref = {}
+    for m in sorted(meses, key=lambda x: x["mes"]):
+        ano, mes = map(int, m["mes"].split("-"))
+        abs_mes, fica = ano * 12 + mes - 1, []
+        for l in m["linhas"]:
+            n = re.match(r"(\d+)\D+(\d+)", l["parcela"] or l.pop("_n", ""))
+            l.pop("_n", None)
+            if l["tipo"] == "Fixo":
+                if n:
+                    ref[chave(l)] = (abs_mes - int(n[1]), int(n[2]))
+                if chave(l) in ref:
+                    zero, total = ref[chave(l)]
+                    if abs_mes - zero > total:
+                        continue
+                    fim = zero + total
+                    l.update(tipo="Parcela", parcela=f"{abs_mes - zero} de {total}", termina=f"{fim % 12 + 1:02d}/{fim // 12}")
+            fica.append(l)
+        m["linhas"] = fica
 
 
 def main():
@@ -70,6 +93,7 @@ def main():
         envio.append({"dono": env["HUB_DONO"], "mes": mes, "linhas": linhas, "atualizado_em": dt.datetime.now(dt.timezone.utc).isoformat()})
         ent = sum(l["valor"] for l in linhas if l["lado"] == "entrada"); sai = sum(l["valor"] for l in linhas if l["lado"] == "saida")
         print(f"{mes}: {len(linhas):>3} linhas · entrou {ent:>10,.2f} · saiu {sai:>10,.2f} · saldo {ent - sai:>10,.2f}")
+    corrige_parcelas(envio)
     base, cab = env["HUB_URL"].rstrip("/") + "/rest/v1/fin_planilha", {"apikey": env["HUB_CHAVE"], "Authorization": "Bearer " + env["HUB_CHAVE"]}
     if "--forcar" not in sys.argv:
         atual = json.loads(urllib.request.urlopen(urllib.request.Request(f"{base}?select=mes,linhas&dono=eq.{env['HUB_DONO']}", headers=cab), timeout=60).read())
