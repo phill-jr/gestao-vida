@@ -12723,7 +12723,7 @@ const dnCent = v => Math.round(Math.abs(Number(v)) * 100);
 
 async function dnCarrega() {
   const de = dnSomaMes(thData().slice(0, 7), -13) + '-01';
-  const [meses, lancs, contas, cats, regras] = await Promise.all([TH.lista('fin_planilha'), TH.lista('fin_lancamentos', { col:'data', de }),
+  const [meses, lancs, contas, cats, regras] = await Promise.all([TH.lista('fin_planilha', { col:'mes' }), TH.lista('fin_lancamentos', { col:'data', de }),
     TH.lista('fin_contas', { col:'created_at' }), TH.lista('fin_categorias', { col:'ordem' }), TH.lista('fin_regras', { col:'created_at' })]);
   return { meses: meses.sort((a, b) => a.mes.localeCompare(b.mes)), lancs: lancs.filter(l => !l.ignorado), contas, cats, regras };
 }
